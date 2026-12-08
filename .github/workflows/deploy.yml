@@ -25,6 +25,18 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Same version again at /storm-alert/old/, for side-by-side review
+      - run: npx vite build --base /storm-alert/old/ --outDir dist/old --emptyOutDir
+      # Redesign preview at /storm-alert/new/, built from the redesign-compare branch.
+      # To refresh it after that branch changes: Actions, Deploy to GitHub Pages, Run workflow.
+      - uses: actions/checkout@v4
+        with:
+          ref: redesign-compare
+          path: redesign
+      - run: npm ci
+        working-directory: redesign
+      - run: npx vite build --base /storm-alert/new/ --outDir ../dist/new --emptyOutDir
+        working-directory: redesign
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
