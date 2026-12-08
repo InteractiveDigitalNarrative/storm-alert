@@ -47,12 +47,32 @@ const KNOT_MOMENT = {
   ending_summary: 'results',
 };
 
+// Moments whose picture shows supplies: a second picture without them, shown
+// when the player does not have them (so the picture never contradicts the text).
+// `has` reads a story variable.
+const UNPREPARED = {
+  // flashlight and candle on the windowsill
+  stormArrives: {
+    file: '15-storm-arrives-nolight.jpg',
+    prepared: (has) => has('light_flashlight') || has('light_headlamp') || has('light_lantern') || has('light_candles'),
+  },
+  // flashlight beam: same check as the night text "You never set a flashlight aside"
+  coldNight: { file: '17-cold-night-nolight.jpg', prepared: (has) => has('search_found') },
+  // water bottles by the sink
+  morningAfter: { file: '18-morning-after-nowater.jpg', prepared: (has) => Number(has('prep_water')) > 0 },
+};
+
 // The picture for a story position such as "wake_up.0.c-1", or null.
-export function pictureForPath(path) {
+// vars: the story's variablesState (optional; without it the prepared picture shows).
+export function pictureForPath(path, vars) {
   if (!USE_DRAWN_PICTURES || !path) return null;
   const moment = KNOT_MOMENT[path.split('.')[0]];
   if (moment === NO_PICTURE) return NO_PICTURE;
-  return moment ? `${import.meta.env.BASE_URL}Images/scenes/drawn/${MOMENTS[moment]}` : null;
+  if (!moment) return null;
+  const alt = UNPREPARED[moment];
+  const has = (name) => vars?.[name];
+  const file = alt && vars && !alt.prepared(has) ? alt.file : MOMENTS[moment];
+  return `${import.meta.env.BASE_URL}Images/scenes/drawn/${file}`;
 }
 
 // For screens outside the story script (storm arrival, rating): the moment's

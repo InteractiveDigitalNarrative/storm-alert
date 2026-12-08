@@ -670,7 +670,7 @@ VAR heat_clothing = false
             -> heat_quiz_right
 
         + [Turn the heating up as high as possible now]
-            -> heat_quiz_wrong
+            -> heat_quiz_partly
 
         + [Open windows to let fresh air circulate]
             -> heat_quiz_wrong
@@ -694,12 +694,22 @@ Now let's prepare the house.
 + [Continue]
     -> heat_hub
 
+=== heat_quiz_partly ===
+# CLEAR
+
+<b>Partly right.</b>
+
+Warming the home while you still have power gives you a head start. But the warmth only lasts if it stays in. The first priority is to <b>seal the house</b>: close ventilation, shut windows, block drafts.
+
++ [Continue]
+    -> heat_hub
+
 === heat_quiz_wrong ===
 # CLEAR
 
 <b>Not quite.</b>
 
-Cranking the heating or opening windows won't help when the power's out. The first priority is to <b>seal the house</b>: close ventilation, shut windows, block drafts. Keep the warm air IN.
+Open windows let the warm air out. The first priority is to <b>seal the house</b>: close ventilation, shut windows, block drafts. Keep the warm air IN.
 
 + [Continue]
     -> heat_hub
@@ -2303,11 +2313,11 @@ Grandmother needs help. Not a life-threatening emergency, but she needs medical 
         "You did the right thing: calling 1247 brought a team directly to you."
 
     - has_elderly:
-        Within the hour, a medical team arrives.
+        The nurse on 1220 asks you a few questions and tells you what to watch for.
 
-        They check on {elderly_relation} thoroughly. "They're dehydrated but stable," they say. "You did exactly the right thing calling the health advice line."
+        Within the hour, {elderly_relation} is steadier. "Call 112 straight away if they get worse," the nurse says. "You did the right thing calling."
 
-        As they help stabilize them, you feel a sense of relief.
+        You feel a sense of relief.
 
     - has_children:
         The ambulance arrives in minutes. The paramedics administer epinephrine immediately.

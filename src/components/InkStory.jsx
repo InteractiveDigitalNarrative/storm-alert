@@ -256,6 +256,47 @@ const DEV_SCENES = {
     vars: { family_size: 2, has_elderly: false, has_children: true, children_count: 1 },
   },
   // Opening living-room screen with Grandma and one child (medicine line)
+  // Picture pairs: each moment with and without the supplies its picture shows
+  'storm-light': {
+    path: 'preparation_complete', weather: 2,
+    household: { size: 1, elderlyRelation: null, hasElderly: false, hasChildren: false },
+    vars: { family_size: 1, light_candles: true },
+  },
+  'storm-nolight': {
+    path: 'preparation_complete', weather: 2,
+    household: { size: 1, elderlyRelation: null, hasElderly: false, hasChildren: false },
+    vars: { family_size: 1 },
+  },
+  'night-found': {
+    path: 'crisis_night', weather: 2,
+    household: { size: 1, elderlyRelation: null, hasElderly: false, hasChildren: false },
+    vars: { family_size: 1, light_flashlight: true, search_found: true, found_flashlight: true, search_seconds: 4 },
+  },
+  'night-nolight': {
+    path: 'crisis_night', weather: 2,
+    household: { size: 1, elderlyRelation: null, hasElderly: false, hasChildren: false },
+    vars: { family_size: 1 },
+  },
+  'morning-water': {
+    path: 'crisis_morning', weather: 2,
+    household: { size: 1, elderlyRelation: null, hasElderly: false, hasChildren: false },
+    vars: { family_size: 1, prep_water: 2 },
+  },
+  'morning-nowater': {
+    path: 'crisis_morning', weather: 2,
+    household: { size: 1, elderlyRelation: null, hasElderly: false, hasChildren: false },
+    vars: { family_size: 1, prep_water: 0 },
+  },
+  'heat-quiz': {
+    path: 'category_heat', weather: 1,
+    household: { size: 1, elderlyRelation: null, hasElderly: false, hasChildren: false },
+    vars: { family_size: 1, home_setup_done: true },
+  },
+  'ending-elderly': {
+    path: 'ending_good', weather: 2,
+    household: { size: 2, elderlyRelation: 'Grandma', hasElderly: true, hasChildren: false },
+    vars: { family_size: 2, has_elderly: true, elderly_relation: 'Grandma', has_children: false },
+  },
   'evening-elderly': {
     path: 'living_room', weather: 0,
     household: { size: 3, elderlyRelation: 'Grandma', hasElderly: true, hasChildren: true },
@@ -1111,7 +1152,7 @@ function InkStory({ onReturnToMenu, resume = false }) {
       // Story scenes listed in lib/scenePictures.js get their picture from there.
       // The position after the line is empty when the story stops at choices,
       // so the position before it is the fallback.
-      const scenePicture = pictureForPath(story.state.currentPathString) || pictureForPath(pathBefore);
+      const scenePicture = pictureForPath(story.state.currentPathString, story.variablesState) || pictureForPath(pathBefore, story.variablesState);
       if (scenePicture) setBackground(scenePicture);
 
       // Process tags for this line
