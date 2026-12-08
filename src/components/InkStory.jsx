@@ -153,6 +153,16 @@ const DEV_SCENES = {
     household: { size: 2, elderlyRelation: 'Grandma', hasElderly: true, hasChildren: false },
     vars: { family_size: 2, has_elderly: true, has_children: false, prep_light: 0 },
   },
+  'heat-quiz': {
+    path: 'category_heat', weather: 1,
+    household: { size: 1, elderlyRelation: null, hasElderly: false, hasChildren: false },
+    vars: { family_size: 1, home_setup_done: true },
+  },
+  'ending-elderly': {
+    path: 'ending_good', weather: 2,
+    household: { size: 2, elderlyRelation: 'Grandma', hasElderly: true, hasChildren: false },
+    vars: { family_size: 2, has_elderly: true, elderly_relation: 'Grandma', has_children: false },
+  },
   // Final ending/report screen, mixed prep levels
   'ending-screen': {
     path: 'ending_summary', weather: 2,

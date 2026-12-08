@@ -629,7 +629,7 @@ VAR heat_clothing = false
             -> heat_quiz_right
 
         + [Keera küte kohe maksimaalseks]
-            -> heat_quiz_wrong
+            -> heat_quiz_partly
 
         + [Ava aknad, et värsket õhku saada]
             -> heat_quiz_wrong
@@ -656,12 +656,22 @@ Nüüd valmistame maja ette.
 + [Jätka]
     -> heat_hub
 
+=== heat_quiz_partly ===
+# CLEAR
+
+<b>Osaliselt õige.</b>
+
+Kodu soojendamine, kuni elekter veel on, annab sulle edumaa. Aga soojus püsib ainult siis, kui see jääb sisse. Esimene prioriteet on <b>maja tihendamine</b>: sulge ventilatsioon, sulge aknad, blokeeri tuuletõmme.
+
++ [Jätka]
+    -> heat_hub
+
 === heat_quiz_wrong ===
 # CLEAR
 
 <b>Mitte päris.</b>
 
-Kütte keeramine või akende avamine ei aita, kui elekter on ära. Esimene prioriteet on <b>maja tihendamine</b> — sulge ventilatsioon, sulge aknad, blokeeri tuuletõmme. Hoia soe õhk SEES.
+Avatud aknad lasevad sooja õhu välja. Esimene prioriteet on <b>maja tihendamine</b>: sulge ventilatsioon, sulge aknad, blokeeri tuuletõmme. Hoia soe õhk SEES.
 
 + [Jätka]
     -> heat_hub
@@ -2043,11 +2053,11 @@ Vanaema vajab abi. Mitte eluohtlik hädaolukord, aga ta vajab arstiabi ja sa ei 
         "Tegid õige otsuse — 1247-le helistamine tõi meeskonna otse sinu juurde."
 
     - has_elderly:
-        Tunni jooksul saabub meditsiinimeeskond.
+        Õde numbril 1220 esitab sulle mõned küsimused ja ütleb, mida jälgida.
 
-        Nad kontrollivad {elderly_relation} põhjalikult. "Nad on dehüdreerunud, aga stabiilsed," ütlevad nad. "Tegid täpselt õigesti, et helistasid tervisenõuande liinile."
+        Tunni jooksul on {elderly_relation} stabiilsem. "Helista kohe 112, kui olukord halveneb," ütleb õde. "Tegid õigesti, et helistasid."
 
-        Kui nad aitavad olukorda stabiliseerida, tunned kergendust.
+        Tunned kergendust.
 
     - has_children:
         Kiirabi saabub minutitega. Parameedikud süstivad kohe adrenaliini.
