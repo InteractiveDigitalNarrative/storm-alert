@@ -1,0 +1,222 @@
+/* Phone keypad (emergency call) and the call result card (CallResult.jsx).
+   Used at night after the power cut; follows the theme through tokens. */
+
+.phone-keypad-overlay,
+.call-result-overlay {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: var(--top-bar-height, 0px);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: var(--s-4) var(--s-5) var(--s-6);
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+  color: var(--fg);
+  font-family: var(--font-body);
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+  animation: pk-fade var(--dur) ease;
+}
+
+.call-result-overlay { z-index: 1001; }
+
+@keyframes pk-fade { from { opacity: 0; } to { opacity: 1; } }
+
+/* ── Keypad ── */
+
+.phone-keypad {
+  width: min(21rem, 100%);
+  flex-shrink: 0;
+  margin: auto 0;
+  padding: var(--s-5);
+  box-sizing: border-box;
+  background: var(--bg);
+  border-radius: var(--radius-key);
+  box-shadow: inset 0 0 0 1px var(--line), 0 20px 60px rgba(0, 0, 0, 0.45);
+}
+
+.phone-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-4);
+  padding-bottom: var(--s-3);
+  border-bottom: var(--line-rule) solid var(--fg);
+}
+
+.phone-title {
+  font: var(--fw-head) var(--fs-sm)/1.2 var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.phone-cancel {
+  display: grid;
+  place-items: center;
+  min-width: var(--target);
+  min-height: var(--target);
+  margin-right: calc(var(--s-3) * -1);
+  padding: 0;
+  background: none;
+  border: none;
+  border-radius: var(--radius-key);
+  color: var(--fg-soft);
+  font-size: var(--fs-lg);
+  cursor: pointer;
+  transition: color var(--dur-fast) linear, background-color var(--dur-fast) linear;
+}
+
+@media (hover: hover) { .phone-cancel:hover { color: var(--fg); background: var(--bg-sunk); } }
+
+.phone-display {
+  margin-bottom: var(--s-4);
+  padding: var(--s-3) var(--s-4);
+  background: var(--bg-sunk);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 var(--line-edge) var(--edge);
+  text-align: center;
+}
+
+.dialed-number {
+  display: block;
+  min-height: 2.5rem;
+  color: var(--fg);
+  font: var(--fw-display) var(--fs-xl)/1.5 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+  overflow-wrap: anywhere;
+}
+
+/* digit keys: line keycaps, three across */
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--s-2);
+  margin-bottom: var(--s-4);
+}
+
+.keypad-digit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 3.5rem;
+  padding: 0 0 var(--s-1);
+  background: var(--bg);
+  color: var(--fg);
+  border: 0;
+  border-radius: var(--radius-key);
+  box-shadow: inset 0 0 0 var(--line-edge) var(--btn-line), inset 0 calc(var(--key-edge) * -1) 0 var(--btn-line);
+  font: var(--fw-head) var(--fs-xl)/1 var(--font-display);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-press), box-shadow var(--dur-press) var(--ease-press), background-color var(--dur-fast) linear;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) { .keypad-digit:hover { background: var(--bg-sunk); } }
+
+.keypad-digit:active {
+  transform: translateY(3px);
+  box-shadow: inset 0 0 0 var(--line-edge) var(--btn-line), inset 0 -2px 0 var(--btn-line);
+}
+
+.keypad-digit:focus-visible,
+.phone-cancel:focus-visible,
+.call-result .continue-btn:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 2px var(--c-focus-gap);
+}
+
+/* delete and call: the shared .sa-btn keycaps, delete narrow, call wide */
+.phone-actions { display: flex; gap: var(--s-2); }
+.phone-actions .clear-btn { flex: 1; font-size: var(--fs-xl); }
+.phone-actions .call-btn { flex: 2; }
+
+/* ── Call result (CallResult.jsx) ── */
+
+.call-result {
+  width: 100%;
+  max-width: 32rem;
+  flex-shrink: 0;
+  margin: auto 0;
+  padding: var(--s-6) clamp(var(--s-4), 4vw, var(--s-8));
+  box-sizing: border-box;
+  background: var(--bg);
+  border-radius: var(--radius-key);
+  box-shadow: inset 0 0 0 1px var(--line), inset 0 6px 0 var(--fg), 0 20px 60px rgba(0, 0, 0, 0.45);
+  text-align: center;
+}
+
+/* outcome shown by the band along the top: green right, red wrong or critical */
+.call-result.success  { box-shadow: inset 0 0 0 1px var(--line), inset 0 6px 0 var(--c-ok), 0 20px 60px rgba(0, 0, 0, 0.45); }
+.call-result.partial  { box-shadow: inset 0 0 0 1px var(--line), inset 0 6px 0 var(--c-signal), 0 20px 60px rgba(0, 0, 0, 0.45); }
+.call-result.wrong,
+.call-result.critical { box-shadow: inset 0 0 0 1px var(--line), inset 0 6px 0 var(--c-alert), 0 20px 60px rgba(0, 0, 0, 0.45); }
+
+.call-result-icon { font-size: 2.75rem; line-height: 1; margin-bottom: var(--s-3); }
+
+.call-result h3 {
+  margin: 0 0 var(--s-2);
+  color: var(--fg);
+  font: var(--fw-display) var(--fs-xl)/var(--lh-head) var(--font-display);
+  text-wrap: balance;
+}
+
+.call-result p {
+  margin: 0 0 var(--s-5);
+  color: var(--fg-soft);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+
+.call-attempt-counter {
+  margin: var(--s-1) 0 var(--s-4);
+  color: var(--fg-soft);
+  font-size: var(--fs-sm);
+}
+
+.call-attempt-counter .last-chance { color: var(--c-alert); font-weight: var(--fw-strong); }
+
+/* CallResult.jsx buttons: drawn like the shared yellow keycap (.sa-btn--go) */
+.call-result .continue-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: var(--btn-h);
+  margin-top: var(--s-2);
+  padding: var(--s-3) var(--s-5) calc(var(--s-3) + var(--s-1));
+  border: 0;
+  border-radius: var(--radius-key);
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  box-shadow: inset 0 calc(var(--key-edge) * -1) 0 var(--c-signal-press);
+  font: var(--fw-head) var(--fs-lg)/1.1 var(--font-display);
+  cursor: pointer;
+  transition: transform var(--dur-press) var(--ease-press), box-shadow var(--dur-press) var(--ease-press);
+}
+
+.call-result .continue-btn:active { transform: translateY(3px); box-shadow: inset 0 -2px 0 var(--c-signal-press); }
+
+/* second choice: line keycap (.sa-btn--line) */
+.call-result .continue-btn.secondary-btn {
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: inset 0 0 0 var(--line-edge) var(--btn-line), inset 0 calc(var(--key-edge) * -1) 0 var(--btn-line);
+}
+
+@media (hover: hover) { .call-result .continue-btn.secondary-btn:hover { background: var(--bg-sunk); } }
+
+.call-result .continue-btn.secondary-btn:active {
+  box-shadow: inset 0 0 0 var(--line-edge) var(--btn-line), inset 0 -2px 0 var(--btn-line);
+}
+
+[data-calm="on"] .phone-keypad-overlay, [data-calm="on"] .call-result-overlay { animation: none; }

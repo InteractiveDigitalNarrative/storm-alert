@@ -1,0 +1,1285 @@
+{
+  "loadingScreen": {
+    "title": "Storm\nAlert",
+    "tagline": "Every decision counts. Time is running out.",
+    "statusLines": [
+      "Checking emergency frequencies…",
+      "Verifying supply routes…",
+      "Calibrating weather sensors…",
+      "Establishing communication links…",
+      "Assessing storm trajectory…",
+      "Loading mission parameters…"
+    ],
+    "ready": "All systems ready.",
+    "enter": "Enter"
+  },
+
+  "consent": {
+    "title": "Help make Storm Alert better for everyone?",
+    "intro": "Your answers show us where people get stuck, so we can make Storm Alert more useful for everyone getting ready. Sharing means a small university study team sees your answers and choices.",
+    "collectLabel": "If you say yes, we save",
+    "collect": [
+      "Age group and gender",
+      "How prepared you are, and feel, before and after playing",
+      "Household type (categories only)",
+      "Your choices, scores and time in the experience",
+      "Language and device type (phone / tablet / desktop)"
+    ],
+    "neverLabel": "We never save",
+    "never": [
+      "Names, including names you type in the experience",
+      "Your address or location",
+      "Your IP address"
+    ],
+    "moreLabel": "More details",
+    "more": [
+      "Data is stored in the EU and kept until the study ends (max 2 years).",
+      "Only a few named researchers can see it.",
+      "You can delete your data any time from the menu.",
+      "You can complain to the Estonian Data Protection Inspectorate (aki.ee)."
+    ],
+    "fullNotice": "Read the full privacy notice",
+    "optional": "Sharing is optional. The experience works the same either way.",
+    "yes": "Yes, share",
+    "no": "No, thanks"
+  },
+  "postRating": {
+    "title": "Before your results",
+    "subtitle": "One quick question, to see what helped.",
+    "question": "How prepared do you feel now for a 72-hour emergency?",
+    "options": {
+      "fully": "Fully prepared",
+      "somewhat": "Somewhat prepared",
+      "not_at_all": "Not prepared"
+    },
+    "skip": "Skip",
+    "continue": "See my results"
+  },
+  "demography": {
+    "title": "Tell us about you",
+    "subtitle": "A few quick questions before you begin. Your answers help us improve Storm Alert.",
+    "ageLabel": "Age",
+    "selectPlaceholder": "Select…",
+    "ageOptions": {
+      "under_18": "Under 18",
+      "18_24": "18 – 24",
+      "25_34": "25 – 34",
+      "35_44": "35 – 44",
+      "45_54": "45 – 54",
+      "55_64": "55 – 64",
+      "65_plus": "65 +"
+    },
+    "genderLabel": "Gender",
+    "genderOptions": {
+      "male": "Male",
+      "female": "Female",
+      "non_binary": "Non-binary",
+      "prefer_not_say": "Prefer not to say"
+    },
+    "prepLabel": "Have you prepared for an emergency before?",
+    "feelLabel": "How prepared do you feel right now for a 72-hour emergency?",
+    "prepOptions": {
+      "fully": "Yes, fully",
+      "somewhat": "Somewhat",
+      "never": "No, never"
+    },
+    "skip": "Skip",
+    "continue": "Continue"
+  },
+
+  "menu": {
+    "title": "Storm\nAlert",
+    "subtitle": "An interactive experience",
+    "start": "Start",
+    "continue": "Continue",
+    "about": "About",
+    "tagline": "Every decision counts. Time is running out.",
+    "aboutTitle": "About Storm Alert",
+    "aboutP1": "A severe winter storm is closing in. Storm Alert is an interactive experience that puts you at home right before a real crisis, preparing for the emergency.",
+    "aboutP2": "Gather supplies, make decisions under pressure, and figure out who to call when things go wrong. Your choices determine how you and your household make it through the storm.",
+    "gotIt": "Got it",
+    "backToLibrary": "Back to library",
+    "account": "Account",
+    "yourData": "Your data",
+    "myChecklist": "My checklist"
+  },
+
+  "yourData": {
+    "title": "Your data",
+    "statusYes": "You said yes on {{date}}. Your answers and choices are shared with the study team, to help improve Storm Alert.",
+    "statusNo": "You said no on {{date}}. Nothing about you is shared.",
+    "statusNone": "You have not answered yet. Nothing about you is shared.",
+    "readText": "Read the consent text",
+    "stop": "Stop sharing and delete my data",
+    "confirm": "This deletes everything we saved about you, including the checklist saved on this device. It cannot be undone.",
+    "confirmAccount": "Your account and email are deleted too.",
+    "cancel": "Cancel",
+    "delete": "Delete",
+    "start": "Start sharing"
+  },
+
+  "account": {
+    "signedInTitle": "You are signed in",
+    "signedInNote": "Any other Storm Alert tab in this browser is signed in too. Or carry on here: pick your language, then press Continue.",
+    "linkOkTitle": "Email confirmed",
+    "linkOk": "You can close this tab and go back to Storm Alert. Or carry on here: pick your language, then press Continue.",
+    "linkErrorTitle": "Link not working",
+    "linkError": "This link has expired or was already used. Open Account in Storm Alert to get a new one.",
+    "ok": "OK",
+    "offer": "Playing on another device later? Add your email to keep your results together.",
+    "offerGuest": "Optional. Your results are already saved as a guest.",
+    "notNow": "Not now",
+    "addEmail": "Add email",
+    "title": "Your account",
+    "loading": "Loading…",
+    "intro": "Optional. An account keeps your answers together if you play on another device. Playing as a guest works just as well.",
+    "pending": "A link was sent to {{email}}. Open it to finish.",
+    "ageQuestion": "Are you {{age}} or older?",
+    "yes": "Yes",
+    "no": "No",
+    "under18": "If you are under 18, you play as a guest. You do not need an email, and the experience works exactly the same.",
+    "linkIntro": "Enter your email. We send you a link: open it in this same browser to finish. We use your email only to sign you in, never for research.",
+    "signInIntro": "Enter the email of your account. We send you a sign-in link: open it in this same browser.",
+    "emailLabel": "Email",
+    "sendLink": "Send link",
+    "haveAccount": "Already have an account? Sign in",
+    "newAccount": "New here? Create an account",
+    "sent": "Check your inbox at {{email}}. Open the link in this same browser on this device.",
+    "signedInAs": "Signed in as {{email}}.",
+    "signOut": "Sign out",
+    "close": "Close",
+    "errorInvalid": "That email does not look right.",
+    "errorExists": "This email already has an account. Sign in instead.",
+    "errorNoAccount": "No account uses this email.",
+    "errorRateLimit": "Too many emails just now. Try again later.",
+    "errorGeneric": "Something went wrong. Check your connection and try again."
+  },
+
+  "familySetup": {
+    "heading": "Who's in your household?",
+    "subtitle": "This shapes your preparation plan and the crisis you'll face.",
+    "you": "You",
+    "alwaysPresent": "always present",
+    "adultLabel": "Partner / Adult",
+    "elderlyLabel": "Elderly relative",
+    "childLabel": "Child",
+    "adultTag": "adult",
+    "elderlyTag": "elderly",
+    "childTag": "child",
+    "addAdult": "+ Adult / Partner",
+    "addElderly": "+ Elderly or Dependent",
+    "addChild": "+ Child",
+    "elderlyQuestion": "What should we call them?",
+    "elderlyPlaceholder": "e.g. Grandmother, Mom, Uncle",
+    "elderlyHint": "Hint: e.g. Grandmother, Mom, Partner",
+    "addToHousehold": "Add to household",
+    "remove": "Remove {{name}}",
+    "done": "Done, start preparing"
+  },
+
+  "phoneKeypad": {
+    "title": "Emergency Call",
+    "placeholder": "Enter number",
+    "call": "Call",
+    "reopen": "📞 Open the phone"
+  },
+
+  "callResult": {
+    "attemptCounter": "Attempt {{current}} / 3",
+    "lastChance": "(one try left)",
+    "feelingCold": " You're starting to feel the cold: lightheaded and numb.",
+    "feelingColdShort": ", feeling lightheaded and cold",
+    "feelingWarm": " You're warm enough for now.",
+    "batteryDead": "Then the screen goes black. The battery is dead.",
+    "childNeedOne": "your child needs you there",
+    "childNeedMany": "the children need you there",
+    "childOfOne": "your child",
+    "childOfMany": "the children",
+    "tryAgain": "Try Again",
+    "giveUp": "Give Up",
+    "continue": "Continue",
+    "scenarios": {
+      "grandmother_emergency": {
+        "112": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Emergency Line",
+          "message": "\"112, what is your emergency?\"\n\nYou explain grandmother's condition.\n\n\"Sir, this line is for life-threatening emergencies. Your grandmother's situation, while concerning, is not immediately life-threatening. You're tying up resources needed for critical cases.\"\n\nThey transfer you, but it takes extra time. Help will arrive, but delayed.",
+          "outcome": "help_delayed"
+        },
+        "1220": {
+          "type": "success",
+          "icon": "✓",
+          "title": "Family Doctor Advice Line",
+          "message": "\"Health advice line, how can I help?\"\n\nYou explain grandmother's condition - weak, dehydrated, needs medical attention but stable.\n\n\"You did the right thing calling. Based on what you're describing, she needs fluids and monitoring. I'm connecting you with crisis medical support who can send someone to check on her.\"\n\nWithin the hour, a medical team arrives. They stabilize grandmother and praise your quick thinking.\n\nYou called the right number for the right situation.",
+          "outcome": "help_success"
+        },
+        "1247": {
+          "type": "partial",
+          "icon": "◐",
+          "title": "Rescue Coordination",
+          "message": "\"Rescue coordination, how can we help?\"\n\nYou explain grandmother's condition.\n\n\"We can dispatch assistance, but for medical advice you should call 1220 - the family doctor line. They can better assess her condition. We'll still send someone, but it may take longer as we're prioritizing rescue operations.\"\n\nHelp arrives, but a direct call to 1220 would have been faster and more appropriate.",
+          "outcome": "help_partial"
+        },
+        "1343": {
+          "type": "wrong",
+          "icon": "📞",
+          "title": "Power Outage Line",
+          "message": "\"Power outage reporting line. Please hold...\"\n\n[Automated menu plays]\n\n\"Press 1 to report an outage. Press 2 to check restoration status...\"\n\nThis isn't what you need. You hang up and lose precious time.\n\nWhat was the health advice number again?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "default": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Number Not Recognized",
+          "message": "Beep... beep... beep...\n\n\"The number you have dialed is not in service.\"\n\nThat number doesn't exist. You need one of the real emergency lines.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        }
+      },
+      "elderly_medical": {
+        "1220": {
+          "type": "success",
+          "icon": "✓",
+          "title": "Family Doctor Advice Line",
+          "message": "\"Health advice line, how can I help?\"\n\nYou explain the situation: your relative is weak, dizzy, blood pressure feels wrong. Not life-threatening, but they need help and the roads are blocked.\n\n\"You did the right thing calling. Based on what you're describing, they need fluids and monitoring. I'm connecting you with crisis medical support who can send someone directly to you.\"\n\nWithin the hour, a medical team arrives. They stabilize your relative and check on you both.\n\nYou called the right number for the right situation.",
+          "outcome": "help_success"
+        },
+        "112": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Emergency Line",
+          "message": "\"112, what is your emergency?\"\n\nYou explain the situation.\n\n\"This line is for life-threatening emergencies. Your relative's condition, while concerning, is not immediately life-threatening. You're tying up resources needed for critical cases.\"\n\nThey transfer you, but it takes time. Help will arrive, but delayed.",
+          "outcome": "help_delayed"
+        },
+        "1247": {
+          "type": "partial",
+          "icon": "◐",
+          "title": "Rescue Coordination",
+          "message": "\"Rescue coordination, how can we help?\"\n\nYou explain the situation.\n\n\"We can dispatch assistance, but for medical advice you should call 1220, the family doctor line. They can better assess your relative's condition. We'll still send someone, but it may take longer.\"\n\nHelp arrives eventually. A direct call to 1220 would have been faster.",
+          "outcome": "help_partial"
+        },
+        "1343": {
+          "type": "wrong",
+          "icon": "📞",
+          "title": "Power Outage Line",
+          "message": "\"Power outage reporting line. Please hold...\"\n\n[Automated menu plays]\n\n\"Press 1 to report an outage. Press 2 to check restoration status...\"\n\nThis isn't what you need. You hang up and lose precious time.\n\nWhat was the health advice number again?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "default": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Number Not Recognized",
+          "message": "Beep... beep... beep...\n\n\"The number you have dialed is not in service.\"\n\nThat number doesn't exist. Try one of the real emergency lines.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        }
+      },
+      "rescue_coordination": {
+        "1247": {
+          "type": "success",
+          "icon": "✓",
+          "title": "Rescue Coordination",
+          "message": "\"Rescue coordination, how can we help?\"\n\nYou explain the situation: your relative is in distress, {{childrenNeed}}, the roads are blocked. You need someone to come to you.\n\n\"Understood. We handle exactly this: coordinating rescue when people can't leave. We're dispatching a team to your address now.\"\n\nA rescue team arrives within the hour. They help stabilize your relative on site and confirm your address is safe.\n\nYou called the right number.",
+          "outcome": "help_success"
+        },
+        "112": {
+          "type": "partial",
+          "icon": "◐",
+          "title": "Emergency Line",
+          "message": "\"112, what is your emergency?\"\n\nYou explain the situation.\n\n\"We can try to help. For coordinating a rescue team to come to you, 1247 is actually the right number, but we'll pass this along.\"\n\nIt takes longer than it should. Help eventually arrives, but the coordination wasn't ideal.",
+          "outcome": "help_partial"
+        },
+        "1220": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Family Doctor Advice Line",
+          "message": "\"Health advice line, how can I help?\"\n\nYou explain the situation: your relative is in serious distress, you can't leave because of {{childrenOf}}, you need someone to come.\n\n\"I can give medical advice, but coordinating a physical rescue is outside what we do. You need to call 1247, rescue coordination. They can send a team directly to you.\"\n\nYou lose precious time. What was the rescue number again?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "1343": {
+          "type": "wrong",
+          "icon": "📞",
+          "title": "Power Outage Line",
+          "message": "\"Power outage reporting line. Please hold...\"\n\n[Automated menu plays]\n\n\"Press 1 to report an outage. Press 2 to check restoration status...\"\n\nThis isn't what you need at all. You hang up, frustrated.\n\nWhat was the rescue coordination number again?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "default": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Number Not Recognized",
+          "message": "Beep... beep... beep...\n\n\"The number you have dialed is not in service.\"\n\nThat number doesn't exist. You need the line that sends help directly to you.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        }
+      },
+      "child_emergency": {
+        "112": {
+          "type": "success",
+          "icon": "✓",
+          "title": "Emergency Services",
+          "message": "\"112, what is your emergency?\"\n\nYou describe the situation: your child has broken out in hives, throat is swelling, can't breathe properly.\n\n\"This is anaphylaxis. Keep them calm and upright. Do you have an EpiPen? An ambulance is on the way. Keep this line open.\"\n\nThe paramedics arrive and administer epinephrine immediately. Your child stabilizes.\n\n112 was exactly the right call for a life-threatening emergency.",
+          "outcome": "help_success"
+        },
+        "1220": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Family Doctor Advice Line",
+          "message": "\"Health advice line, how can I help?\"\n\nYou describe the swelling throat, the hives.\n\n\"This sounds like anaphylaxis. This is a life-threatening emergency. You need to call 112 immediately. Every second counts. Hang up and call 112 now.\"\n\nYou lose precious seconds. What was the emergency number again?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "1247": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Rescue Coordination",
+          "message": "\"Rescue coordination, how can we help?\"\n\nYou describe your child's condition.\n\n\"This is a medical emergency. You need 112 immediately. We coordinate logistics, not medical emergencies. Call 112 now.\"\n\nYou lose precious time. What was the emergency number again?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "1343": {
+          "type": "wrong",
+          "icon": "📞",
+          "title": "Power Outage Line",
+          "message": "\"Power outage reporting line. Please hold...\"\n\n[Automated menu plays]\n\nYou hang up immediately. Wrong number entirely.\n\nYour child needs emergency help. What was that number?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "default": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Number Not Recognized",
+          "message": "Beep... beep... beep...\n\n\"The number you have dialed is not in service.\"\n\nYour child needs help right now. That number doesn't exist. Try the right emergency line.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        }
+      },
+      "power_outage": {
+        "1343": {
+          "type": "success",
+          "icon": "✓",
+          "title": "Power Outage Reporting",
+          "message": "\"Power outage reporting. What's your address?\"\n\nYou report the outage and mention you've been without power for over 12 hours.{{feeling}}\n\n\"Thank you. We're logging this area as a priority. There's been widespread outage. We also have a welfare check team. I'm noting your address.\"\n\nWithin hours, a welfare check arrives. The power comes back on by evening.\n\n1343 was exactly the right number.",
+          "outcome": "help_success"
+        },
+        "112": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Emergency Line",
+          "message": "\"112, what is your emergency?\"\n\nYou explain you've had no power for 12 hours{{feelingShort}}.\n\n\"For power outages, please call 1343. That's the dedicated line. If your condition worsens to a medical emergency, call back here. For now, keep warm and call 1343.\"\n\nThey log the call but it adds to their load. You need to try 1343.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "1220": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Family Doctor Advice Line",
+          "message": "\"Health advice line, how can I help?\"\n\nYou explain the situation: power out{{feelingShort}}.\n\n\"For power outages, you need to call 1343. If you're feeling faint, that could be from cold. Keep warm, drink water. But the outage itself should be reported to 1343.\"\n\nNot the right number for this. Try 1343.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "1247": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Rescue Coordination",
+          "message": "\"Rescue coordination, how can we help?\"\n\nYou explain the situation.\n\n\"For power outages, please call 1343, the power company's emergency line. If you need physical rescue, call back. For now, contact 1343.\"\n\nNot the right number. Try 1343.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "default": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Number Not Recognized",
+          "message": "Beep... beep... beep...\n\n\"The number you have dialed is not in service.\"\n\nThat number doesn't exist. Try one of the real emergency lines.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        }
+      }
+    }
+  },
+
+  "breakingNews": {
+    "channel": "ETV 1",
+    "live": "● LIVE",
+    "banner": "BREAKING NEWS",
+    "lines": [
+      "Severe storm warning across all of Estonia.",
+      "Coastal and inland regions alike affected.",
+      "Wind speeds up to 120 km/h expected tonight.",
+      "Storm arrives at 22:00."
+    ],
+    "ticker": "⚠  STORM WARNING ISSUED NATIONWIDE: COASTAL AND INLAND REGIONS  •  RESIDENTS ADVISED TO PREPARE  •  STAY INDOORS AFTER 21:00  •  POWER OUTAGES EXPECTED  •  EMERGENCY SERVICES ON STANDBY  •  ",
+    "tickerLabel": "ALERT",
+    "continue": "Continue"
+  },
+
+  "stormArrival": {
+    "time": "3:47 AM",
+    "label": "The storm has arrived."
+  },
+
+  "sms": {
+    "contact": "EE-ALARM",
+    "contactSub": "National Crisis Management Centre",
+    "time": "now",
+    "alertTag": "⚠ STORM ALERT",
+    "body": "A severe storm warning has been issued for your region. Significant power outages, disrupted water supply, and road closures are anticipated in the coming hours.",
+    "body2": "Secure adequate supplies of drinking water, non-perishable food, medications, emergency lighting, and a heat source. Stay indoors and monitor official broadcast channels for further instructions.",
+    "acknowledge": "Acknowledge"
+  },
+
+  "radioBroadcast": {
+    "title": "Emergency Broadcast",
+    "static": "[STATIC CRACKLE]",
+    "line1": "This is an emergency broadcast from the National Crisis Center.",
+    "line2": "A severe storm is affecting coastal regions. Power outages have been reported across multiple districts.",
+    "line3": "Stay indoors. Conserve phone battery. Check on elderly neighbors if safe to do so.",
+    "numbersTitle": "Emergency Numbers",
+    "number112": "Life-threatening emergency",
+    "number1220": "Family doctor / health advice",
+    "number1247": "Rescue coordination",
+    "number1343": "Power outage reporting",
+    "hint": "🗒️ Write these numbers down. You may need them later.",
+    "openNotebook": "Tap to open your notebook",
+    "continue": "Continue"
+  },
+
+  "store": {
+    "warningTitle": "Every second counts",
+    "warningBody": "The storm is closing in. You don't have time to browse: grab only what you genuinely need and get out.",
+    "warningRule": "The trip to the store and back costs 20 minutes. Each item you pick up costs 1 more. Choose wisely.",
+    "soldOutRule": "The storm is close: water and batteries are sold out.",
+    "soldOut": "Sold out",
+    "waterCarry": "{n}L, all you can carry",
+    "warningBtn": "Enter the store →",
+    "headerTitle": "Emergency Shopping",
+    "headerSubtitle": "Grab what you need before the storm hits",
+    "basketLabel": "🛒 Basket",
+    "basketEmpty": "Click items to add them",
+    "checkout": "Checkout",
+    "categories": {
+      "essentials": { "label": "Essentials", "description": "Some are must-haves, others depend on what you already have" },
+      "food": { "label": "Food & Drink", "description": "Choose non-perishables that don't need refrigeration" },
+      "luxury": { "label": "Luxury", "description": "Is this really the time?" }
+    },
+    "items": {
+      "water":          { "name": "Bottled Water",       "description": "Several litres" },
+      "batteries":      { "name": "AA Batteries",        "description": "Pack of 8, powers everything" },
+      "candles":        { "name": "Emergency Candles",    "description": "Burns 8 hrs each" },
+      "first_aid":      { "name": "First Aid Kit",        "description": "Bandages, antiseptic" },
+      "medicines":      { "name": "Pharmacy medicines",   "description": "Replace expired, top up low" },
+      "blanket":        { "name": "Emergency Blanket",    "description": "Retains 90% body heat" },
+      "flashlight":     { "name": "Flashlight",           "description": "Dedicated, dependable light" },
+      "headlamp":       { "name": "Headlamp",             "description": "Hands-free light" },
+      "lantern":        { "name": "Lantern",              "description": "Lights a whole room" },
+      "matches":        { "name": "Waterproof Matches",   "description": "Strike anywhere", "feedback": "Handy backup, but a lighter does the same job for less. Worth having if you have no lighter." },
+      "power_bank":     { "name": "Power Bank",           "description": "20,000 mAh", "feedback": "Gives your phone a few extra charges, but AA batteries last far longer for radios and torches." },
+      "hand_sanitizer": { "name": "Hand Sanitizer",       "description": "No running water needed", "feedback": "Useful when the tap is dry, but stored water and soap does the same job and costs less." },
+      "radio_manual":   { "name": "Hand-crank Radio",     "description": "No batteries needed", "feedback": "Works without batteries, a genuine backup. But if you already have AA batteries, a standard battery radio is lighter and easier." },
+      "whistle":        { "name": "Emergency Whistle",    "description": "Signal for help", "feedback": "Vital if you might need outdoor rescue, but low priority if you're sheltering at home." },
+      "scented_candle": { "name": "Scented Candle",       "description": "Decorative candle", "feedback": "It gives some light, but melts faster than proper emergency candles and won't last the night." },
+      "canned":         { "name": "Canned Food",          "description": "Meat, fish, veg" },
+      "crackers":       { "name": "Crackers & Biscuits",  "description": "Long shelf life" },
+      "nuts":           { "name": "Nuts & Dried Fruit",   "description": "High energy" },
+      "energy_bars":    { "name": "Energy Bars",          "description": "Ready to eat" },
+      "chocolate":      { "name": "Chocolate",            "description": "Quick energy boost" },
+      "bread":          { "name": "Long-life Bread",      "description": "Won't go stale" },
+      "honey_jam":      { "name": "Honey & Jam",          "description": "Lasts indefinitely" },
+      "peanut_butter":  { "name": "Peanut Butter",        "description": "High protein & calories" },
+      "dried":          { "name": "Dried Foods",          "description": "Pasta, rice, oats", "feedback": "Pasta and rice need cooking. Oats are fine as-is." },
+      "instant_noodles":{ "name": "Instant Noodles",      "description": "Just add water", "feedback": "You'll need a heat source and water to prepare these." },
+      "frozen":         { "name": "Frozen Meals",         "description": "Microwave meals", "feedback": "No power = no freezer. These will spoil within hours." },
+      "milk":           { "name": "Fresh Milk",           "description": "1 litre carton", "feedback": "Spoils fast without a fridge. Buy UHT milk instead." },
+      "fresh":          { "name": "Fresh Vegetables",     "description": "Salad, tomatoes", "feedback": "Will wilt and rot without refrigeration." },
+      "yogurt":         { "name": "Yogurt",               "description": "Dairy cups", "feedback": "Needs to stay cold. It won't last." },
+      "sushi":          { "name": "Fresh Sushi",          "description": "Ready-made rolls", "feedback": "Raw fish spoils dangerously fast without refrigeration." },
+      "deli":           { "name": "Deli Meats",           "description": "Sliced ham & turkey", "feedback": "Spoils in hours without refrigeration." },
+      "birthday_cake":  { "name": "Birthday Cake",        "description": "Cream frosted cake", "feedback": "Perishable, heavy, and not exactly survival food." },
+      "playing_cards":  { "name": "Playing Cards",        "description": "No power needed!" },
+      "board_game":     { "name": "Board Game",           "description": "Pass the time", "feedback": "Fair enough, at least it doesn't need electricity." },
+      "book":           { "name": "Paperback Book",       "description": "Something to read", "feedback": "Not a bad choice: books work in the dark with a candle." },
+      "cigarettes":     { "name": "Cigarettes",           "description": "Pack of 20", "feedback": "A fire hazard and health risk, the last thing you need right now." },
+      "alcohol":        { "name": "Beer & Wine",          "description": "Mixed selection", "feedback": "Alcohol impairs judgment exactly when you need it most. And it dehydrates you." },
+      "energy_drink":   { "name": "Energy Drinks",        "description": "Crate of cans", "feedback": "Loaded with sugar and caffeine. It will spike and crash your energy." },
+      "video_games":    { "name": "Video Games",          "description": "Console + games", "feedback": "No power, no gaming. This stays on the shelf." },
+      "tv":             { "name": "New Television",       "description": "55-inch smart TV", "feedback": "You can't carry this, and there's no power anyway." },
+      "fashion":        { "name": "Fashion Clothes",      "description": "Seasonal collection", "feedback": "Style won't keep you warm when the heating dies." },
+      "perfume":        { "name": "Luxury Perfume",       "description": "Designer fragrance", "feedback": "Smelling great won't help you survive the storm." },
+      "espresso":       { "name": "Espresso Machine",     "description": "Premium coffee maker", "feedback": "Needs electricity and running water. Leave it." },
+      "flowers":        { "name": "Fresh Flowers",        "description": "Bouquet of roses", "feedback": "These will wilt before the storm even hits." },
+      "sunglasses":     { "name": "Designer Sunglasses",  "description": "Limited edition", "feedback": "Hard to see the appeal when there's a storm coming." },
+      "gym_weights":    { "name": "Dumbbells",            "description": "Heavy iron set", "feedback": "Great in normal life, completely useless right now." }
+    }
+  },
+
+  "waterCalc": {
+    "screen1Title": "Water Preparation",
+    "screen1Subtitle": "Before you start filling containers…",
+    "screen1Text": "There {{isAre}} <strong>{{people}} {{personPeople}}</strong> in your household. The storm is forecast to last up to <strong>{{days}} days</strong>.",
+    "screen1Text2": "Each person needs <strong>{{lPerDay}} litres</strong> of water per day. Work out the total for your household.",
+    "screen1Note": "🗒️ <strong>Write these numbers down now</strong>. They won't be on screen when you come back.",
+    "screen1Btn": "Go check what you have →",
+    "screen1Back": "← Back to preparation",
+    "screen2Title": "How much water do you need?",
+    "screen2Subtitle": "Choose the amount that covers your household",
+    "screen2Note": "🗒️ <strong>Check your notes</strong>: did you write the numbers down before you went?",
+    "screen2BtnCorrect": "Done, back to preparation",
+    "screen2BtnWrong": "Continue anyway →",
+    "feedbackOneDay": "That's only 1 day of water. You need {{days}} days' worth.",
+    "feedbackCorrect": "Exactly right. {{lPerDay}}L × {{people}} {{peopleWord}} × {{days}} days = {{total}} litres.",
+    "personOne": "person",
+    "personMany": "people",
+    "feedbackTwoL": "That uses only 2L per person per day. The guideline is {{lPerDay}}L.",
+    "feedbackRidiculous": "That's more than most households use in a normal week.",
+    "screen3Title": "Check Your Water Supply",
+    "screen3TitleEstimate": "Your Water Supply",
+    "screen3Subtitle": "What did you find?",
+    "screen3SubtitleEstimate": "Your best guess",
+    "screen3Text": "Count everything you found: bottles, jugs, pitchers, kettles, any other containers.",
+    "screen3TextEstimate": "You couldn't check right now. Think of the bottles, jugs and kettles you usually have.",
+    "screen3Text2": "How many litres do you have at home?",
+    "screen3Text2Estimate": "Roughly how many litres do you think you have?",
+    "screen3Unit": "litres",
+    "screen3Hint": "Enter 0 if you have nothing stored. That's okay, we'll work with what we have.",
+    "screen3Btn": "Now work out how much you need →",
+    "is": "is",
+    "are": "are",
+    "person": "person",
+    "people": "people",
+    "daysLabel": "days",
+    "rateLabel": "litres each per day"
+  },
+
+  "goCheck": {
+    "title": "Go and Look, For Real",
+    "tasks": {
+      "kitchen": {
+        "subtitle": "Walk to your kitchen and see what's actually there",
+        "body": "🗒️ The storm clock keeps running while you're gone. Come back as soon as you've looked."
+      },
+      "flashlight": {
+        "subtitle": "Go find your flashlight and switch it on",
+        "body": "🗒️ Does it work? How strong is the beam? The storm clock keeps running while you're gone."
+      },
+      "radio": {
+        "subtitle": "Go find your battery radio and turn it on",
+        "body": "🗒️ Does it still pick up a station? The storm clock keeps running while you're gone."
+      },
+      "light_batteries": {
+        "subtitle": "Go look for spare batteries that fit",
+        "body": "🗒️ Drawers, boxes, the junk drawer. Check the size and that they are unused. The storm clock keeps running while you're gone."
+      },
+      "radio_batteries": {
+        "subtitle": "Go look for spare batteries that fit",
+        "body": "🗒️ Drawers, boxes, the junk drawer. Check the size and that they are unused. The storm clock keeps running while you're gone."
+      },
+      "water": {
+        "subtitle": "Go count the water you already have stored",
+        "body": "🗒️ Bottles, jugs, pitchers, kettles, anything holding drinkable water. The storm clock keeps running while you're gone."
+      },
+      "medicines": {
+        "subtitle": "Now go check your own medicines, wherever you keep them",
+        "body": "🗒️ Cabinet, kitchen drawer, bedside, handbag. Look for the same three things: out of date, running low, needs to stay cold. The storm clock keeps running while you're gone."
+      },
+      "home": {
+        "subtitle": "Walk through your home: windows, heating, pipes",
+        "body": "🗒️ Look for the draughty spots and the cold corners. The storm clock keeps running while you're gone."
+      }
+    },
+    "away": "Time away",
+    "cost": "−{{minutes}} min from your window",
+    "cappedTag": "(capped)",
+    "backBtn": "I'm back",
+    "backBtnLocked": "I'm back · {{seconds}}s",
+    "skipBtn": "I can't check right now"
+  },
+
+  "pantry": {
+    "title": "Check Your Kitchen",
+    "subtitle": "Tick everything you actually have at home right now",
+    "subtitleEstimate": "Tick what you think you have at home",
+    "realCheckNote": "🗒️ <strong>Go look in your real kitchen</strong>. Be honest, don't guess.",
+    "realCheckNoteEstimate": "🗒️ <strong>From memory this time</strong>. Check your real kitchen when you can.",
+    "items": {
+      "bread": "Bread",
+      "canned": "Canned goods",
+      "nuts_pb": "Nuts / peanut butter",
+      "produce": "Fresh produce",
+      "dairy": "Milk / dairy",
+      "frozen": "Frozen meals",
+      "kid_snacks": "Crackers / kid snacks",
+      "soft_food": "Honey, jam, oats"
+    },
+    "spoilReason": {
+      "bread": "stale in ~1 day",
+      "produce": "spoils without a cold fridge",
+      "dairy": "spoils without a cold fridge",
+      "frozen": "thaws when the power dies"
+    },
+    "continueBtn": "See what I have →",
+    "backBtn": "← Back",
+    "summaryTitle": "Your Kitchen Report",
+    "summarySubtitle": "Two lists to keep in mind",
+    "useFirstTitle": "Use first (won't last 3 days)",
+    "useFirstEmpty": "Nothing here that needs to be eaten quickly.",
+    "gapsTitle": "Add at the store",
+    "gapsEmpty": "Your kitchen already covers the basics. Nice.",
+    "gapLabels": {
+      "shelf_stable_protein": "Shelf-stable protein (canned beans/fish, nuts, peanut butter)",
+      "no_cook_food": "No-cook food that's ready to eat",
+      "kid_snack": "A kid-friendly snack",
+      "soft_food": "Soft food that's easy to eat",
+      "soft_food_named": "Soft food that's easy for {{name}} to eat"
+    },
+    "medReminder": "Don't forget {{name}}'s medication. Check the dose for the next 3 days.",
+    "elderlyFallback": "their",
+    "doneBtn": "Done, back to preparation",
+    "editBtn": "← Re-check items"
+  },
+
+  "shopReceipt": {
+    "inBag": "In your bag",
+    "missing": "Still missing",
+    "notes": {
+      "water": "Tops up your supply.",
+      "waterCapped": "Too heavy to carry more. {n}L still to get.",
+      "batteries": "For the flashlight and radio.",
+      "flashlight": "The one light worth having above all others.",
+      "powerbank": "Keeps your phone alive through the outage.",
+      "lighting": "Rounds out your lighting.",
+      "matches": "So your candles aren't dead weight.",
+      "warm": "Trap more heat through the cold nights.",
+      "meds": "Expired ones replaced, low ones topped up.",
+      "goodFood": "Good picks: no fridge or cooking needed.",
+      "cookFood": "Needs cooking. You might not be able to cook without power."
+    },
+    "noFood": "You didn't grab much useful food. Hopefully what's in the kitchen will be enough.",
+    "foodTitle": "Remember for real emergencies:",
+    "foodList": [
+      "Canned food (meat, fish, vegetables, fruit)",
+      "Crackers, biscuits, long-life bread",
+      "Nuts, dried fruit, energy bars",
+      "Chocolate, honey, jam",
+      "Avoid anything that needs refrigeration or cooking!"
+    ]
+  },
+
+  "storeNote": {
+    "title": "Your shopping note",
+    "subtitle": "From your kitchen check",
+    "covered": "covered",
+    "labels": {
+      "shelf_stable_protein": "Shelf-stable protein",
+      "no_cook_food": "No-cook food",
+      "kid_snack": "Kid-friendly snack",
+      "soft_food": "Soft food"
+    }
+  },
+
+  "homeSetup": {
+    "title": "Walk Through Your Home",
+    "subtitle": "Tell us about where you live: it shapes how the cold hits",
+    "realCheckNote": "🗒️ <strong>Look around your real home</strong>: building, heating, windows, pipes. Don't guess.",
+    "realCheckNoteEstimate": "🗒️ <strong>From memory this time</strong>: building, heating, windows, pipes. Check for real when you can.",
+    "buildingTitle": "What kind of building?",
+    "buildingTypes": {
+      "apartment": "Apartment / flat",
+      "detached": "Detached house",
+      "terraced": "Terraced / row house",
+      "rural": "Old or rural house"
+    },
+    "heatingTitle": "How is it heated?",
+    "heatingTypes": {
+      "district": "District / central heating",
+      "electric": "Electric heaters or floor",
+      "wood_gas": "Wood stove or gas"
+    },
+    "itemsTitle": "What else is true about it?",
+    "items": {
+      "old_windows": "Old or single-pane windows",
+      "balcony_door": "Balcony door or big glass",
+      "exposed_layout": "Top floor / corner / freestanding",
+      "exposed_pipes": "Exposed pipes (basement, garage, outside wall)"
+    },
+    "continueBtn": "See what to focus on →",
+    "continueHint": "Pick a building and heating type",
+    "backBtn": "← Back",
+    "summaryTitle": "Your Home Report",
+    "summarySubtitle": "What matters most for keeping warm",
+    "weakSpotsTitle": "Weak spots to seal before the storm",
+    "weakSpotsEmpty": "No obvious weak spots. Still seal up before the storm.",
+    "weakSpotLabels": {
+      "old_windows": "Old windows (biggest heat loss)",
+      "balcony_door": "Balcony door / large glass area",
+      "exposed_pipes": "Exposed pipes (burst risk)"
+    },
+    "fixedTitle": "Fixed facts to plan around",
+    "fixedLabels": {
+      "detached": "A detached house loses heat on every side. Seal hard and pick one room to hold warmth.",
+      "rural": "An older or rural house tends to leak heat: sealing and a backup heat source matter more here.",
+      "exposed_layout": "A top-floor, corner, or freestanding home is more exposed to the cold. You can't change that, so plan to compensate: seal thoroughly and concentrate heat in one room."
+    },
+    "tipsTitle": "Good to know",
+    "tipLabels": {
+      "no_stove_aspirational": "No wood stove or gas? Sealing and a warm room cover ~80% of the win. A stove is gold if you ever add one.",
+      "apartment_neighbors": "In a flat, your neighbors' walls help. Close doors to less-used rooms to use that warmth."
+    },
+    "doneBtn": "Done, start preparing",
+    "editBtn": "← Re-check"
+  },
+
+  "heatNote": {
+    "title": "Your home priorities",
+    "covered": "done",
+    "chips": {
+      "seal_house": "Seal the house",
+      "seal_weak_spots": "Seal weak spots",
+      "insulate_pipes": "Insulate exposed pipes",
+      "concentrate_heat": "Set up a warm room"
+    },
+    "writeDown": "Write these priorities in your notebook. You'll want them when the storm hits.",
+    "tips": {
+      "no_stove": "No wood stove or gas means you can't make new heat once the power's out, so keep the heat you have: seal the house and set up one warm room (the actions below)."
+    }
+  },
+
+  "lightAudit": {
+    "title": "What Light Do You Have?",
+    "subtitle": "Tick the light sources you actually own",
+    "realCheckNote": "🗒️ <strong>Check your real home</strong>: drawers, closets, the car. Don't count what you mean to buy.",
+    "items": {
+      "flashlight": "Flashlight",
+      "headlamp": "Headlamp (hands-free)",
+      "lantern": "Lantern (lights a room)",
+      "candles": "Candles",
+      "matches": "Matches or lighter",
+      "power_bank": "Power bank"
+    },
+    "continueBtn": "See what to focus on →",
+    "backBtn": "← Back",
+    "summaryTitle": "Your Light Report",
+    "summarySubtitle": "What's missing for a power cut at night",
+    "gapsTitle": "Gaps to fill",
+    "gapsEmpty": "You're well stocked. Still test everything before the storm.",
+    "gapLabels": {
+      "no_flashlight": "No dedicated flashlight (the #1 thing to own)",
+      "no_handsfree": "No hands-free light: a headlamp frees your hands",
+      "no_area": "No area light: a lantern lights a whole room",
+      "candles_no_matches": "Candles but no matches or lighter: keep a way to light them with them",
+      "no_powerbank": "No power bank to keep your phone alive"
+    },
+    "tipsTitle": "Good to know",
+    "tipLabels": {
+      "candle_safety": "Candles are backup only: open flame is a top cause of outage fires. Never leave one unattended.",
+      "battery_rotation": "Keep spare batteries in the sizes your devices use, and rotate old stock so it's never flat."
+    },
+    "doneBtn": "Done, start preparing",
+    "editBtn": "← Re-check"
+  },
+
+  "lightNote": {
+    "title": "Your light priorities",
+    "covered": "done",
+    "chips": {
+      "fresh_batteries": "Get fresh batteries for the flashlight",
+      "get_flashlight": "Sort out a dedicated flashlight",
+      "get_handsfree": "Set up a hands-free light (headlamp)",
+      "get_area": "Set up an area light (lantern)",
+      "charge_powerbank": "Charge a power bank for your phone",
+      "make_it_last": "Plan how to make your light last 3 nights"
+    },
+    "onList": "on shopping list",
+    "writeDown": "Write your light plan in your notebook: which light to reach for first, and how to stretch it across all three nights.",
+    "tips": {
+      "candle_safety": "Using candles? Keep them away from anything that burns and never leave them unattended."
+    }
+  },
+
+  "notebook": {
+    "title": "My Notebook",
+    "subtitle": "Your own notes. Open anytime, even during the storm. Topics appear as you play. Saved automatically.",
+    "topicsHint": "This is your free space. As you play, new topics will open here for things worth remembering.",
+    "open": "Open notebook",
+    "close": "Close",
+    "autosaved": "Saved automatically",
+    "nudge": "Worth noting:",
+    "sections": {
+      "numbers": {
+        "label": "Emergency numbers",
+        "placeholder": "Write down the numbers you'll want to remember, and when to use each."
+      },
+      "home": {
+        "label": "Home plan",
+        "placeholder": "How you'll keep warm and lit if the power goes…"
+      },
+      "meds": {
+        "label": "Medicines",
+        "placeholder": "What to sort out in the medicine cabinet…"
+      },
+      "other": {
+        "label": "Notes",
+        "placeholder": "Write down anything you want to remember…"
+      }
+    }
+  },
+
+  "shoppingList": {
+    "title": "Shopping list",
+    "hint": "Added as you prep. Visit the store before the storm to buy it all.",
+    "hintInStore": "Cross-check this against your basket before you check out.",
+    "items": {
+      "water": "Bottled water",
+      "water_amount": "Bottled water ({n}L)",
+      "food": "Emergency food",
+      "flashlight": "Flashlight",
+      "batteries": "Batteries",
+      "powerbank": "Power bank",
+      "headlamp": "Headlamp",
+      "lantern": "Lantern",
+      "matches": "Matches / lighter",
+      "warm": "Blankets & warm supplies",
+      "meds": "Medicines",
+      "radio": "Radio (battery or hand-crank)"
+    }
+  },
+
+  "flashlightSearch": {
+    "title": "3:47 AM, pitch dark",
+    "inTheDark": "in the dark",
+    "remind": {
+      "bedside": "You keep a light on the bedside table. Sweep the glow to it and tap.",
+      "hallway": "You keep a light on the hallway shelf. Sweep the glow to it and tap.",
+      "none": "You're not sure where you left it. Sweep the glow around and tap spots to search."
+    },
+    "spots": {
+      "bedside": "Bedside table",
+      "hallway": "Hallway shelf",
+      "coat": "Coat pocket",
+      "junk_drawer": "Junk drawer",
+      "coffee_table": "Coffee table"
+    },
+    "reveals": {
+      "bedside": "A glass of water and a charging cable.",
+      "hallway": "Keys and a stack of unopened mail.",
+      "coat": "Loose change and an old receipt.",
+      "junk_drawer": "Tape, dead pens, tangled cables…",
+      "coffee_table": "A candle, but no matches here."
+    },
+    "foundKnown": "Right where you left it.",
+    "foundFumble": "Found it, finally.",
+    "giveUp": "Give up, use your phone",
+    "giveUpNoLight": "Use your phone as a light",
+    "noLightRealize": "There's no flashlight anywhere. You never set one aside. Your phone is the only light left.",
+    "continue": "Continue"
+  },
+
+  "rumorSort": {
+    "title": "Signal vs Noise",
+    "summaryTitle": "Signal vs Noise",
+    "subtitle": "Messages are flooding in as the storm builds. What do you do with each?",
+    "officialBadge": "Official",
+    "verdicts": {
+      "trust": "Trust",
+      "verify": "Verify",
+      "ignore": "Ignore"
+    },
+    "correct": "Good call.",
+    "incorrect": "Careful.",
+    "shouldBe": "Better to",
+    "scoreLabel": "sorted well",
+    "next": "Next",
+    "seeResult": "See result",
+    "done": "Continue",
+    "takeaway": "<strong>Trust</strong> official sources: an EE-ALARM phone alert, the emergency broadcast on Vikerraadio, or kriis.ee. <strong>Verify</strong> anything plausible but unconfirmed before acting on it. <strong>Ignore</strong> (and never forward) messages built on urgency, secrecy, or 'share now'. In a crisis, a rumour you spread can do real harm.",
+    "messages": {
+      "gov_alert": {
+        "channel": "EE-ALARM",
+        "text": "Government emergency alert: severe storm overnight. Stay indoors. Power outages of 24–48h possible. Follow official channels.",
+        "why": "This is the official public warning system. Trust it and act on it."
+      },
+      "water_poison": {
+        "channel": "Social media",
+        "text": "🚨 The tap water is CONTAMINATED across the city!! Authorities are hiding it. SHARE before this gets deleted!!",
+        "why": "Urgency, secrecy, 'share before it's deleted', and no official source: a textbook rumour. Don't act on it, and don't spread it."
+      },
+      "free_fuel": {
+        "channel": "Group chat",
+        "text": "My neighbour says the petrol station on the corner is giving out free fuel, huge queue already.",
+        "why": "Plausible, but it's hearsay that could send a dangerous crowd rushing out. Don't pass it on; check an official source before acting."
+      },
+      "radio_advice": {
+        "channel": "Vikerraadio",
+        "text": "Emergency broadcast: the Rescue Board advises charging your devices now and checking on elderly neighbours. Power is expected back within ~36 hours.",
+        "why": "The official emergency broadcaster carrying authorities' advice. Trustworthy, act on it."
+      },
+      "chain_forward": {
+        "channel": "Forwarded message",
+        "text": "⚠ Forward this to 10 people within the hour or the emergency alert network will shut down in your area!",
+        "why": "A chain-letter scare. Real alert systems don't work this way. Ignore it and never forward it."
+      },
+      "bridge_photo": {
+        "channel": "Social media",
+        "text": "A photo is going around of a collapsed bridge on the main road. Is it real?",
+        "why": "A photo can be old or from somewhere else entirely. Verify against official info before believing or sharing it."
+      }
+    }
+  },
+
+  "cabinetCheck": {
+    "title": "Sort This Medicine Shelf",
+    "summaryTitle": "Shelf Sorted",
+    "subtitle": "Practise here first: read each label and judge it against the next 6 months, not just this storm.",
+    "hint": "Tap an item to read its label.",
+    "fridgeTag": "Keep refrigerated",
+    "expLabel": "EXP",
+    "todayLabel": "Today: {{date}}",
+    "verdicts": {
+      "keep": "Keep",
+      "restock": "Restock",
+      "toss": "Bin & replace"
+    },
+    "verdictHints": {
+      "keep": "Good and enough: nothing to buy",
+      "restock": "Fine, but running low: buy more, keep this",
+      "toss": "Expired or unsafe: throw out AND buy new"
+    },
+    "correct": "Good call.",
+    "incorrect": "Careful. Best answer: “{{verdict}}”",
+    "scoreLabel": "sorted correctly",
+    "restockTitle": "Add to your shopping list",
+    "seeList": "See your list",
+    "done": "Continue",
+    "takeaway": "<strong>Check expiry dates</strong> twice a year. Keep a <strong>7-day buffer</strong> of any prescription. <strong>Get rid of expired medicines</strong> safely: return them to a pharmacy, never the bin. And know which medicines must <strong>stay cold</strong> if the power fails.",
+    "items": {
+      "painkillers": {
+        "name": "Painkillers",
+        "qty": "Unopened box",
+        "why": "That date was 8 months ago. Expired painkillers lose strength. Bin them and add a fresh box to your list."
+      },
+      "plasters": {
+        "name": "Plasters",
+        "qty": "20 in the box",
+        "why": "Years left on the date and plenty in the box. Keep it: the backbone of your first-aid kit."
+      },
+      "antiseptic": {
+        "name": "Antiseptic",
+        "qty": "A few drops left",
+        "why": "The date is fine. The bottle isn't. Nearly out, so restock it. You'll want it for cleaning cuts when you can't just pop to a clinic."
+      },
+      "allergy": {
+        "name": "Allergy tablets",
+        "qty": "Half a pack",
+        "why": "That date passed last month. Bin it, and if anyone reacts to pollen, dust or stings, replace it so it works when needed."
+      },
+      "vitamins": {
+        "name": "Daily vitamins",
+        "qty": "Most of the jar",
+        "why": "Nine months left and plenty in the jar: fine to keep. Just don't let it crowd out the medicines that actually matter in a crisis."
+      },
+      "bp_pills": {
+        "name": "Blood-pressure pills",
+        "qty": "5 tablets left",
+        "why": "The date is nearly a year off, but that's not the problem: this is a daily prescription with 5 tablets left. Restock now and keep a 7-day buffer, so a closed pharmacy never catches you out."
+      },
+      "insulin": {
+        "name": "Insulin",
+        "qty": "Half a pen left",
+        "why": "Date and quantity are both fine: keep it. The catch is cold: in an outage the fridge holds about 4 hours closed, then move it to a cool bag with ice packs. Ask your pharmacist how long yours can be out."
+      },
+      "fever_syrup": {
+        "name": "Child's fever syrup",
+        "qty": "Half a bottle",
+        "why": "That date is next month. It won't see out the winter. Replace it now so it's ready if a fever hits mid-storm."
+      },
+      "epipen": {
+        "name": "Adrenaline pen (EpiPen)",
+        "qty": "1 pen",
+        "why": "That date passed 2 months ago, and an expired adrenaline pen may not work in a severe allergic reaction. Replace it straight away and keep it where everyone can find it. This is a 112 situation."
+      }
+    }
+  },
+
+
+  "consequenceCard": {
+    "youPrepared": "You prepared:",
+    "levelLabels": { "0": "Unprepared", "1": "Partially prepared", "2": "Well prepared" },
+    "categories": {
+      "light": {
+        "label": "Light",
+        "results": {
+          "0": { "prepared": "Nothing", "consequence": "Phone used as a torch, battery dropped to {{battery}}% by morning.", "tip": "Keep a flashlight somewhere everyone knows. Save your phone for calls." },
+          "1": { "prepared": "Flashlight (weak batteries)", "consequence": "Dim beam, fading fast. You used it sparingly and hoped it held.", "tip": "Always keep spare batteries next to your flashlight." },
+          "2": { "prepared": "Flashlight + fresh batteries", "consequence": "Bright and steady all night. Phone battery fully saved.", "tip": null },
+          "drained": { "prepared": "A flashlight, but not found in the dark", "consequence": "Phone used as a torch, battery dropped to {{battery}}% by morning.", "tip": "Keep the flashlight in one spot you can reach from bed." }
+        }
+      },
+      "heat": {
+        "label": "Heat",
+        "results": {
+          "0": { "prepared": "Nothing", "consequence": "Breath visible indoors within an hour. Fingers numb by dawn.", "tip": "Seal windows, prepare a stove, and layer clothing before a storm." },
+          "1": { "prepared": "Blankets + sealed drafts", "consequence": "Cold but survivable. You could see your breath by dawn.", "tip": "A wood stove is your best backup when central heating fails." },
+          "2": { "prepared": "Wood stove + sealed windows", "consequence": "Room stayed warm all night. Everyone rested.", "tip": null },
+          "2_nostove": {"prepared": "Sealed warm room + warm layers", "consequence": "Room stayed warm all night. Everyone rested.", "tip": null}
+        }
+      },
+      "water": {
+        "label": "Water",
+        "results": {
+          "0": { "prepared": "Nothing", "consequence": "One half-empty bottle. Not enough for the day.", "tip": "3L per person per day. Fill every container before the power goes." },
+          "1": { "prepared": "Some water stored", "consequence": "Rationing carefully: small sips, no waste.", "tip": "Fill all containers: bottles, pots, even the bathtub. Bathtub water is not for drinking." },
+          "1_late": { "prepared": "Some water stored", "consequence": "Rationing carefully: small sips, no waste.", "tip": "Fill all containers: bottles, pots, even the bathtub. Tip: start the bathtub early, it takes time to fill." },
+          "2": { "prepared": "Plenty stored", "consequence": "A full glass for everyone. Supply will last days.", "tip": null },
+          "2_notub": { "prepared": "Plenty stored", "consequence": "A full glass for everyone. Supply will last days.", "tip": "Fill the bathtub or a bucket with water that is not for drinking." },
+          "2_late": { "prepared": "Plenty stored", "consequence": "A full glass for everyone. Supply will last days.", "tip": "Tip: start the bathtub early, it takes time to fill." }
+        }
+      },
+      "food": {
+        "label": "Food",
+        "results": {
+          "0": { "prepared": "Nothing shelf-stable", "consequence": "Crackers and a tin of sardines. No power means no cooking.", "tip": "Stock cans, nuts, and energy bars: no fridge or stove needed." },
+          "1": { "prepared": "Bread + pantry basics", "consequence": "Enough for today. The bread won't last, and nothing can be heated.", "tip": "Stock food that needs no fridge or stove. Think shelf-stable." },
+          "2": { "prepared": "Canned food, crackers, energy bars", "consequence": "No cooking needed. Enough to last days without worry.", "tip": null }
+        }
+      },
+      "info": {
+        "label": "Information",
+        "results": {
+          "0": { "prepared": "Nothing", "consequence": "No radio. Phone nearly dead. No idea what's happening outside.", "tip": "A battery radio is your lifeline when internet and power are down." },
+          "1": { "prepared": "Radio (weak batteries)", "consequence": "Signal drifts in and out. You caught fragments, enough to know help is coming.", "tip": "Fresh batteries = clear signal." },
+          "2": { "prepared": "Battery radio + fresh batteries", "consequence": "Clear broadcast: power restored within 36 hours. You knew what to expect.", "tip": null },
+          "1_noradio": {"prepared": "No radio, phone used sparingly", "consequence": "Official alerts on your phone, checked sparingly to save the battery.", "tip": "A battery radio is your lifeline when internet and power are down."}
+        }
+      },
+      "medication": {
+        "label": "Medication",
+        "results": {
+          "0": { "prepared": "Nothing organized", "consequence": "Scrambling in the dark: labels unreadable, dose uncertain.", "tip": "Keep a 7-day supply of prescription meds organized and within reach." },
+          "1": { "prepared": "Pills found, not organized", "consequence": "Hard to read labels by flashlight. You did your best.", "tip": "Organize by day so anyone can give them, even in the dark." },
+          "2": { "prepared": "Pills sorted at bedside", "consequence": "Morning dose taken without help. No scrambling, no guessing.", "tip": null },
+          "2_card": {"prepared": "Emergency medicine card", "consequence": "The card listed every dose. No guessing.", "tip": "Sorting pills by day makes it even easier in the dark."}
+        }
+      }
+    }
+  },
+
+  "printChecklist": {
+    "button": "Save my checklist",
+    "brand": "STORM ALERT",
+    "title": "My Storm Alert checklist",
+    "fromGame": "From Storm Alert on {{date}}. Tick things off as you get them.",
+    "water": "For your household, you need {{litres}} litres of water to survive three days.",
+    "covered": "Already covered",
+    "coveredNote": "You handled this in the experience. Check you have it at home too.",
+    "footer": "From the Storm Alert interactive experience. Not an official Rescue Board document.",
+    "fileName": "storm-alert-checklist.pdf"
+  },
+
+  "endingScreen": {
+    "continue": "Continue",
+    "sectionPrep": "Preparation Report",
+    "sectionNumbers": "Emergency Numbers",
+    "sectionFixFirst": "Fix These First",
+    "sectionAlsoWorkOn": "Also Work On",
+    "youCalledThis": "✓ You called this",
+    "youCalledThisWrong": "✗ You called this",
+    "bestChoice": "Best choice",
+    "numbersHint": "Did you write these down during the broadcast?",
+    "preparation": "preparation",
+    "emergencyCall": "emergency call",
+    "playAgain": "Play again",
+    "wellPrepared": "WELL PREPARED",
+    "partiallyPrepared": "PARTIALLY PREPARED",
+    "underprepared": "UNDERPREPARED",
+    "unprepared": "UNPREPARED",
+    "wellPreparedTakeaway": "You were well prepared. Share this knowledge with family and neighbors.",
+    "visitOlevalmis": "Visit olevalmis.ee for Estonia's official preparedness guide.",
+    "callFeedback": {
+      "good": "You called {{number}}, the right number for this situation. Help arrived quickly.",
+      "partial": "You called a related number. They helped, but there was a faster option.",
+      "delayed": "You called 112 for a non-emergency. This tied up critical resources and delayed help.",
+      "bad_elderly": "Without the right number, help came too late. A neighbor eventually drove {{elderlyName}} in.",
+      "bad": "Without the right number, help arrived too late."
+    },
+    "emergencyNumbers": {
+      "112": "Life-threatening emergencies",
+      "1220": "Family doctor / health advice",
+      "1247": "Rescue coordination",
+      "1343": "Power outage reporting"
+    },
+    "categoryLabels": {
+      "prep_water": "Water",
+      "prep_food": "Food",
+      "prep_heat": "Heat",
+      "prep_light": "Light",
+      "prep_info": "Info",
+      "prep_medication": "Medication"
+    },
+    "categoryResults": {
+      "prep_water": {
+        "0": { "consequence": "Taps were dead, barely any water left", "feedback": "Store 3L per person per day before the power goes out" },
+        "1": { "consequence": "Limited water, had to ration carefully", "feedback": "Fill all available containers: bottles, pots, bathtub" },
+        "1_late": { "consequence": "Limited water, had to ration carefully", "feedback": "Fill all available containers: bottles, pots, bathtub. Tip: start the bathtub early, it takes time to fill" },
+        "2": { "consequence": "Plenty of water stored and ready", "feedback": null },
+        "2_notub": { "consequence": "Plenty of water stored and ready", "feedback": "Fill the bathtub or a bucket with water that is not for drinking" },
+        "2_late": { "consequence": "Plenty of water stored and ready", "feedback": "Tip: start the bathtub early, it takes time to fill" }
+      },
+      "prep_food": {
+        "0": { "consequence": "Fridge warming, almost nothing to eat", "feedback": "Stock canned goods, nuts, and energy bars: no fridge or stove needed" },
+        "1": { "consequence": "Some pantry food, but not much variety", "feedback": "Add shelf-stable items: cans, crackers, dried fruit, energy bars" },
+        "2": { "consequence": "Emergency food supplies ready to eat", "feedback": null }
+      },
+      "prep_heat": {
+        "0": { "consequence": "House temperature dropped dangerously", "feedback": "Seal windows, prepare a wood stove, layer clothing before a storm" },
+        "1": { "consequence": "Blankets helped, but still cold by dawn", "feedback": "A wood stove is your best backup when central heating fails" },
+        "2": { "consequence": "Wood stove kept the house warm all night", "feedback": null },
+        "2_nostove": {"consequence": "Sealed warm room kept everyone warm all night", "feedback": null}
+      },
+      "prep_light": {
+        "0": { "consequence": "Phone drained fast as your only light", "feedback": "Keep a flashlight in a known spot. Save your phone for calls" },
+        "1": { "consequence": "Flashlight worked but batteries were weak", "feedback": "Always keep fresh batteries next to your flashlight" },
+        "2": { "consequence": "Bright flashlight ready, candles as backup", "feedback": null },
+        "drained": {"consequence": "Flashlight not found in the dark: phone used as light", "feedback": "Keep the flashlight in one spot you can reach from bed"}
+      },
+      "prep_info": {
+        "0": { "consequence": "No radio: phone died with no updates", "feedback": "A battery radio is your lifeline when internet and power are down" },
+        "1": { "consequence": "Radio signal weak, caught only fragments", "feedback": "Fresh batteries make the difference between static and a clear signal" },
+        "2": { "consequence": "Clear radio signal, knew help was coming", "feedback": null },
+        "1_noradio": {"consequence": "No radio: checked phone alerts sparingly", "feedback": "A battery radio is your lifeline when internet and power are down"}
+      },
+      "prep_medication": {
+        "0": { "consequence": "Scrambled to find pills, unsure of dosage", "feedback": "Keep a 7-day supply of prescription meds counted and organized" },
+        "1": { "consequence": "Found pills but hard to read labels in dark", "feedback": "Organize pills by day so anyone can administer them, even in the dark" },
+        "2": { "consequence_elderly": "Pills organized by day, {{elderlyName}} self-served", "consequence": "Medication organized and ready for the night", "feedback": null },
+        "2_card": {"consequence": "Medicine card made every dose clear", "feedback": null}
+      }
+    }
+  },
+
+  "outcomeScreen": {
+    "seeResults": "See your results →",
+    "prepLine": {
+      "good": {
+        "high": "You were prepared. You paid attention. And when it mattered, you knew exactly what to do.",
+        "mid": "You knew the right number when it mattered. Some of your preparations helped; the gaps made the night harder.",
+        "low": "The right number brought help. But with so little prepared, the night was much harder than it had to be."
+      },
+      "other": {
+        "high": "Your preparations kept you warm, fed and informed while you waited.",
+        "mid": "Some of your preparations helped while you waited. Others were missing.",
+        "low": "With so little prepared, the wait was cold, hungry and frightening."
+      }
+    },
+    "medKnown": "\"The medicine list saved us time.\"",
+    "medUnknown": "\"It took a while to work out which pills they'd had.\"",
+    "childOne": "the child",
+    "childMany": "the children",
+    "good": {
+      "headline": "Help is on the way.",
+      "elderlyAndChildren": [
+        "Within the hour, a rescue team arrives.",
+        "They stabilize {{elderlyName}} on site and check on {{childrenWord}}.",
+        "\"You did the right thing: calling 1247 brought a team directly to you.\""
+      ],
+      "elderly": [
+        "Within the hour, a medical team arrives.",
+        "They check on {{elderlyName}} thoroughly. \"Dehydrated but stable.\"",
+        "\"You did exactly the right thing calling the health advice line.\""
+      ],
+      "children": [
+        "The ambulance arrives in minutes.",
+        "The paramedics administer epinephrine immediately.",
+        "\"You called the right number. A few more minutes and this could have been much worse.\"",
+        "Your child stabilizes. You breathe again."
+      ],
+      "solo": [
+        "The power company logs your report as a priority area.",
+        "By afternoon, a welfare check team arrives.",
+        "\"Good call using 1343. That's exactly what it's for.\"",
+        "The power comes back on by evening."
+      ]
+    },
+    "partial": {
+      "headline": "Help arrived.",
+      "elderly": [
+        "Help arrives, though it took a bit longer than necessary.",
+        "\"They'll be fine,\" they say. \"Though you could have called a more specific number. It would have been faster.\"",
+        "{{elderlyName}} is stabilized. You made a reasonable choice, even if not the perfect one."
+      ],
+      "default": [
+        "Help arrives, though it took a bit longer than necessary.",
+        "You made a reasonable choice. It got there, just not as fast as it could have been."
+      ]
+    },
+    "delayed": {
+      "headline": "You tied up the lines.",
+      "elderly": [
+        "Help arrives, but it took longer than it should have.",
+        "\"We need to take {{elderlyName}} in,\" they say.",
+        "\"Calling 112 for a non-emergency tied up critical resources and delayed your call.\""
+      ],
+      "default": [
+        "Help arrives, but it took longer than it should have.",
+        "Calling 112 for a non-emergency tied up critical resources and delayed your situation being handled."
+      ]
+    },
+    "bad": {
+      "headline": "No one came in time.",
+      "elderly": [
+        "You wait. Hours pass.",
+        "Eventually, a neighbor with a working car checks on you and takes {{elderlyName}} to the hospital.",
+        "They recover, but it was close.",
+        "If only you had known the right number to call..."
+      ],
+      "children": [
+        "You wait. Hours pass.",
+        "Eventually, a neighbor drives you and your child to the nearest clinic.",
+        "It was close.",
+        "If only you had known the right number to call..."
+      ],
+      "solo": [
+        "You wait. Hours pass.",
+        "Eventually, a welfare worker doing rounds finds you.",
+        "You recover, but it took far too long.",
+        "If only you had known the right number to call..."
+      ]
+    }
+  },
+
+  "inkStory": {
+    "emergency": { "title": "Emergency" },
+    "prepCategories": {
+      "water":      { "label": "Water",  "description": "The taps are still running, but if the power goes out, the electric pump stops. Fill containers now before you lose access.", "timeRange": "3–26 min" },
+      "food":       { "label": "Food",   "description": "The fridge will stop working when the power cuts. Stock up on canned goods and dry food that doesn't need cooking or refrigeration.", "timeRange": "~10 min" },
+      "heat":       { "label": "Heat",   "description": "Central heating runs on electricity. If the grid fails, temperatures will drop fast, especially at night. Have a backup heat source ready.", "timeRange": "3–27 min" },
+      "light":      { "label": "Light",  "description": "When the lights go out, your phone becomes your only torch, and it drains fast. A flashlight with spare batteries keeps you safe without burning your battery.", "timeRange": "3–19 min" },
+      "info":       { "label": "Info",   "description": "The internet and mobile networks may go down. A battery-powered radio is the only reliable way to receive emergency broadcasts and official updates.", "timeRange": "2–10 min" },
+      "medication": { "label": "Meds",   "description": "Pharmacies may close and roads may be impassable. If anyone in your household depends on regular medication, make sure you have enough to last the storm.", "timeRange": "2–11 min" },
+      "shop":       { "label": "Shop",   "description": "Buy water, food, and batteries at the grocery store." },
+      "done":       { "label": "Done",   "description": "Stop preparing and face the oncoming storm." }
+    },
+    "prepStatus": { "0": "Not prepared", "1": "Basic", "2": "Thorough" },
+    "tub": { "alert": "The bathtub is full. Turn off the tap before it overflows.", "alertBtn": "Turn off the tap", "turnOff": "Turn off the bathtub tap", "done": "The tub is full. You turn off the tap." },
+    "hub": { "prepare": "Prepare", "prepareMore": "Prepare more", "alreadyPrepared": "Already prepared", "goToShop": "Go to Shop", "doneTimeUp": "I'm done preparing", "minLeft": "{{minutes}} min left", "homeReady": "Your home: {{count}} of 6 ready", "noTime": "No time", "household": "Preparing for {{count}}", "goBack": "Go back", "loading": "Loading your story...", "stormArrived": "The storm has arrived.", "moreBelow": "more below", "stormArrivedNote": "It's too late to prepare or go outside. Take cover and wait it out." },
+    "settings": {
+      "sound": "Sound",
+      "soundOn": "🔊 On",
+      "soundOff": "🔇 Off",
+      "textAnimation": "Text Animation",
+      "textOn": "▸ On",
+      "textOff": "▸▸ Off",
+      "account": "Account"
+    }
+  },
+
+  "languageSelect": {
+    "title": "Choose your language",
+    "subtitle": "Valige keel"
+  },
+  "dialogs": {"water": "How much water do you need?", "callResult": "Call result", "outcome": "What happened", "results": "Your results", "sms": "Text message", "radio": "Radio broadcast", "store": "Store", "settings": "Settings", "notebook": "Notebook"},
+  "settings": {"close": "Close", "on": "On", "off": "Off", "calm": "Calm mode (no motion)", "contrast": "High contrast", "textSize": "Text size", "sizes": ["Normal", "Large", "Largest"], "calmNote": "Calm mode also turns on by itself when your device asks for less motion."},
+  "keypad": {"close": "Hang up and close the phone", "star": "star", "hash": "hash", "delete": "Delete last digit", "deleteHint": "Click to delete, double-click to clear all"}
+}

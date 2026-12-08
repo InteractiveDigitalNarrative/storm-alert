@@ -1,0 +1,40 @@
+/* Shopping list: a list button with a count in the story's top bar; it opens the
+   original compact list card (title and count, tick boxes, hint). Also used in the shop. */
+
+.sa-slist { position: relative; }
+.sa-slist__btn { position: relative; }
+.sa-slist__count {
+  position: absolute; top: 4px; right: 2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 9px;
+  background: var(--c-signal); color: var(--c-on-signal); font: var(--fw-head) 11px/18px var(--font-display); text-align: center;
+  animation: sa-count-pop var(--dur-slow) var(--ease-out);
+}
+@keyframes sa-count-pop { 0% { transform: scale(0.4); } 60% { transform: scale(1.25); } 100% { transform: scale(1); } }
+.sa-slist__pop {
+  position: absolute; top: calc(100% + 8px); right: 0; z-index: 80; width: min(19rem, calc(100vw - 24px));
+  color: var(--fg); text-align: left; box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5); border-radius: var(--radius-key);
+}
+.sa-slist__card { padding: var(--s-3) var(--s-4); border-radius: var(--radius-key); box-shadow: inset 0 0 0 1px var(--line), inset 3px 0 0 var(--c-signal); animation: sa-slist-in var(--dur) var(--ease-out); }
+@keyframes sa-slist-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+.sa-slist__pop .sa-slist__card { background: var(--bg); color: var(--fg); }
+.sa-slist__head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: var(--s-2); }
+.sa-slist__head h3 { display: flex; align-items: center; gap: var(--s-2); font: var(--fw-head) var(--fs-md)/1.2 var(--font-display); margin: 0; }
+.sa-slist__head h3 svg { width: 1.125rem; height: 1.125rem; color: var(--signal-text); }
+.sa-slist__left { min-width: 22px; height: 22px; padding: 0 6px; border-radius: 11px; background: var(--c-signal); color: var(--c-on-signal); font: var(--fw-head) var(--fs-xs)/22px var(--font-display); text-align: center; }
+.sa-slist__items { list-style: none; margin: 0; padding: 0; }
+.sa-slist__item {
+  display: flex; align-items: center; gap: var(--s-2); width: 100%; min-height: 40px; padding: 0;
+  background: transparent; border: 0; color: inherit; font: var(--fs-sm) var(--font-body); text-align: left; cursor: pointer;
+}
+.sa-slist__item.is-done { color: var(--fg-soft); text-decoration: line-through; }
+.sa-slist__item:focus-visible { outline: 3px solid var(--c-signal); outline-offset: 2px; }
+.sa-slist__hint { margin: var(--s-2) 0 0; font-size: var(--fs-xs); font-style: italic; color: var(--fg-soft); }
+.sa-slist__box { display: grid; place-items: center; width: 20px; height: 20px; flex: none; border-radius: 4px; box-shadow: inset 0 0 0 2px var(--fg-soft); }
+.is-done > .sa-slist__box { background: var(--c-signal); color: var(--c-on-signal); box-shadow: none; }
+.sa-slist__box svg { width: 0.875rem; height: 0.875rem; }
+[data-calm="on"] .sa-slist__count, [data-calm="on"] .sa-slist__card { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sa-slist__count { animation: none; } }
+
+/* phone: the open list spans the screen under the top bar */
+@media (max-width: 639px) {
+  .sa-slist__pop { position: fixed; top: calc(var(--top-bar-height) + 8px); left: 12px; right: 12px; width: auto; }
+}

@@ -1,0 +1,143 @@
+/* Home setup (heat area): pick building, heating and weak spots, then a short
+   report. Layout, header, note and buttons come from the shared activity look
+   (.act-*); this file only adds the grid of tickable cells and the report. */
+
+/* sits above the story's own overlays, as before */
+.hs-overlay { z-index: 2500; }
+
+/* the picking screen is taller than the window: start at the top and keep
+   the tile in view while the cells scroll (wide screens only) */
+@media (min-width: 52.01rem) {
+  .hs-long { align-items: start; }
+  .hs-long .act-art { position: sticky; top: 0; }
+}
+
+/* main action stays visible but quiet until a building and heating are picked */
+.hs-overlay .act-go:disabled {
+  background: var(--bg-sunk);
+  color: var(--fg-soft);
+  box-shadow: inset 0 0 0 1px var(--line);
+  cursor: default;
+  transform: none;
+}
+
+/* ── Groups of tickable cells ── */
+
+.hs-group { display: flex; flex-direction: column; gap: var(--s-2); }
+
+.hs-group-label {
+  margin: 0;
+  font: var(--fw-strong) var(--fs-xs)/1.3 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+}
+
+.hs-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(8rem, 100%), 1fr));
+  gap: var(--s-2);
+}
+
+.hs-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-2);
+  min-height: 5.5rem;
+  padding: var(--s-3);
+  background: var(--bg-sunk);
+  color: var(--fg);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) linear, box-shadow var(--dur-fast) linear;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .hs-item:hover:not(.hs-item-on) { box-shadow: inset 0 0 0 2px var(--c-signal); }
+}
+
+.hs-item:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+/* selected: the cell turns the area colour, a tick in the corner */
+.hs-item-on {
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  box-shadow: none;
+}
+
+.hs-item-emoji { font-size: 1.5rem; line-height: 1; }
+
+.hs-item-name {
+  font: 600 var(--fs-md)/1.1 var(--font-tall);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hs-item-check {
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-3);
+  font: var(--fw-display) var(--fs-sm)/1 var(--font-display);
+}
+
+/* ── Report: each section a spaced-caps heading over a short list ── */
+
+.hs-summary { display: flex; flex-direction: column; gap: var(--s-2); }
+
+.hs-summary-heading {
+  margin: 0;
+  font: var(--fw-strong) var(--fs-xs)/1.3 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--fg-soft);
+}
+
+.hs-summary-weak .hs-summary-heading { color: var(--c-alert); }
+.hs-summary-tips .hs-summary-heading { color: var(--c-signal); }
+
+.hs-summary-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+/* a small square marker in the section's colour */
+.hs-summary-list li {
+  position: relative;
+  padding-left: var(--s-5);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+.hs-summary-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--fg-soft);
+}
+
+.hs-summary-weak li::before { background: var(--c-alert); }
+.hs-summary-tips li::before { background: var(--c-signal); }
+
+/* weak spots are the to-do list, so they get the quiet panel */
+.hs-summary-weak {
+  padding: var(--s-4) var(--s-5);
+  background: var(--bg-sunk);
+  box-shadow: inset 3px 0 0 var(--c-alert);
+}
+
+.hs-summary-empty { margin: 0; color: var(--fg-soft); font-size: var(--fs-md); }

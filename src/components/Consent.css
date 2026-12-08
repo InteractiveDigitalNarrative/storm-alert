@@ -1,0 +1,68 @@
+/* The consent text parts. The consent screen itself uses the shared entry frame
+   (src/styles/entry.css); these rules also serve the "Your data" pop-up. */
+
+.consent-intro {
+  font-size: var(--fs-md);
+  color: var(--fg);
+  margin: 0;
+  line-height: var(--lh-body);
+}
+
+/* ── Sections ────────────────────────────────────────────── */
+
+.consent-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.consent-label {
+  font: var(--fw-head) var(--fs-md)/1.2 var(--font-display);
+  color: var(--fg);
+  margin: 0;
+}
+
+.consent-list {
+  margin: 0;
+  padding-left: var(--s-5);
+  color: var(--fg);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+.consent-more {
+  color: var(--fg);
+  font-size: var(--fs-sm);
+}
+
+.consent-more summary {
+  cursor: pointer;
+  color: var(--fg);
+  font: var(--fw-head) var(--fs-sm)/1.2 var(--font-display);
+  min-height: var(--target);
+  display: flex;
+  align-items: center;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+.consent-more[open] summary {
+  margin-bottom: var(--s-2);
+}
+
+.consent-link {
+  align-self: flex-start;
+  color: var(--fg);
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-strong);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  padding: var(--s-2) 0;
+}
+
+.consent-link:hover,
+.consent-link:focus-visible {
+  color: var(--fg-soft);
+}

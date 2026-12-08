@@ -1,0 +1,421 @@
+/* Story screen: the scene photo fills the screen, one solid panel carries the
+   story text and choices (middle left on a computer, below a photo band on a phone).
+   The whole story uses the night colours (data-theme="night") so older parts
+   embedded in it stay readable. Overrides InkStory.css, scoped to .sa-story. */
+
+/* ── frame ── */
+.ink-story-container.sa-story {
+  display: block; padding: 0; position: relative;
+  height: 100vh; height: 100dvh; overflow: hidden;
+  background: var(--c-night); color: var(--fg);
+  font-family: var(--font-body); line-height: var(--lh-body);
+}
+.ink-story-container.sa-story::before { display: none; }
+/* day (preparing): a light ground around the story; night keeps the dark one */
+.ink-story-container.sa-story:not([data-theme="night"]) { background: var(--c-paper-sunk); }
+.sa-story__photo { position: absolute; inset: 0; }
+.sa-story__photo img { object-position: 30% 50%; transform-origin: 62% 40%; animation: sa-drift 40s ease-in-out infinite alternate; }
+
+/* ── top bar ── */
+.sa-gamebar {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 60;
+  min-height: var(--top-bar-height);
+  display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-6);
+  padding: var(--s-1) var(--s-3) var(--s-1) var(--s-5);
+  background: var(--c-strip); color: var(--c-on-strip);
+}
+.sa-gamebar__time { display: flex; align-items: baseline; gap: var(--s-3); min-width: 0; }
+.sa-gamebar__time .sa-gamebar__tool { align-self: center; margin-left: calc(var(--s-3) * -1); }
+/* The household and shop screens sit just under the bar; lift the bar so its
+   pop-ups (shopping list, notebook) open over them */
+.sa-gamebar.is-over-overlay { z-index: 1600; }
+.sa-gamebar .sa-clock { font-size: calc(1.75rem * var(--text-scale)); }
+.sa-gamebar .sa-left { white-space: nowrap; }
+.sa-gamebar .sa-left.is-low { color: var(--c-on-strip-alert); }
+.sa-gamebar__weather { display: flex; gap: var(--s-4); font: var(--fw-strong) var(--fs-sm)/1 var(--font-display); color: var(--c-on-strip-soft); white-space: nowrap; }
+.sa-gamebar__weather span { display: inline-flex; align-items: center; gap: 6px; }
+.sa-gamebar__weather svg { width: 1.125rem; height: 1.125rem; }
+.sa-gamebar__weather.temp-storm, .sa-gamebar__weather .wind-storm { color: var(--c-on-strip-alert); }
+.sa-gamebar__home { margin-left: auto; gap: 8px; }
+.sa-gamebar .sa-windows__label { margin-left: var(--s-1); color: var(--c-on-strip-soft); font: var(--fw-strong) var(--fs-sm)/1 var(--font-display); font-variant-numeric: tabular-nums; }
+.sa-gamebar .sa-win { box-shadow: inset 0 0 0 2px var(--c-on-strip-soft); }
+.sa-gamebar .sa-win::before { background: var(--c-on-strip-soft); }
+.sa-gamebar .sa-win.is-on { background: var(--c-signal); box-shadow: inset 0 0 0 2px var(--c-signal); }
+.sa-gamebar .sa-win.is-on::before { background: var(--c-strip); }
+.sa-gamebar__tools { display: flex; align-items: center; gap: var(--s-1); }
+.sa-gamebar__tool, .sa-gamebar .bar-tool {
+  display: grid; place-items: center; width: var(--target); height: var(--target); padding: 0;
+  background: transparent; border: 0; border-radius: var(--radius-key); color: var(--c-on-strip); cursor: pointer;
+}
+.sa-gamebar__tool svg, .sa-gamebar .bar-tool svg { width: 24px; height: 24px; }
+@media (hover: hover) { .sa-gamebar__tool:hover, .sa-gamebar .bar-tool:hover { background: var(--c-strip-raise); } }
+.sa-gamebar .bar-tool.is-open { background: var(--c-strip-raise); box-shadow: inset 0 -3px 0 var(--c-signal); }
+.sa-gamebar .bar-tool.nbtn-fab-nudged { color: var(--c-signal); }
+/* Bathtub full: amber tap that pulses until it is turned off (calm mode: still) */
+.sa-gamebar .bar-tool.tub-tap { position: relative; background: var(--c-signal); color: var(--c-on-signal, #12151b); animation: tub-bump 1.6s ease-in-out infinite; }
+.sa-gamebar .bar-tool.tub-tap::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 0 0 var(--c-signal); animation: tub-ring 1.6s ease-out infinite; pointer-events: none; }
+.tub-tap__drop { animation: tub-drop 1.6s ease-in infinite; }
+@keyframes tub-bump { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.15) rotate(-6deg); } 30% { transform: scale(1); } }
+@keyframes tub-ring { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c-signal) 70%, transparent); } 100% { box-shadow: 0 0 0 12px transparent; } }
+@keyframes tub-drop { 0% { transform: translateY(-3px); opacity: 0; } 30% { opacity: 1; } 100% { transform: translateY(3px); opacity: 0; } }
+:root[data-calm="on"] .tub-tap__drop { opacity: 1; }
+/* Bathtub full: message just under the top bar, centred, until the tap is off */
+.sa-gamebar .tub-alert {
+  position: absolute; top: calc(100% + var(--s-3)); left: 50%; transform: translateX(-50%); z-index: 40;
+  width: min(40rem, calc(100% - 2 * var(--s-4))); display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4);
+  padding: var(--s-3) var(--s-4); border-radius: var(--radius-key);
+  background: var(--c-signal); color: var(--c-on-signal, #12151b); box-shadow: 0 8px 24px rgb(0 0 0 / 0.45);
+  animation: tub-alert-in 360ms var(--ease-out) both;
+}
+.sa-gamebar .tub-alert p { flex: 1 1 16rem; margin: 0; font-weight: var(--fw-strong); font-size: var(--fs-md, 1rem); }
+.sa-gamebar .tub-alert__btn { flex: none; width: auto; min-height: var(--target); padding: 0 var(--s-5); background: var(--c-strip); color: var(--c-on-strip); border: 0; }
+@keyframes tub-alert-in { from { opacity: 0; transform: translate(-50%, -12px); } to { opacity: 1; transform: translate(-50%, 0); } }
+:root[data-calm="on"] .sa-gamebar .tub-alert { animation: none; }
+.sa-gamebar .tub-note { position: absolute; top: calc(100% + var(--s-2)); right: var(--s-3); z-index: 30; margin: 0; max-width: 18rem; }
+.sa-gamebar :focus-visible { outline: 3px solid var(--c-signal) !important; outline-offset: 0; }
+.sa-gamebar__timebar { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: var(--c-strip-line); }
+
+/* phone: two rows. Row 1 time + tools, row 2 home + weather */
+@media (max-width: 639px) {
+  /* rows fill in order and wrap when the text is large: time + tools, then home + weather */
+  .sa-gamebar { padding: var(--s-1) var(--s-1) var(--s-2) var(--s-4); gap: 0 var(--s-3); }
+  .sa-gamebar__time { order: 1; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; column-gap: var(--s-3); }
+  .sa-gamebar__tools { order: 2; margin-left: auto; }
+  .sa-gamebar::after { content: ''; order: 3; flex-basis: 100%; height: 0; } /* line break after the tools */
+  /* no clock yet (before preparing, crisis night): home and weather share the tools' row */
+  .sa-gamebar:has(> .sa-gamebar__time:empty)::after { display: none; }
+  .sa-gamebar:has(> .sa-gamebar__time:empty) .sa-gamebar__time { display: none; }
+  .sa-gamebar:has(> .sa-gamebar__time:empty) .sa-gamebar__tools { order: 6; }
+  .sa-gamebar__home { order: 4; flex: 1 1 auto; margin-left: 0; min-height: var(--target); }
+  .sa-gamebar__weather { order: 5; padding-right: var(--s-3); gap: var(--s-3); min-height: var(--target); align-items: center; }
+  .sa-gamebar .sa-clock { font-size: calc(1.5rem * var(--text-scale)); }
+  /* Always two rows (review 2026-11-23): the time part may shrink ("min left" drops under the clock)
+     so the tools stay on row 1; smaller area icons so areas and weather share row 2 */
+  .sa-gamebar__time { flex: 1 1 0; }
+  .sa-gamebar__home { gap: 6px; flex: 0 1 auto; }
+  .sa-gamebar .sa-areaicon { width: 20px; height: 20px; }
+  .sa-gamebar__weather { margin-left: auto; padding-right: var(--s-2); }
+  .sa-gamebar__weather svg { display: none; } /* the numbers stay */
+  /* no clock (crisis night): areas + tools on row 1, weather on row 2 */
+  .sa-gamebar:has(> .sa-gamebar__time:empty) .sa-gamebar__home { order: 1; }
+  .sa-gamebar:has(> .sa-gamebar__time:empty) .sa-gamebar__tools { order: 2; }
+  .sa-gamebar:has(> .sa-gamebar__time:empty)::after { display: block; }
+}
+
+/* ── the story panel: shared ── */
+.sa-story .story-wrapper.sa-story__panel {
+  position: absolute; z-index: 2; top: var(--top-bar-height); bottom: 0;
+  max-width: none; max-height: none; margin: 0;
+  display: flex; flex-direction: column;
+  overflow-y: auto; scrollbar-width: thin;
+  background: var(--bg); color: var(--fg);
+}
+.sa-story__scene { flex: none; overflow: hidden; background: var(--c-night); }
+.sa-story__scene img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 40% 50%; }
+[data-theme="night"] .sa-story__scene img { filter: brightness(0.75); }
+.sa-story .story-wrapper.has-scroll-hint { padding-bottom: var(--s-10); }
+.sa-story[data-layout="steps"] .story-wrapper.has-scroll-hint { padding-bottom: 0; }
+
+/* ── layout A: running column (one full-height column, earlier passages stay above) ── */
+.sa-story[data-layout="column"] .sa-story__photo { opacity: 0.45; }
+.sa-story[data-layout="column"] .story-wrapper.sa-story__panel {
+  --pad: var(--gutter);
+  left: 50%; transform: translateX(-50%); width: min(45rem, 100%);
+  padding: 0 var(--pad) var(--s-8);
+}
+@media (min-width: 640px) { .sa-story[data-layout="column"] .story-wrapper.sa-story__panel { --pad: var(--s-10); } }
+.sa-story[data-layout="column"] .sa-story__scene { margin: 0 calc(var(--pad) * -1) var(--s-6); height: clamp(150px, 26vh, 260px); }
+.sa-story__past { color: var(--fg-soft); font-size: var(--fs-md); line-height: 1.5; padding-bottom: var(--s-3); margin-bottom: var(--s-5); border-bottom: var(--line-hair) solid var(--line); }
+.sa-story__past p { margin: 0 0 var(--s-3); }
+.sa-story__past .note-hint, .sa-story__past b { color: var(--fg-soft); }
+.sa-story__picked { display: flex; align-items: center; gap: var(--s-2); color: var(--fg); font: var(--fw-head) var(--fs-md)/1.3 var(--font-display); }
+.sa-story__picked svg { width: 1.125rem; height: 1.125rem; flex: none; color: var(--signal-text); }
+.sa-story[data-layout="column"] .story-content { scroll-margin-top: var(--s-4); }
+
+/* ── layout B: one step per screen (scene on top, choices pinned at the foot) ── */
+.sa-story[data-layout="steps"] .story-wrapper.sa-story__panel {
+  --pad: max(var(--gutter), calc((100% - 40rem) / 2));
+  left: 0; right: 0; padding: 0 var(--pad);
+}
+.sa-story[data-layout="steps"] .sa-story__scene { margin: 0 calc(var(--pad) * -1) var(--s-6); height: 38vh; min-height: 160px; }
+.sa-story[data-layout="steps"] .sa-story__choices {
+  position: sticky; bottom: 0; margin-top: auto; padding: var(--s-4) 0 var(--s-6); background: var(--bg);
+}
+.sa-story[data-layout="steps"] .story-content { flex: none; }
+/* a long list of buttons scrolls with the page, so it never covers the heading or picture */
+.sa-story[data-layout="steps"] .story-wrapper.choices-tall .sa-story__choices { position: static; }
+/* a scene with no picture: the text starts lower, clear of the top bar */
+.sa-story[data-layout] .story-wrapper.sa-story__panel.is-plain { padding-top: clamp(var(--s-8), 12vh, 7rem); }
+/* the hint always sits on the bottom edge of the screen, in the space under the buttons */
+.sa-story[data-layout="steps"] .scroll-hint--bar { position: fixed; bottom: 2px; top: auto; z-index: 20; }
+/* when the hint shows, the space under the buttons grows to hold it, so it never covers a button (any text size) */
+.sa-story[data-layout="steps"] .story-wrapper.has-scroll-hint .sa-story__choices { padding-bottom: calc(var(--fs-xs) * 1.5 + 6px + var(--s-3)); }
+.sa-story[data-layout="steps"] .scroll-hint--bar .scroll-hint-chevron { padding: 3px var(--s-3); font-size: var(--fs-xs); animation: none; }
+
+/* ── story text ── */
+.sa-story .story-content {
+  max-height: none; overflow: visible; padding: 0; margin: 0;
+  background: none; border: 0; border-radius: 0; box-shadow: none; backdrop-filter: none; animation: none;
+}
+.sa-story .story-content::after { display: none; }
+.sa-story .story-text { font-size: calc(1.1875rem * var(--text-scale)); line-height: 1.55; text-align: left; }
+.sa-story .story-text p { color: var(--fg); margin: 0 0 var(--s-4); }
+.sa-story .story-text p:not(:last-child)::after { display: none; }
+.sa-story .story-text p i { color: var(--fg-soft); font-size: 0.9em; }
+.sa-story .story-text p b { color: var(--fg); font-weight: var(--fw-strong); }
+/* a paragraph that is only bold text: a ruled tip, like the notes elsewhere */
+.sa-story .story-text p:has(> b:only-child) {
+  background: none; border-radius: 0; text-align: left;
+  border-left: 0; border-top: var(--line-rule) solid var(--signal-text); border-bottom: var(--line-hair) solid var(--line);
+  padding: var(--s-3) 0; margin: var(--s-2) 0 var(--s-4);
+}
+.sa-story .story-text p:has(> b:only-child) b { color: var(--fg); font-family: var(--font-display); }
+.sa-story .story-text p:first-child { margin-top: 0; }
+
+/* ticked status lines */
+.sa-story .sa-story__ticks { list-style: none; display: grid; gap: 0; margin: 0 0 var(--s-4); padding: 0; border-top: var(--line-rule) solid var(--fg); }
+.sa-story .sa-story__ticks .prep-status-chip {
+  display: flex; align-items: center; gap: var(--s-2); margin: 0; padding: var(--s-2) 0;
+  background: none; border: 0; border-bottom: var(--line-hair) solid var(--line); border-radius: 0;
+  color: var(--fg); font-size: var(--fs-md);
+}
+.sa-story .sa-story__ticks svg { width: 1.125rem; height: 1.125rem; flex: none; color: var(--signal-text); }
+
+/* ── choices ── */
+.sa-story .sa-story__choices { display: grid; gap: var(--s-3); margin-top: var(--s-2); }
+.sa-story .choice-btn.sa-btn { padding: var(--s-3) var(--s-5) calc(var(--s-3) + var(--key-edge)); text-transform: none; letter-spacing: 0; overflow: visible; font-size: var(--fs-md); line-height: 1.25; }
+.sa-story .choice-btn.sa-btn--line { justify-content: flex-start; text-align: left; }
+.sa-story .choice-btn::before { display: none; }
+.sa-story .choice-btn.sa-btn--line:hover { transform: none; }
+.sa-story .choice-btn.sa-btn--go { color: var(--c-on-signal); }
+.sa-story .choice-btn .choice-label { flex: 0 1 auto; }
+
+/* ── scroll hint ── */
+.sa-story .scroll-hint { background: linear-gradient(transparent, var(--bg) 55%); }
+.sa-story .scroll-hint-chevron { background: var(--c-strip); color: var(--c-on-strip); border: 0; border-radius: var(--radius-key); font: var(--fw-strong) var(--fs-sm) var(--font-body); }
+
+/* ── preparation hub: always one screen, no scrolling ── */
+/* the hub takes the whole area under the top bar, whatever the story layout */
+.sa-story.is-hub .story-wrapper.sa-story__panel {
+  left: 0; right: 0; transform: none; width: auto; top: var(--top-bar-height); bottom: 0;
+  padding: var(--s-5) max(var(--gutter), calc((100% - 70rem) / 2)) 0;
+  display: flex; flex-direction: column; overflow-y: auto;
+}
+.sa-story.is-hub .sa-story__scene, .sa-story.is-hub .sa-story__past, .sa-story.is-hub .sa-story__ticks { display: none; }
+.sa-story.is-hub .story-text p { font: 600 calc(2.25rem * var(--text-scale))/1.05 var(--font-tall); letter-spacing: 0.02em; text-transform: uppercase; margin: 0 0 var(--s-1); text-wrap: balance; }
+.sa-story.is-hub .story-text p + p { font: var(--fw-body) var(--fs-md)/1.4 var(--font-body); color: var(--fg-soft); }
+.sa-story .prep-hub-layout.sa-hub { display: flex; flex-direction: column; flex: 1 0 auto; max-width: none; margin: 0; padding: 0; }
+.sa-hub .sa-note { margin: var(--s-2) 0 0; }
+.sa-hub__areas { list-style: none; margin: var(--s-4) 0 0; padding: 0; display: grid; flex: none; }
+.sa-hub__areas li { display: flex; }
+.sa-area {
+  position: relative; width: 100%; display: grid; text-align: left; cursor: pointer;
+  font: inherit; color: var(--fg); background: transparent; border: 0; padding: 0;
+  transition: background-color var(--dur-fast) linear, transform var(--dur-press) var(--ease-press);
+}
+.sa-area__icon { display: grid; place-items: center; }
+.sa-area__icon svg { width: 1.5rem; height: 1.5rem; }
+.sa-area__name { font: var(--fw-head) var(--fs-lg)/1.1 var(--font-display); }
+.sa-area__meta { display: inline-flex; align-items: center; gap: 6px; font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-body); color: var(--fg-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.sa-area__meta svg { width: 1rem; height: 1rem; }
+.sa-area__desc { font-size: var(--fs-sm); line-height: 1.35; color: var(--fg-soft); }
+.sa-area__chev { width: 18px; height: 18px; color: var(--fg-soft); }
+.sa-area.is-ready .sa-area__meta { color: var(--signal-text); }
+.sa-area.is-locked { cursor: not-allowed; opacity: 0.55; }
+.sa-area.is-locked .sa-area__name { text-decoration: line-through 2px; }
+.sa-area:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+.sa-area:active:not(.is-locked) { transform: translateY(2px); }
+
+/* actions: centred under the areas, each label on one line with room around it */
+.sa-hub__actions { flex: none; position: sticky; bottom: 0; z-index: 1; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-3) var(--s-4); margin: 0; padding: var(--s-5) 0 var(--s-6); background: var(--bg); }
+.sa-hub__actions .sa-btn { width: auto; min-width: min(16rem, 100%); min-height: var(--btn-h); padding: var(--s-3) var(--s-8) calc(var(--s-3) + var(--key-edge)); gap: var(--s-3); font-size: var(--fs-md); }
+.sa-hub__cost { font: var(--fw-strong) var(--fs-xs)/1 var(--font-body); color: var(--fg-soft); padding: 4px 8px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--line); }
+/* phone: stacked, full width, the main action first */
+@media (max-width: 639px) {
+  .sa-hub__actions { flex-direction: column-reverse; flex-wrap: nowrap; gap: var(--s-2); padding: var(--s-3) 0 var(--s-4); }
+  .sa-hub__actions .sa-btn { width: 100%; min-width: 0; min-height: 52px; padding: var(--s-3) var(--s-4) calc(var(--s-3) + var(--key-edge)); }
+  .sa-hubv-b .sa-hub__areas { gap: var(--s-2); }
+}
+
+/* ── B: area cards ── */
+.sa-hubv-b .sa-hub__areas { grid-template-columns: repeat(auto-fill, minmax(min(19rem, 100%), 1fr)); gap: var(--s-3); align-content: start; }
+/* an area card: its faceted colour tile on the left, name and time on the right */
+.sa-hubv-b .sa-area {
+  display: grid; grid-template-columns: 6rem 1fr; grid-template-areas: "tile name" "tile meta" "tile desc";
+  grid-template-rows: auto auto 1fr; column-gap: var(--s-4); row-gap: var(--s-1); align-items: start;
+  width: 100%; padding: 0; text-align: left; cursor: pointer;
+  background: var(--bg-sunk); border: 0; border-radius: 0; color: var(--fg);
+  box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow var(--dur-fast) linear;
+}
+.sa-hubv-b .sa-area__tile { grid-area: tile; width: 6rem; align-self: stretch; height: 100%; min-height: 6rem; }
+.sa-hubv-b .sa-area__name { grid-area: name; padding-top: var(--s-3); padding-right: var(--s-3); font: 600 calc(1.5rem * var(--text-scale))/1.05 var(--font-tall); letter-spacing: 0.03em; text-transform: uppercase; }
+.sa-hubv-b .sa-area__meta { grid-area: meta; color: var(--fg-soft); }
+.sa-hubv-b .sa-area__desc { grid-area: desc; padding: 0 var(--s-3) var(--s-3) 0; }
+.sa-hubv-b .sa-area__chev { display: none; }
+.sa-hubv-b .sa-area.is-ready { box-shadow: inset 0 0 0 2px var(--c-signal); }
+.sa-hubv-b .sa-area.is-ready .sa-area__meta { color: var(--c-signal); }
+.sa-hubv-b .sa-area.is-locked .sa-area__tile { filter: grayscale(1); opacity: 0.5; }
+@media (hover: hover) { .sa-hubv-b .sa-area:hover:not(.is-locked) { box-shadow: inset 0 0 0 2px var(--c-signal); } }
+@media (min-width: 861px) { .sa-hubv-b .sa-hub__areas { grid-template-columns: repeat(auto-fill, minmax(max(30%, 19rem), 1fr)); gap: var(--s-4); } .sa-hubv-b .sa-area { grid-template-columns: 7.5rem 1fr; } .sa-hubv-b .sa-area__tile { width: 7.5rem; } }
+@media (max-width: 860px) { .sa-hubv-b .sa-area__desc { display: none; } .sa-hubv-b .sa-area { grid-template-columns: 4.5rem 1fr; grid-template-rows: auto 1fr; } .sa-hubv-b .sa-area__tile { width: 4.5rem; min-height: 4.5rem; } }
+
+/* ── C: your home: six windows of one building, lit when ready ── */
+.sa-hub__household { display: flex; align-items: center; gap: 2px; margin: var(--s-3) 0 0; color: var(--fg-soft); font: var(--fw-strong) var(--fs-sm)/1 var(--font-body); }
+.sa-hub__household svg { width: 1.375rem; height: 1.375rem; color: var(--fg); }
+.sa-hub__household span { margin-left: var(--s-2); }
+.sa-hubv-c .sa-hub__areas {
+  grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: var(--s-3);
+  padding: var(--s-4); border: 3px solid var(--fg-soft); border-top-width: 10px; border-radius: 2px;
+  background: #0a0a0a;
+}
+.sa-hubv-c .sa-area {
+  grid-template-columns: 1fr; justify-items: center; text-align: center; align-content: center; gap: 2px;
+  padding: var(--s-6) var(--s-3) var(--s-3); overflow: hidden; background: #161616; border-radius: 0;
+  box-shadow: inset 0 0 0 3px #2c2c2c, inset 0 0 0 4px #000;
+  background-image: linear-gradient(90deg, transparent calc(50% - 1.5px), #2c2c2c calc(50% - 1.5px), #2c2c2c calc(50% + 1.5px), transparent calc(50% + 1.5px));
+  background-size: 100% 16px; background-repeat: no-repeat; background-position: top;
+}
+.sa-hubv-c .sa-area__icon { width: 42px; height: 42px; border-radius: 50%; background: #0a0a0a; box-shadow: inset 0 0 0 2px var(--fg-soft); margin-bottom: var(--s-1); }
+.sa-hubv-c .sa-area__name { font-size: calc(1.25rem * var(--text-scale)); }
+.sa-hubv-c .sa-area__desc { display: none; }
+.sa-hubv-c .sa-area__chev { display: none; }
+.sa-hubv-c .sa-area.is-ready {
+  background-color: var(--c-signal); color: #111111;
+  box-shadow: inset 0 0 0 3px var(--c-signal-press), inset 0 0 0 4px #000, 0 0 28px rgba(255, 198, 26, 0.35);
+  background-image: linear-gradient(90deg, transparent calc(50% - 1.5px), var(--c-signal-press) calc(50% - 1.5px), var(--c-signal-press) calc(50% + 1.5px), transparent calc(50% + 1.5px));
+  animation: sa-light-on var(--dur-slow) var(--ease-out);
+}
+.sa-hubv-c .sa-area.is-ready .sa-area__meta, .sa-hubv-c .sa-area.is-ready .sa-area__icon { color: #111111; }
+.sa-hubv-c .sa-area.is-ready .sa-area__icon { background: #ffe07a; box-shadow: none; }
+@keyframes sa-light-on { from { background-color: #161616; } to { background-color: var(--c-signal); } }
+@media (hover: hover) { .sa-hubv-c .sa-area:hover:not(.is-locked):not(.is-ready) { background-color: #222222; } }
+@media (min-width: 861px) {
+  .sa-hubv-c .sa-hub__areas { grid-template-columns: repeat(3, 1fr); gap: var(--s-4); padding: var(--s-5) var(--s-6); max-width: 900px; width: 100%; justify-self: center; }
+  .sa-hubv-c .sa-area__desc { display: block; font-size: var(--fs-xs); max-width: 30ch; margin-top: var(--s-1); }
+  .sa-hubv-c .sa-hub__areas { max-height: 560px; }
+  .sa-hubv-c .sa-area.is-ready .sa-area__desc { color: #2b2410; }
+}
+
+/* calm mode and "reduce motion" */
+[data-calm="on"] .sa-story__photo img { animation: none; }
+@media (prefers-reduced-motion: reduce) { .sa-story__photo img { animation: none; } }
+
+/* the hub keeps its buttons pinned, so no "more below" hint there */
+.sa-story.is-hub .scroll-hint { display: none; }
+.sa-story.is-hub .story-wrapper.has-scroll-hint { padding-bottom: 0; }
+
+/* choice keycaps: the old story styles must not leak into them */
+.sa-story .choice-btn.sa-btn { border: 0; border-radius: var(--radius-key); font-family: var(--font-display); font-weight: var(--fw-head); }
+.sa-story .choice-btn.sa-btn--go { background: var(--c-signal); color: var(--c-on-signal); box-shadow: inset 0 calc(var(--key-edge) * -1) 0 var(--c-signal-press); }
+.sa-story .choice-btn.sa-btn--go:active { box-shadow: inset 0 -2px 0 var(--c-signal-press); transform: translateY(3px); }
+.sa-story .choice-btn.sa-btn--line { background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 var(--line-edge) var(--btn-line), inset 0 calc(var(--key-edge) * -1) 0 var(--btn-line); }
+@media (hover: hover) { .sa-story .choice-btn.sa-btn--line:hover { background: var(--bg-sunk); color: var(--fg); border: 0; } .sa-story .choice-btn.sa-btn--go:hover { background: var(--c-signal); } }
+.sa-story .choice-btn.sa-btn--line:active { box-shadow: inset 0 0 0 var(--line-edge) var(--btn-line), inset 0 -2px 0 var(--btn-line); transform: translateY(3px); }
+.sa-story .choice-btn:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+/* bits of styled text inside the story */
+.sa-story .note-hint {
+  display: block; background: none; border: 0; border-radius: 0;
+  border-top: var(--line-rule) solid var(--signal-text); border-bottom: var(--line-hair) solid var(--line);
+  padding: var(--s-3) 0; margin-top: 0; color: var(--fg); font-style: normal; font-size: inherit;
+  text-align: left; box-shadow: none; animation: none;
+}
+.sa-story .clock-display { font: var(--fw-display) calc(3.5rem * var(--text-scale))/1 var(--font-display); letter-spacing: -0.01em; text-align: left; color: var(--fg); font-variant-numeric: tabular-nums; }
+.sa-story .clock-subtitle { text-align: left; color: var(--signal-text); font: var(--fw-head) var(--fs-md)/1.2 var(--font-display); letter-spacing: 0; text-transform: none; }
+.sa-story.is-hub .story-content.story-content-fixed { max-height: none; position: static; padding: 0; }
+/* short phones: the windows drop their round icon so names and times still fit */
+@media (max-width: 860px) and (max-height: 740px) {
+  .sa-hubv-c .sa-area__icon { display: none; }
+  .sa-hubv-c .sa-area { padding-top: var(--s-5); }
+  .sa-hubv-c .sa-hub__areas { padding: var(--s-3); gap: var(--s-2); }
+}
+
+/* ── inside a preparation area: the area's faceted band heads the page instead of
+   a photo, the dark ground replaces the photo around the panel, and the
+   area's opening line becomes a tall-caps heading ── */
+.sa-story[data-area] .sa-story__photo { display: none; }
+.sa-story[data-area] { background: radial-gradient(70% 80% at 50% 40%, var(--bg-sunk), var(--bg) 75%); }
+.sa-story__areaband.area-tile { aspect-ratio: auto; }
+.sa-story__areaband .area-tile__icon { inset: auto; top: 20%; bottom: 20%; left: var(--pad, var(--s-6)); aspect-ratio: 1; width: auto; }
+.sa-story[data-area] .story-text p:first-child:has(> b:only-child) {
+  border: 0; padding: 0; margin: 0 0 var(--s-4);
+}
+.sa-story[data-area] .story-text p:first-child:has(> b:only-child) b {
+  display: block; /* a block, so a heading on two lines keeps its own height */
+  font: 600 calc(2rem * var(--text-scale))/1.05 var(--font-tall); letter-spacing: 0.03em; text-transform: uppercase;
+}
+/* story choices: quiet raised rows like the area cards, the accent on hover */
+.sa-story .choice-btn.sa-btn--line { background: var(--bg-sunk); box-shadow: inset 0 0 0 1px var(--line); }
+@media (hover: hover) { .sa-story .choice-btn.sa-btn--line:hover { background: var(--bg-sunk); box-shadow: inset 0 0 0 2px var(--c-signal); } }
+.sa-story .choice-btn.sa-btn--line:active { box-shadow: inset 0 0 0 2px var(--c-signal); }
+.sa-story[data-area] .sa-story__scene.sa-story__areaband { height: clamp(96px, 18vh, 200px); min-height: 0; }
+/* the top bar takes the colour of the area screen that is open */
+.sa-story:has(.act-overlay[data-area="water"]) .sa-gamebar { --c-signal: var(--c-area-water); }
+.sa-story:has(.act-overlay[data-area="food"]) .sa-gamebar { --c-signal: var(--c-area-food); }
+.sa-story:has(.act-overlay[data-area="heat"]) .sa-gamebar { --c-signal: var(--c-area-heat); }
+.sa-story:has(.act-overlay[data-area="light"]) .sa-gamebar { --c-signal: var(--c-area-light); }
+.sa-story:has(.act-overlay[data-area="info"]) .sa-gamebar { --c-signal: var(--c-area-info); }
+.sa-story:has(.act-overlay[data-area="meds"]) .sa-gamebar { --c-signal: var(--c-area-meds); }
+/* dark scrollbars on the dark ground */
+.sa-story .story-wrapper.sa-story__panel, .act-overlay { scrollbar-color: var(--edge) transparent; }
+
+/* ── story scenes with a picture (not the hub, not a preparation area):
+   the picture fills the screen and the story sits in a centred pop-up
+   (user, 2026-11-22). The band picture above the text is not shown. ── */
+.sa-story[data-layout="column"]:not(.is-hub):not([data-area]) .sa-story__photo { opacity: 1; }
+.sa-story[data-layout="column"]:not(.is-hub):not([data-area]) .sa-story__photo::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at center, rgba(10, 12, 16, 0.55), rgba(10, 12, 16, 0.2) 70%);
+}
+.sa-story[data-layout="column"]:not(.is-hub):not([data-area]) .sa-story__scene { display: none; }
+.sa-story[data-layout="column"]:not(.is-hub):not([data-area]) .story-wrapper.sa-story__panel {
+  --pad: var(--s-8);
+  left: 0; right: 0; top: var(--top-bar-height); bottom: 0;
+  margin: auto; transform: none;
+  width: min(36rem, calc(100% - 2 * var(--gutter)));
+  height: fit-content;
+  max-height: calc(100% - var(--top-bar-height) - 2 * var(--s-6));
+  padding: var(--s-8) var(--pad) var(--s-6);
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--bg) 94%, transparent);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5), inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent);
+}
+@media (max-width: 639px) {
+  .sa-story[data-layout="column"]:not(.is-hub):not([data-area]) .story-wrapper.sa-story__panel { --pad: var(--s-5); padding: var(--s-6) var(--pad) var(--s-5); }
+  /* the drawings keep their subject on the right */
+  .sa-story[data-layout="column"]:not(.is-hub):not([data-area]) .sa-story__photo img { object-position: 72% 50%; }
+}
+/* the note-taking picture keeps its notebook in the lower-right corner: show
+   that corner, and on narrower screens lift the pop-up so it never covers it */
+.sa-story[data-layout="column"]:not(.is-hub):not([data-area]) .sa-story__photo img[src$="02-notes.jpg"] { object-position: 85% 50%; }
+@media (max-width: 1199px) {
+  .sa-story[data-layout="column"]:not(.is-hub):not([data-area]):has(.sa-story__photo img[src$="02-notes.jpg"]) .story-wrapper.sa-story__panel {
+    margin: var(--s-6) auto auto; max-height: 44%;
+  }
+}
+
+/* ── the morning emergency: its own look (red band, label, three parts) ── */
+.sa-story .story-wrapper.is-emergency { border-top: 6px solid var(--c-alert); }
+.sa-story .sa-emergency__head {
+  margin: 0 0 var(--s-6);
+  font: 600 clamp(2.5rem, 7vw, 4rem)/1 var(--font-tall);
+  letter-spacing: 0.06em; text-transform: uppercase; color: var(--c-alert);
+}
+.sa-story .is-emergency .story-text p:has(> .em-label) { margin: var(--s-5) 0 var(--s-1); }
+.sa-story .is-emergency .em-label {
+  font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-display);
+  letter-spacing: 0.14em; text-transform: uppercase; color: var(--fg-soft);
+}
+.sa-story .is-emergency .story-text p:has(> .em-do) {
+  margin-top: var(--s-2); padding: var(--s-4) var(--s-5);
+  background: color-mix(in srgb, var(--c-signal) 14%, transparent);
+  box-shadow: inset 4px 0 0 var(--c-signal);
+}
+.sa-story .is-emergency .em-do { font-weight: var(--fw-strong); color: var(--fg); }
+.sa-story[data-layout] .story-wrapper.sa-story__panel.is-plain.is-emergency { padding-top: clamp(var(--s-5), 6vh, 4rem); }
+/* the shop receipt: a long list, so less space above it */
+.sa-story[data-layout] .story-wrapper.sa-story__panel.is-plain.is-receipt { padding-top: clamp(var(--s-4), 4vh, 3rem); }
+@media (max-width: 639px) { .sa-story .sa-emergency__head { margin-bottom: var(--s-3); } .sa-story .is-emergency .story-text p:has(> .em-label) { margin-top: var(--s-3); } }
+
+/* the story text takes focus after a choice (for screen readers); it is not a control, so no ring */
+.sa-story .story-content:focus { outline: none; }

@@ -1,0 +1,210 @@
+/* Notebook pop-up: the player's own notes, one page per topic.
+   Same frame as the other pop-ups: paper sheet, black title strip, square tabs.
+   Every value comes from tokens.css, so it follows day and night. */
+
+.nb-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;             /* top of everything, incl. cabinet (2500) */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--s-4);
+  box-sizing: border-box;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  animation: nb-fade var(--dur) var(--ease-out);
+}
+
+@keyframes nb-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.nb-panel {
+  display: flex;
+  flex-direction: column;
+  width: min(100%, 36rem);
+  max-height: 88vh;
+  max-height: 88dvh;
+  overflow-y: auto;
+  padding: 0 var(--s-5) var(--s-4);
+  box-sizing: border-box;
+  background: var(--bg);
+  color: var(--fg);
+  border: var(--line-hair) solid var(--edge);
+  border-radius: var(--radius);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+  font-family: var(--font-body);
+  animation: nb-pop var(--dur) var(--ease-out);
+}
+
+@keyframes nb-pop { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* title strip across the top */
+.nb-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  margin: 0 calc(var(--s-5) * -1) var(--s-4);
+  padding: var(--s-2) var(--s-2) var(--s-2) var(--s-5);
+  background: var(--c-strip);
+  color: var(--c-on-strip);
+}
+
+.nb-title {
+  font: var(--fw-display) var(--fs-lg)/1.1 var(--font-display);
+}
+
+.nb-close {
+  flex: none;
+  min-width: var(--target);
+  min-height: var(--target);
+  display: grid;
+  place-items: center;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: var(--c-on-strip);
+  font: var(--fw-body) var(--fs-2xl)/1 var(--font-body);
+  cursor: pointer;
+}
+.nb-close:hover { color: var(--c-on-strip-soft); }
+.nb-close:focus-visible { outline: 3px solid var(--c-signal); outline-offset: -3px; }
+
+.nb-subtitle {
+  margin: 0 0 var(--s-3);
+  color: var(--fg-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+.nb-hint {
+  margin: 0 0 var(--s-3);
+  color: var(--fg-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+/* ── topic tabs: square, picked = solid ── */
+.nb-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.nb-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  padding: 0 var(--s-3);
+  border: 0;
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--fg);
+  box-shadow: inset 0 0 0 var(--line-edge) var(--edge);
+  font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-display);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) linear;
+}
+@media (hover: hover) {
+  .nb-tab:hover { background: var(--bg-sunk); }
+}
+.nb-tab:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+.nb-tab-emoji { font-size: 1.125rem; line-height: 1; }
+
+.nb-tab-active,
+.nb-tab-active:hover {
+  background: var(--fg);
+  color: var(--bg);
+  box-shadow: none;
+}
+
+/* a page with notes on it: a small filled square after the icon */
+.nb-tab-filled .nb-tab-emoji::after {
+  content: '';
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  margin-left: 3px;
+  vertical-align: top;
+  background: currentColor;
+}
+
+/* the story points at a topic: the tab blinks yellow */
+.nb-tab-nudged:not(.nb-tab-active) {
+  animation: nb-nudge 1.1s ease-in-out infinite;
+}
+@keyframes nb-nudge {
+  0%, 100% { background: var(--bg); color: var(--fg); }
+  50%      { background: var(--c-signal); color: var(--c-on-signal); box-shadow: none; }
+}
+
+/* ── the writing area ── */
+.nb-textarea {
+  flex: 1;
+  width: 100%;
+  min-height: 12rem;
+  resize: vertical;
+  box-sizing: border-box;
+  padding: var(--s-3);
+  border: var(--line-edge) solid var(--edge);
+  border-radius: var(--radius);
+  background: var(--bg-sunk);
+  color: var(--fg);
+  font: var(--fw-body) var(--fs-md)/var(--lh-body) var(--font-body);
+}
+.nb-textarea:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+.nb-textarea::placeholder { color: var(--fg-soft); opacity: 1; }
+
+.nb-footer {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: var(--s-2);
+}
+.nb-saved {
+  color: var(--fg-soft);
+  font-size: var(--fs-xs);
+}
+
+[data-calm="on"] .nb-overlay, [data-calm="on"] .nb-panel, [data-calm="on"] .nb-tab-nudged { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .nb-tab-nudged { animation: none; }
+}
+
+@media (max-width: 639px) {
+  .nb-overlay { padding: var(--s-2); }
+  .nb-panel { max-height: 94vh; max-height: 94dvh; padding: 0 var(--s-4) var(--s-3); }
+  .nb-header { margin: 0 calc(var(--s-4) * -1) var(--s-3); padding-left: var(--s-4); }
+  .nb-tab-label { display: none; }
+  .nb-tab { min-width: var(--target); justify-content: center; }
+  .nb-tab-emoji { font-size: 1.25rem; }
+  .nb-textarea { min-height: 40vh; }
+}
+
+/* reference strip: the radio's numbers, shown while writing them down */
+.nb-ref {
+  margin: 0 0 var(--s-3);
+  padding: var(--s-3) var(--s-4);
+  background: var(--bg-sunk);
+  box-shadow: inset 3px 0 0 var(--c-signal);
+}
+.nb-ref-title {
+  display: block;
+  margin-bottom: var(--s-2);
+  font: var(--fw-strong) var(--fs-xs)/1.3 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--signal-text, var(--c-signal));
+}
+.nb-ref-list { margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: var(--s-1) var(--s-4); }
+.nb-ref-row { display: flex; align-items: baseline; gap: var(--s-3); }
+.nb-ref-row dt { font: 600 var(--fs-lg, 1.25rem)/1.1 var(--font-tall); color: var(--signal-text, var(--c-signal)); min-width: 3.2rem; }
+.nb-ref-row dd { margin: 0; font-size: var(--fs-sm); color: var(--fg-soft); }

@@ -1,0 +1,173 @@
+/* Notebook button (floating on the menu, in the top bar during the story) and its
+   "note this down" pill. Black key, yellow ring when the story asks to take notes. */
+.nbtn-wrap {
+  position: fixed;
+  right: 14px;
+  top: 14px;                  /* menu only: top corner, clear of the menu buttons and the EU logo */
+  z-index: 2600;              /* above game overlays (radio 2000, store 1600, cabinet 2500) so notes are always reachable */
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+
+.nbtn-fab {
+  width: 3rem;
+  height: 3rem;
+  padding: 0;
+  border-radius: var(--radius-key);
+  border: 0;
+  background: var(--c-strip);
+  color: var(--c-on-strip);
+  box-shadow: inset 0 0 0 var(--line-edge) var(--c-strip);
+  font-size: 1.375rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform var(--dur-press) var(--ease-press);
+}
+.nbtn-fab:active { transform: translateY(2px); }
+
+/* notes written: a small yellow corner mark */
+.nbtn-fab.nbtn-fab-filled { box-shadow: inset 0 -4px 0 var(--c-signal); }
+
+.nbtn-fab svg.nbtn-icon { width: 24px; height: 24px; }
+
+/* ── note prompt: the icon "writes", then the label slides out ──
+   Every animation only runs FROM a start state; the resting look is the end
+   state. So calm mode (animation: none) shows the still version: amber icon,
+   amber dot, label with underline, no pen and no ring. */
+.nbtn-fab-nudged { position: relative; color: var(--c-signal); overflow: visible; }
+.nbtn-fab-nudged svg { overflow: visible; }
+.nbtn-fab-nudged .nbtn-icon {
+  animation: nbtn-bump 520ms var(--ease-spring, cubic-bezier(.34,1.56,.64,1)) both;
+}
+@keyframes nbtn-bump {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.28) rotate(-6deg); }
+  100% { transform: scale(1); }
+}
+
+/* the three lines draw in, one after another, as if written */
+.nbtn-fab-nudged .nb-line {
+  stroke-dasharray: 12;
+  animation: nbtn-write 500ms var(--ease-out) backwards;
+}
+.nbtn-fab-nudged .nb-l1 { animation-delay: 350ms; }
+.nbtn-fab-nudged .nb-l2 { animation-delay: 750ms; }
+.nbtn-fab-nudged .nb-l3 { animation-delay: 1150ms; }
+@keyframes nbtn-write { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
+
+/* the pen moving along the lines (hidden at rest) */
+.nb-pen {
+  fill: var(--c-signal);
+  stroke: var(--c-strip);
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+  opacity: 0;
+  animation: nbtn-pen 1400ms 300ms var(--ease-out) both;
+}
+@keyframes nbtn-pen {
+  0%   { opacity: 0; transform: translate(-2px, -4px); }
+  10%  { opacity: 1; transform: translate(-2px, 0); }
+  30%  { transform: translate(5px, 0); }
+  38%  { transform: translate(-2px, 4px); }
+  60%  { transform: translate(5px, 4px); }
+  68%  { transform: translate(-2px, 8px); }
+  88%  { opacity: 1; transform: translate(2px, 8px); }
+  100% { opacity: 0; transform: translate(6px, 4px); }
+}
+
+/* amber ring pulses out twice (hidden at rest) */
+.nbtn-ring {
+  position: absolute; inset: 4px;
+  border-radius: var(--radius-key);
+  border: 2px solid var(--c-signal);
+  opacity: 0;
+  pointer-events: none;
+  animation: nbtn-ring 1100ms 100ms var(--ease-out) 2;
+}
+@keyframes nbtn-ring {
+  0%   { opacity: .9; transform: scale(.8); }
+  100% { opacity: 0;  transform: scale(1.7); }
+}
+
+/* amber dot stays while the prompt is open */
+.nbtn-dot {
+  position: absolute; top: 7px; right: 7px;
+  width: 11px; height: 11px; border-radius: 50%;
+  background: var(--c-signal);
+  box-shadow: 0 0 0 2px var(--c-strip);
+  animation: nbtn-pop 450ms 1600ms var(--ease-spring, cubic-bezier(.34,1.56,.64,1)) backwards;
+}
+@keyframes nbtn-pop { from { transform: scale(0); } to { transform: scale(1); } }
+
+/* the label, under the icon, with a small arrow pointing up at it */
+.nbtn-pill {
+  position: absolute;
+  top: calc(100% + 10px);
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  white-space: nowrap;
+  max-width: 80vw;
+  min-height: var(--target);
+  padding: var(--s-2) var(--s-3) calc(var(--s-2) + 2px);
+  border-radius: var(--radius-key);
+  border: 0;
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-display);
+  text-align: left;
+  cursor: pointer;
+  box-shadow: inset 0 -3px 0 var(--c-signal-press), 0 10px 30px rgba(0, 0, 0, .45);
+  transform-origin: top right;
+  animation: nbtn-pill-in 550ms 1550ms var(--ease-spring, cubic-bezier(.34,1.56,.64,1)) backwards;
+}
+.nbtn-pill::before {
+  content: "";
+  position: absolute; top: -6px; right: 16px;
+  width: 12px; height: 12px;
+  background: var(--c-signal);
+  transform: rotate(45deg);
+  border-radius: 2px;
+}
+@keyframes nbtn-pill-in {
+  from { opacity: 0; transform: translateY(-12px) scale(.85); }
+  to   { opacity: 1; transform: none; }
+}
+.nbtn-pill-icon { width: 18px; height: 18px; flex: none; }
+
+.nbtn-pill-section {
+  position: relative;
+  font-weight: var(--fw-display);
+  border-left: var(--line-rule) solid currentColor;
+  padding-left: var(--s-2);
+}
+/* hand-drawn underline under the section name */
+.nbtn-pill-under {
+  position: absolute; left: var(--s-2); right: -2px; bottom: -7px;
+  width: calc(100% - var(--s-2) + 2px); height: 8px;
+  overflow: visible;
+}
+.nbtn-pill-under path {
+  fill: none;
+  stroke: var(--c-on-signal);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-dasharray: 140;
+  animation: nbtn-under 600ms 2050ms var(--ease-out) backwards;
+}
+@keyframes nbtn-under { from { stroke-dashoffset: 140; } to { stroke-dashoffset: 0; } }
+
+/* device "reduce motion": the still version, same as calm mode */
+@media (prefers-reduced-motion: reduce) {
+  .nbtn-fab-nudged .nbtn-icon, .nbtn-fab-nudged .nb-line, .nb-pen, .nbtn-ring,
+  .nbtn-dot, .nbtn-pill, .nbtn-pill-under path { animation: none; }
+}
+
+@media (max-width: 639px) {
+  .nbtn-wrap { right: 10px; top: 10px; }
+}

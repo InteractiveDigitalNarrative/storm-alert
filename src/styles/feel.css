@@ -1,0 +1,39 @@
+/* Satisfying feel (redesign step 10): small press, settle, tick.
+   Subtle on purpose. Calm mode and the device "reduce motion" setting turn all of it off. */
+
+/* ── settle: a new story step rises in a little ── */
+@keyframes sa-settle { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.sa-story .story-text.is-new { animation: sa-settle 260ms var(--ease-out) both; }
+
+/* ── tick: the mark draws itself in when something gets done ── */
+@keyframes sa-tick-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes sa-tick-pop { 0% { transform: scale(0.6); } 60% { transform: scale(1.15); } 100% { transform: scale(1); } }
+.store-note-chip-covered .store-note-check svg,
+.sa-slist__item.is-done .sa-slist__box svg,
+.sa-story__ticks .prep-status-chip svg {
+  stroke-dasharray: 24;
+  animation: sa-tick-draw 260ms var(--ease-out) both;
+}
+.store-note-chip-covered .store-note-check,
+.sa-slist__item.is-done .sa-slist__box,
+.hc-check:checked { animation: sa-tick-pop 240ms var(--ease-out); }
+
+/* ── press: the few controls that did not move yet ── */
+.sa-choice input:active + span,
+.sa-slist__item:active .sa-slist__box,
+.hc-item:active .hc-check { transform: translateY(2px); }
+
+/* ── calm: no movement at all ── */
+:root[data-calm="on"] *,
+:root[data-calm="on"] *::before,
+:root[data-calm="on"] *::after { animation: none !important; }
+:root[data-calm="on"] *:active,
+:root[data-calm="on"] *:active + span,
+:root[data-calm="on"] *:active .sa-slist__box,
+:root[data-calm="on"] *:active .hc-check { transform: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .sa-story .story-text.is-new,
+  .store-note-check, .store-note-check svg, .sa-slist__box, .sa-slist__box svg,
+  .sa-story__ticks .prep-status-chip svg, .hc-check { animation: none; }
+  *:active, *:active + span { transform: none !important; }
+}

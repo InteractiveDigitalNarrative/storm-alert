@@ -1,0 +1,106 @@
+/* Light audit ("What light do you have?"): tick the light sources you own,
+   then a short summary. The frame, header, note and buttons come from the
+   shared activity look (src/styles/activity.css); only the tick grid and the
+   summary lists live here. */
+
+/* ── Tick grid: square cells, the area colour when ticked ── */
+
+.la-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(9rem, 100%), 1fr));
+  gap: var(--s-2);
+}
+
+.la-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3);
+  min-height: var(--btn-h);
+  padding: var(--s-3) var(--s-4);
+  background: var(--bg-sunk);
+  color: var(--fg);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+  font-family: var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color var(--dur-fast) linear, box-shadow var(--dur-fast) linear;
+  -webkit-tap-highlight-color: transparent;
+}
+
+@media (hover: hover) {
+  .la-item:hover { box-shadow: inset 0 0 0 2px var(--c-signal); }
+}
+
+.la-item:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+.la-item-on,
+.la-item-on:hover {
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  box-shadow: none;
+}
+
+.la-item-emoji { font-size: 1.5rem; line-height: 1; }
+
+.la-item-name {
+  font: 600 var(--fs-md)/1.15 var(--font-tall);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.la-item-check {
+  position: absolute;
+  top: var(--s-2);
+  right: var(--s-3);
+  font: 600 var(--fs-lg)/1 var(--font-tall);
+}
+
+/* ── Summary: spaced-caps heading, square markers ── */
+
+.la-summary { display: flex; flex-direction: column; gap: var(--s-2); }
+
+.la-summary-heading {
+  margin: 0;
+  font: var(--fw-strong) var(--fs-sm)/1 var(--font-display);
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--c-signal);
+}
+
+.la-summary-gaps .la-summary-heading { color: var(--c-alert); }
+
+.la-summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.la-summary-list li {
+  position: relative;
+  padding-left: var(--s-5);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+  max-width: 40ch;
+}
+
+.la-summary-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 0.5rem;
+  height: 0.5rem;
+  background: var(--c-signal);
+}
+
+.la-summary-gaps li::before { background: var(--c-alert); }
+
+.la-summary-empty { margin: 0; color: var(--fg-soft); font-size: var(--fs-md); }

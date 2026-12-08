@@ -1,0 +1,83 @@
+/* Signal vs noise: judge each message as trust, verify or ignore.
+   Built on the shared activity screen (activity.css); only the parts
+   specific to this screen live here. --c-signal is the info area colour. */
+
+/* ── Progress: one square per message ── */
+
+.rs-progress { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+.rs-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  box-shadow: inset 0 0 0 1px var(--line);
+  transition: background-color var(--dur-fast) linear;
+}
+
+.rs-dot-done { background: var(--fg-soft); box-shadow: none; }
+.rs-dot-on   { background: var(--c-signal); box-shadow: none; }
+
+/* ── Message card ── */
+
+.rs-message {
+  padding: var(--s-4) var(--s-5);
+  background: var(--bg-sunk);
+  box-shadow: inset 0 0 0 1px var(--line);
+  animation: act-fade var(--dur) ease;
+}
+
+/* official source: area colour on the left edge and a solid tag */
+.rs-message-official { box-shadow: inset 0 0 0 1px var(--line), inset 3px 0 0 var(--c-signal); }
+
+.rs-message-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2);
+  margin-bottom: var(--s-3);
+}
+
+.rs-channel {
+  color: var(--fg-soft);
+  font: var(--fw-strong) var(--fs-xs)/1.2 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rs-badge {
+  padding: var(--s-1) var(--s-2);
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  font: var(--fw-strong) var(--fs-xs)/1.2 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.rs-message-text { margin: 0; color: var(--fg); font-size: var(--fs-md); line-height: var(--lh-body); }
+
+/* ── Verdicts: side by side while they fit ── */
+
+.rs-verdicts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(6rem, 100%), 1fr));
+  gap: var(--s-2);
+}
+
+.rs-verdict { align-items: center; justify-content: center; text-align: center; }
+
+/* ── Feedback ── */
+
+.rs-feedback { display: flex; flex-direction: column; gap: var(--s-4); animation: act-fade var(--dur) ease; }
+
+.rs-feedback-verdict { margin: 0; font: 600 var(--fs-xl)/1.15 var(--font-tall); letter-spacing: 0.02em; text-transform: uppercase; }
+
+.rs-right { color: var(--c-ok); }
+.rs-wrong { color: var(--c-alert); }
+
+.rs-answer { color: var(--fg); }
+
+.rs-why { max-width: none; }
+
+:root[data-calm="on"] .rs-message,
+:root[data-calm="on"] .rs-feedback { animation: none; }
+@media (prefers-reduced-motion: reduce) { .rs-message, .rs-feedback { animation: none; } }

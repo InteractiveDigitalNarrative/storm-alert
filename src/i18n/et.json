@@ -1,0 +1,1285 @@
+{
+  "loadingScreen": {
+    "title": "Tormi\nhoiatus",
+    "tagline": "Iga otsus loeb. Aeg hakkab otsa saama.",
+    "statusLines": [
+      "Hädaolukorra sageduste kontrollimine…",
+      "Varustusradade kontrollimine…",
+      "Ilmasensorite kalibreerimine…",
+      "Sideühenduste loomine…",
+      "Tormi trajektoori hindamine…",
+      "Missiooni parameetrite laadimine…"
+    ],
+    "ready": "Kõik süsteemid valmis.",
+    "enter": "Sisene"
+  },
+
+  "consent": {
+    "title": "Kas aitad Storm Alerti kõigi jaoks paremaks teha?",
+    "intro": "Sinu vastused näitavad, kus inimesed hätta jäävad, et saaksime Storm Alerti kõigile valmistujatele kasulikumaks teha. Jagamine tähendab, et väike ülikooli uurimisrühm näeb sinu vastuseid ja valikuid.",
+    "collectLabel": "Kui nõustud, salvestame",
+    "collect": [
+      "Vanuserühma ja soo",
+      "Kui valmis oled ja end tunned, enne ja pärast Tormihoiatuse läbimist",
+      "Leibkonna tüübi (ainult kategooriad)",
+      "Sinu valikud, punktid ja aja Tormihoiatuses",
+      "Keele ja seadme tüübi (telefon / tahvel / arvuti)"
+    ],
+    "neverLabel": "Me ei salvesta kunagi",
+    "never": [
+      "Nimesid, ka neid, mida Tormihoiatuses sisestad",
+      "Sinu aadressi ega asukohta",
+      "Sinu IP-aadressi"
+    ],
+    "moreLabel": "Rohkem infot",
+    "more": [
+      "Andmeid hoitakse ELis kuni uuringu lõpuni (kuni 2 aastat).",
+      "Neid näevad ainult mõned nimeliselt määratud uurijad.",
+      "Saad oma andmed igal ajal menüüst kustutada.",
+      "Kaebuse saad esitada Andmekaitse Inspektsioonile (aki.ee)."
+    ],
+    "fullNotice": "Loe täielikku privaatsusteadet",
+    "optional": "Jagamine on vabatahtlik. Tormihoiatus töötab mõlemal juhul samamoodi.",
+    "yes": "Jah, jagan",
+    "no": "Ei, aitäh"
+  },
+  "postRating": {
+    "title": "Enne tulemusi",
+    "subtitle": "Üks kiire küsimus, et näha, mis aitas.",
+    "question": "Kui valmis tunned end nüüd 72-tunniseks hädaolukorraks?",
+    "options": {
+      "fully": "Täiesti valmis",
+      "somewhat": "Mõnevõrra valmis",
+      "not_at_all": "Ei ole valmis"
+    },
+    "skip": "Jäta vahele",
+    "continue": "Näita tulemusi"
+  },
+  "demography": {
+    "title": "Räägi meile endast",
+    "subtitle": "Mõned kiired küsimused enne algust. Sinu vastused aitavad meil Storm Alerti paremaks teha.",
+    "ageLabel": "Vanus",
+    "selectPlaceholder": "Vali…",
+    "ageOptions": {
+      "under_18": "Alla 18",
+      "18_24": "18 – 24",
+      "25_34": "25 – 34",
+      "35_44": "35 – 44",
+      "45_54": "45 – 54",
+      "55_64": "55 – 64",
+      "65_plus": "65 +"
+    },
+    "genderLabel": "Sugu",
+    "genderOptions": {
+      "male": "Mees",
+      "female": "Naine",
+      "non_binary": "Mittebinaarne",
+      "prefer_not_say": "Eelistan mitte öelda"
+    },
+    "prepLabel": "Kas oled varem hädaolukorraks valmistunud?",
+    "feelLabel": "Kui valmis tunned end praegu 72-tunniseks hädaolukorraks?",
+    "prepOptions": {
+      "fully": "Jah, täielikult",
+      "somewhat": "Mõnevõrra",
+      "never": "Ei, mitte kunagi"
+    },
+    "skip": "Jäta vahele",
+    "continue": "Jätka"
+  },
+
+  "menu": {
+    "title": "Tormi\nhoiatus",
+    "subtitle": "Interaktiivne kogemus",
+    "start": "Alusta",
+    "continue": "Jätka",
+    "about": "Teave",
+    "tagline": "Iga otsus loeb. Aeg hakkab otsa saama.",
+    "aboutTitle": "Tormihoiatusest",
+    "aboutP1": "Raske talvetorm on lähenemas. Tormihoiatus on interaktiivne kogemus, mis viib sind koju vahetult enne tõelist kriisi, et valmistuda hädaolukorraks.",
+    "aboutP2": "Kogu varusid, tee otsuseid surve all ja mõtle välja, kellele helistada, kui asjad lähevad halvasti. Sinu valikud määravad, kuidas sina ja su leibkond tormi üle elate.",
+    "gotIt": "Selge",
+    "backToLibrary": "Tagasi raamatukokku",
+    "account": "Konto",
+    "yourData": "Sinu andmed",
+    "myChecklist": "Minu kontrollnimekiri"
+  },
+
+  "yourData": {
+    "title": "Sinu andmed",
+    "statusYes": "Vastasid jah ({{date}}). Sinu vastuseid ja valikuid jagatakse uurimisrühmaga, et Storm Alerti paremaks teha.",
+    "statusNo": "Vastasid ei ({{date}}). Sinu kohta ei jagata midagi.",
+    "statusNone": "Sa pole veel vastanud. Sinu kohta ei jagata midagi.",
+    "readText": "Loe nõusoleku teksti",
+    "stop": "Lõpeta jagamine ja kustuta minu andmed",
+    "confirm": "See kustutab kõik, mis oleme sinu kohta salvestanud, ka selles seadmes salvestatud kontrollnimekirja. Seda ei saa tagasi võtta.",
+    "confirmAccount": "Ka sinu konto ja e-post kustutatakse.",
+    "cancel": "Tühista",
+    "delete": "Kustuta",
+    "start": "Alusta jagamist"
+  },
+
+  "account": {
+    "signedInTitle": "Oled sisse logitud",
+    "signedInNote": "Ka Tormihoiatuse teised vahelehed selles brauseris on nüüd sisse logitud. Või jätka siin: vali keel ja vajuta Jätka.",
+    "linkOkTitle": "E-post kinnitatud",
+    "linkOk": "Võid selle vahelehe sulgeda ja Tormihoiatuse juurde naasta. Või jätka siin: vali keel ja vajuta Jätka.",
+    "linkErrorTitle": "Link ei tööta",
+    "linkError": "See link on aegunud või juba kasutatud. Ava Tormihoiatuses Konto, et saada uus.",
+    "ok": "OK",
+    "offer": "Mängid hiljem teisel seadmel? Lisa oma e-post, et tulemused jääksid kokku.",
+    "offerGuest": "Vabatahtlik. Sinu tulemused on külalisena juba salvestatud.",
+    "notNow": "Mitte praegu",
+    "addEmail": "Lisa e-post",
+    "title": "Sinu konto",
+    "loading": "Laadimine…",
+    "intro": "Vabatahtlik. Konto hoiab sinu vastused koos, kui mängid teisel seadmel. Külalisena mängimine toimib sama hästi.",
+    "pending": "Link saadeti aadressile {{email}}. Ava see, et lõpetada.",
+    "ageQuestion": "Kas oled {{age}}-aastane või vanem?",
+    "yes": "Jah",
+    "no": "Ei",
+    "under18": "Kui oled alla 18-aastane, mängid külalisena. E-posti pole vaja ja Tormihoiatus toimib täpselt samamoodi.",
+    "linkIntro": "Sisesta oma e-post. Saadame sulle lingi: ava see samas brauseris, et lõpetada. Kasutame e-posti ainult sisselogimiseks, mitte kunagi uuringus.",
+    "signInIntro": "Sisesta oma konto e-post. Saadame sulle sisselogimislingi: ava see samas brauseris.",
+    "emailLabel": "E-post",
+    "sendLink": "Saada link",
+    "haveAccount": "Konto juba olemas? Logi sisse",
+    "newAccount": "Esimest korda? Loo konto",
+    "sent": "Vaata postkasti aadressil {{email}}. Ava link samas brauseris sellel seadmel.",
+    "signedInAs": "Sisse logitud kui {{email}}.",
+    "signOut": "Logi välja",
+    "close": "Sulge",
+    "errorInvalid": "See e-posti aadress ei tundu õige.",
+    "errorExists": "Selle e-postiga konto on juba olemas. Logi hoopis sisse.",
+    "errorNoAccount": "Selle e-postiga kontot pole.",
+    "errorRateLimit": "Praegu on saadetud liiga palju kirju. Proovi hiljem uuesti.",
+    "errorGeneric": "Midagi läks valesti. Kontrolli ühendust ja proovi uuesti."
+  },
+
+  "familySetup": {
+    "heading": "Kes kuulub sinu leibkonda?",
+    "subtitle": "See mõjutab sinu ettevalmistusplaani ja kriisi, millega silmitsi seisad.",
+    "you": "Sina",
+    "alwaysPresent": "alati kohal",
+    "adultLabel": "Partner / Täiskasvanu",
+    "elderlyLabel": "Eakas sugulane",
+    "childLabel": "Laps",
+    "adultTag": "täiskasvanu",
+    "elderlyTag": "eakas",
+    "childTag": "laps",
+    "addAdult": "+ Täiskasvanu / Partner",
+    "addElderly": "+ Eakas või hooldatav",
+    "addChild": "+ Laps",
+    "elderlyQuestion": "Kuidas me teda kutsume?",
+    "elderlyPlaceholder": "nt Vanaema, Ema, Onu",
+    "elderlyHint": "Vihje: nt Vanaema, Ema, Partner",
+    "addToHousehold": "Lisa leibkonda",
+    "remove": "Eemalda: {{name}}",
+    "done": "Valmis, alusta ettevalmistust"
+  },
+
+  "phoneKeypad": {
+    "title": "Hädakõne",
+    "placeholder": "Sisesta number",
+    "call": "Helista",
+    "reopen": "📞 Ava telefon"
+  },
+
+  "callResult": {
+    "attemptCounter": "Katse {{current}} / 3",
+    "lastChance": "(üks katse jäänud)",
+    "feelingCold": " Hakkad tundma külma: pearinglus ja tuimus.",
+    "feelingColdShort": ", tunned pearinglust ja külma",
+    "feelingWarm": " Praegu on sul piisavalt soe.",
+    "batteryDead": "Siis läheb ekraan mustaks. Aku on tühi.",
+    "childNeedOne": "laps vajab sind kohale",
+    "childNeedMany": "lapsed vajavad sind kohale",
+    "childOfOne": "lapse",
+    "childOfMany": "laste",
+    "tryAgain": "Proovi uuesti",
+    "giveUp": "Loobu",
+    "continue": "Jätka",
+    "scenarios": {
+      "grandmother_emergency": {
+        "112": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Hädaabinumber",
+          "message": "\"112, mis on teie hädaolukord?\"\n\nSa selgitad vanaema seisundit.\n\n\"See liin on eluohtlike hädaolukordade jaoks. Teie vanaema olukord on küll murettekitav, kuid ei ole vahetult eluohtlik. Te koormad kriitiliste juhtumite jaoks vajalikke ressursse.\"\n\nSind suunatakse ümber, kuid see võtab lisaaega. Abi saabub, aga hilinemisega.",
+          "outcome": "help_delayed"
+        },
+        "1220": {
+          "type": "success",
+          "icon": "✓",
+          "title": "Perearsti nõuandeliin",
+          "message": "\"Tervisenõuande liin, kuidas saan aidata?\"\n\nSa selgitad vanaema seisundit: nõrk, dehüdreeritud, vajab arstiabi, kuid on stabiilne.\n\n\"Tegite õigesti, et helistasite. Teie kirjelduse põhjal vajab ta vedelikke ja jälgimist. Ühendan teid kriisiabi meditsiiniteenistusega, kes saadab kellegi teda kontrollima.\"\n\nTunni aja jooksul saabub meditsiinimeeskond. Nad stabiliseerivad vanaema ja kiidavad sinu kiiret tegutsemist.\n\nSa helistasid õigele numbrile õiges olukorras.",
+          "outcome": "help_success"
+        },
+        "1247": {
+          "type": "partial",
+          "icon": "◐",
+          "title": "Päästetööde koordineerimine",
+          "message": "\"Päästetööde koordineerimine, kuidas saame aidata?\"\n\nSa selgitad vanaema seisundit.\n\n\"Me saame saata abi, kuid meditsiinilise nõuande saamiseks peaksite helistama 1220 (perearsti liinile). Nemad saavad tema seisundit paremini hinnata. Saadame siiski kellegi, aga see võib kauem aega võtta, kuna eelistame päästetegevust.\"\n\nAbi saabub, kuid otse 1220-le helistamine oleks olnud kiirem ja asjakohasem.",
+          "outcome": "help_partial"
+        },
+        "1343": {
+          "type": "wrong",
+          "icon": "📞",
+          "title": "Elektrikatkestuse liin",
+          "message": "\"Elektrikatkestuse teateliin. Palun oodake...\"\n\n[Automaatne menüü mängib]\n\n\"Vajutage 1, et teatada katkestusest. Vajutage 2, et kontrollida taastamise olekut...\"\n\nSee ei ole see, mida sa vajad. Paned toru ära ja kaotad väärtuslikku aega.\n\nMis see tervisenõuande number oli?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "default": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Numbrit ei tunta",
+          "message": "Piip... piip... piip...\n\n\"Valitud number ei ole kasutusel.\"\n\nSeda numbrit ei eksisteeri. Kasuta mõnda päris hädaabinumbrit.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        }
+      },
+      "elderly_medical": {
+        "1220": {
+          "type": "success",
+          "icon": "✓",
+          "title": "Perearsti nõuandeliin",
+          "message": "\"Tervisenõuande liin, kuidas saan aidata?\"\n\nSa selgitad olukorda: su sugulane on nõrk, pearinglus, vererõhk tundub vale. Ei ole eluohtlik, kuid ta vajab abi ja teed on suletud.\n\n\"Tegite õigesti, et helistasite. Teie kirjelduse põhjal vajab ta vedelikke ja jälgimist. Ühendan teid kriisiabi meditsiiniteenistusega, kes saadab kellegi otse teie juurde.\"\n\nTunni aja jooksul saabub meditsiinimeeskond. Nad stabiliseerivad su sugulase ja kontrollivad teid mõlemaid.\n\nSa helistasid õigele numbrile õiges olukorras.",
+          "outcome": "help_success"
+        },
+        "112": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Hädaabinumber",
+          "message": "\"112, mis on teie hädaolukord?\"\n\nSa selgitad olukorda.\n\n\"See liin on eluohtlike hädaolukordade jaoks. Teie sugulase seisund on küll murettekitav, kuid ei ole vahetult eluohtlik. Te koormad kriitiliste juhtumite jaoks vajalikke ressursse.\"\n\nSind suunatakse ümber, kuid see võtab aega. Abi saabub, aga hilinemisega.",
+          "outcome": "help_delayed"
+        },
+        "1247": {
+          "type": "partial",
+          "icon": "◐",
+          "title": "Päästetööde koordineerimine",
+          "message": "\"Päästetööde koordineerimine, kuidas saame aidata?\"\n\nSa selgitad olukorda.\n\n\"Me saame saata abi, kuid meditsiinilise nõuande saamiseks peaksite helistama 1220 (perearsti liinile). Nemad saavad su sugulase seisundit paremini hinnata. Saadame siiski kellegi, aga see võib kauem aega võtta.\"\n\nAbi saabub lõpuks. Otse 1220-le helistamine oleks olnud kiirem.",
+          "outcome": "help_partial"
+        },
+        "1343": {
+          "type": "wrong",
+          "icon": "📞",
+          "title": "Elektrikatkestuse liin",
+          "message": "\"Elektrikatkestuse teateliin. Palun oodake...\"\n\n[Automaatne menüü mängib]\n\n\"Vajutage 1, et teatada katkestusest. Vajutage 2, et kontrollida taastamise olekut...\"\n\nSee ei ole see, mida sa vajad. Paned toru ära ja kaotad väärtuslikku aega.\n\nMis see tervisenõuande number oli?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "default": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Numbrit ei tunta",
+          "message": "Piip... piip... piip...\n\n\"Valitud number ei ole kasutusel.\"\n\nSeda numbrit ei eksisteeri. Proovi mõnda päris hädaabinumbrit.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        }
+      },
+      "rescue_coordination": {
+        "1247": {
+          "type": "success",
+          "icon": "✓",
+          "title": "Päästetööde koordineerimine",
+          "message": "\"Päästetööde koordineerimine, kuidas saame aidata?\"\n\nSa selgitad olukorda: su sugulane on hädas, {{childrenNeed}}, teed on suletud. Sa vajad, et keegi tuleks sinu juurde.\n\n\"Arusaadav. Me tegeleme just sellega: koordineerime päästmist, kui inimesed ei saa lahkuda. Saadame meeskonna kohe teie aadressile.\"\n\nPäästemeeskond saabub tunni jooksul. Nad aitavad su sugulase kohapeal stabiliseerida ja kinnitavad, et teie aadress on turvaline.\n\nSa helistasid õigele numbrile.",
+          "outcome": "help_success"
+        },
+        "112": {
+          "type": "partial",
+          "icon": "◐",
+          "title": "Hädaabinumber",
+          "message": "\"112, mis on teie hädaolukord?\"\n\nSa selgitad olukorda.\n\n\"Proovime aidata. Päästemeeskonna koordineerimiseks, et keegi tuleks teie juurde, on õige number tegelikult 1247, aga edastame selle.\"\n\nSee võtab kauem aega kui peaks. Abi saabub lõpuks, kuid koordineerimine polnud ideaalne.",
+          "outcome": "help_partial"
+        },
+        "1220": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Perearsti nõuandeliin",
+          "message": "\"Tervisenõuande liin, kuidas saan aidata?\"\n\nSa selgitad olukorda: su sugulane on tõsises hädas, sa ei saa {{childrenOf}} pärast lahkuda, vajad kedagi, kes tuleks kohale.\n\n\"Ma saan anda meditsiinilist nõu, kuid füüsilise päästmise koordineerimine ei kuulu meie tegevusvaldkonda. Peate helistama 1247 (päästetööde koordineerimine). Nemad saavad saata meeskonna otse teie juurde.\"\n\nSa kaotad väärtuslikku aega. Mis see päästenumber oli?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "1343": {
+          "type": "wrong",
+          "icon": "📞",
+          "title": "Elektrikatkestuse liin",
+          "message": "\"Elektrikatkestuse teateliin. Palun oodake...\"\n\n[Automaatne menüü mängib]\n\n\"Vajutage 1, et teatada katkestusest. Vajutage 2, et kontrollida taastamise olekut...\"\n\nSee ei ole üldse see, mida sa vajad. Paned toru ära, pettunult.\n\nMis see päästetööde koordineerimise number oli?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "default": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Numbrit ei tunta",
+          "message": "Piip... piip... piip...\n\n\"Valitud number ei ole kasutusel.\"\n\nSeda numbrit ei eksisteeri. Sa vajad liini, mis saadab abi otse sinu juurde.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        }
+      },
+      "child_emergency": {
+        "112": {
+          "type": "success",
+          "icon": "✓",
+          "title": "Hädaabiteenistus",
+          "message": "\"112, mis on teie hädaolukord?\"\n\nSa kirjeldad olukorda: su lapsel on tekkinud lööve, kõri on paistetanud, ei saa korralikult hingata.\n\n\"See on anafülaksia. Hoidke teda rahulikult ja püstises asendis. Kas teil on EpiPen? Kiirabi on teel. Hoidke liin avatuna.\"\n\nParamedikud saabuvad ja manustava kohe epinefriini. Su laps stabiliseerub.\n\n112 oli täpselt õige kõne eluohtliku hädaolukorra jaoks.",
+          "outcome": "help_success"
+        },
+        "1220": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Perearsti nõuandeliin",
+          "message": "\"Tervisenõuande liin, kuidas saan aidata?\"\n\nSa kirjeldad paistetanud kõri, löövet.\n\n\"See kõlab nagu anafülaksia. See on eluohtlik hädaolukord. Peate kohe helistama 112. Iga sekund loeb. Pange toru ära ja helistage 112.\"\n\nSa kaotad väärtuslikke sekundeid. Mis see hädaabinumber oli?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "1247": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Päästetööde koordineerimine",
+          "message": "\"Päästetööde koordineerimine, kuidas saame aidata?\"\n\nSa kirjeldad oma lapse seisundit.\n\n\"See on meditsiiniline hädaolukord. Vajate kohe 112. Me koordineerime logistikat, mitte meditsiinilisi hädaolukordi. Helistage kohe 112.\"\n\nSa kaotad väärtuslikku aega. Mis see hädaabinumber oli?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "1343": {
+          "type": "wrong",
+          "icon": "📞",
+          "title": "Elektrikatkestuse liin",
+          "message": "\"Elektrikatkestuse teateliin. Palun oodake...\"\n\n[Automaatne menüü mängib]\n\nPaned kohe toru ära. Täiesti vale number.\n\nSu laps vajab kiirabi. Mis see number oli?",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "default": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Numbrit ei tunta",
+          "message": "Piip... piip... piip...\n\n\"Valitud number ei ole kasutusel.\"\n\nSu laps vajab kohe abi. Seda numbrit ei eksisteeri. Proovi õiget hädaabinumbrit.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        }
+      },
+      "power_outage": {
+        "1343": {
+          "type": "success",
+          "icon": "✓",
+          "title": "Elektrikatkestuse teateliin",
+          "message": "\"Elektrikatkestuse teateliin. Mis on teie aadress?\"\n\nSa teatad katkestusest ja mainid, et oled olnud üle 12 tunni ilma vooluta.{{feeling}}\n\n\"Täname. Registreerime selle piirkonna prioriteetsena. Katkestus on laialdane. Meil on ka heaolukontrolli meeskond. Märgin teie aadressi üles.\"\n\nMõne tunni jooksul saabub heaolukontroll. Vool taastub õhtuks.\n\n1343 oli täpselt õige number.",
+          "outcome": "help_success"
+        },
+        "112": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Hädaabinumber",
+          "message": "\"112, mis on teie hädaolukord?\"\n\nSa selgitad, et oled olnud 12 tundi ilma vooluta{{feelingShort}}.\n\n\"Elektrikatkestuste puhul helistage palun 1343. See on selleks mõeldud liin. Kui teie seisund halveneb meditsiinilise hädaolukorraks, helistage meile tagasi. Praegu hoidke end soojana ja helistage 1343.\"\n\nNad registreerivad kõne, kuid see koormab nende liini. Pead proovima 1343.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "1220": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Perearsti nõuandeliin",
+          "message": "\"Tervisenõuande liin, kuidas saan aidata?\"\n\nSa selgitad olukorda: vool on ära{{feelingShort}}.\n\n\"Elektrikatkestuste puhul peate helistama 1343. Kui tunnete nõrkust, võib see olla külmast. Hoidke end soojana, jooge vett. Kuid katkestusest tuleks teatada numbrile 1343.\"\n\nVale number selle jaoks. Proovi 1343.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "1247": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Päästetööde koordineerimine",
+          "message": "\"Päästetööde koordineerimine, kuidas saame aidata?\"\n\nSa selgitad olukorda.\n\n\"Elektrikatkestuste puhul helistage palun 1343 (elektriettevõtte hädaabiliin). Kui vajate füüsilist päästmist, helistage tagasi. Praegu võtke ühendust 1343.\"\n\nVale number. Proovi 1343.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        },
+        "default": {
+          "type": "wrong",
+          "icon": "⚠️",
+          "title": "Numbrit ei tunta",
+          "message": "Piip... piip... piip...\n\n\"Valitud number ei ole kasutusel.\"\n\nSeda numbrit ei eksisteeri. Proovi mõnda päris hädaabinumbrit.",
+          "outcome": "wrong_number",
+          "allowRetry": true
+        }
+      }
+    }
+  },
+
+  "breakingNews": {
+    "channel": "ETV 1",
+    "live": "● OTSE",
+    "banner": "KIIRTEADE",
+    "lines": [
+      "Raske tormihoiatus kogu Eestile.",
+      "Mõjutatud on nii ranniku- kui ka sisealad.",
+      "Tuule kiirus kuni 120 km/h oodatav täna öösel.",
+      "Torm saabub kell 22:00."
+    ],
+    "ticker": "⚠  TORMIHOIATUS VÄLJASTATUD ÜLE RIIGI: NII RANNIKU- KUI KA SISEMAA PIIRKONNAD  •  ELANIKEL SOOVITATAKSE VALMISTUDA  •  JÄÄGE PÄRAST 21:00 SISERUUMIDESSE  •  ELEKTRIKATKESTUSED OODATAVAD  •  PÄÄSTETEENISTUSED VALMISOLEKUS  •  ",
+    "tickerLabel": "HOIATUS",
+    "continue": "Jätka"
+  },
+
+  "stormArrival": {
+    "time": "3:47",
+    "label": "Torm on saabunud."
+  },
+
+  "sms": {
+    "contact": "EE-ALARM",
+    "contactSub": "Riigi Kriisijuhtimiskeskus",
+    "time": "praegu",
+    "alertTag": "⚠ TORMIHOIATUS",
+    "body": "Teie piirkonnale on väljastatud raske tormihoiatus. Lähitundidel on oodata olulisi elektrikatkestusi, veevarustuse häireid ja teede sulgemisi.",
+    "body2": "Varuge piisavalt joogivett, mittetirisedavaid toiduaineid, ravimeid, hädavalgustust ja soojusallikat. Jääge siseruumidesse ja jälgige ametlikke ringhäälingu kanaleid edasiste juhiste saamiseks.",
+    "acknowledge": "Kinnita"
+  },
+
+  "radioBroadcast": {
+    "title": "Hädaolukorra teade",
+    "static": "[STAATILINE PRAGIN]",
+    "line1": "See on hädaolukorra teade Riigi Kriisikeskuselt.",
+    "line2": "Raske torm mõjutab rannikupiirkondi. Elektrikatkestustest on teatatud mitmes maakonnas.",
+    "line3": "Jääge siseruumidesse. Säästke telefoni akut. Kontrollige eakaid naabreid, kui see on ohutu.",
+    "numbersTitle": "Hädaabinumbrid",
+    "number112": "Eluohtlik hädaolukord",
+    "number1220": "Perearst / tervisenõuanne",
+    "number1247": "Päästetööde koordineerimine",
+    "number1343": "Elektrikatkestuse teade",
+    "hint": "🗒️ Kirjuta need numbrid üles. Sul võib neid hiljem vaja minna.",
+    "openNotebook": "Puuduta, et märkmik avada",
+    "continue": "Jätka"
+  },
+
+  "store": {
+    "warningTitle": "Iga sekund loeb",
+    "warningBody": "Torm läheneb. Sul ei ole aega ringi vaadata: võta ainult seda, mida tõesti vajad, ja mine välja.",
+    "warningRule": "Poeskäik edasi-tagasi võtab 20 minutit. Iga ese, mille võtad, maksab 1 minuti lisaks. Vali targalt.",
+    "soldOutRule": "Torm on lähedal: vesi ja patareid on läbi müüdud.",
+    "soldOut": "Läbi müüdud",
+    "waterCarry": "{n}L, rohkem ei jaksa kanda",
+    "warningBtn": "Sisene poodi →",
+    "headerTitle": "Hädaostud",
+    "headerSubtitle": "Haara vajalik enne tormi saabumist",
+    "basketLabel": "🛒 Korv",
+    "basketEmpty": "Kliki esemetele, et neid lisada",
+    "checkout": "Maksa",
+    "categories": {
+      "essentials": { "label": "Hädavajalik", "description": "Mõned on kohustuslikud, teised sõltuvad sellest, mis sul juba olemas on" },
+      "food": { "label": "Toit ja jook", "description": "Vali mittetirisedavaid toiduaineid, mis ei vaja külmutamist" },
+      "luxury": { "label": "Luksus", "description": "Kas see on tõesti õige aeg?" }
+    },
+    "items": {
+      "water":          { "name": "Pudelivesi",          "description": "Mitu liitrit" },
+      "batteries":      { "name": "AA patareid",          "description": "8 tk pakk, toidab kõike" },
+      "candles":        { "name": "Hädaküünlad",          "description": "Põleb 8 tundi" },
+      "first_aid":      { "name": "Esmaabikomplekt",      "description": "Sidemed, antiseptik" },
+      "medicines":      { "name": "Apteegiravimid",       "description": "Asenda aegunud, täienda lõppevaid" },
+      "blanket":        { "name": "Hädatekk",             "description": "Hoiab 90% kehast soojust" },
+      "flashlight":     { "name": "Taskulamp",            "description": "Usaldusväärne valgusallikas" },
+      "headlamp":       { "name": "Pealamp",              "description": "Käed vabaks jättev valgus" },
+      "lantern":        { "name": "Latern",               "description": "Valgustab terve toa" },
+      "matches":        { "name": "Veekindlad tikud",     "description": "Süttivad igal pool", "feedback": "Hea varuvahend, aga välgumihkel teeb sama asja odavamalt. Kasulik, kui sul välgumihklit pole." },
+      "power_bank":     { "name": "Akupank",              "description": "20 000 mAh", "feedback": "Annab telefonile paar lisalaadimist, aga AA patareid kestavad raadiote ja taskuLampide jaoks palju kauem." },
+      "hand_sanitizer": { "name": "Käte desinfitseerimisvahend", "description": "Vett pole vaja", "feedback": "Kasulik, kui kraan on kuiv, aga vesi ja seep teevad sama töö odavamalt." },
+      "radio_manual":   { "name": "Käsivändaga raadio",   "description": "Patareisid pole vaja", "feedback": "Töötab ilma patareideta: tõeline varuvahend. Aga kui sul on juba AA patareid, on tavaline patareiraadio kergem ja lihtsam." },
+      "whistle":        { "name": "Hädalevile",           "description": "Signaali andmiseks", "feedback": "Oluline, kui vajad väljas päästmist, kuid madala prioriteediga, kui varjud kodus." },
+      "scented_candle": { "name": "Lõhnaküünal",          "description": "Dekoratiivküünal", "feedback": "Annab veidi valgust, kuid sulab kiiremini kui päris hädaküünlad ega kesta tervet ööd." },
+      "canned":         { "name": "Konservid",            "description": "Liha, kala, köögivili" },
+      "crackers":       { "name": "Kreekerid ja küpsised", "description": "Pikk säilivusaeg" },
+      "nuts":           { "name": "Pähklid ja kuivatatud puuviljad", "description": "Palju energiat" },
+      "energy_bars":    { "name": "Energiabatoonid",      "description": "Kohe söödav" },
+      "chocolate":      { "name": "Šokolaad",             "description": "Kiire energiasüst" },
+      "bread":          { "name": "Kauasäiliv leib",      "description": "Ei lähe hallitama" },
+      "honey_jam":      { "name": "Mesi ja moos",         "description": "Säilib lõputult" },
+      "peanut_butter":  { "name": "Maapähklivõi",         "description": "Palju valku ja kaloreid" },
+      "dried":          { "name": "Kuivtoidud",           "description": "Pasta, riis, kaer", "feedback": "Pasta ja riis vajavad keetmist, kaer sobib niisama." },
+      "instant_noodles":{ "name": "Kiirsupp",             "description": "Lisa vaid vett", "feedback": "Vajad soojusallikat ja vett nende valmistamiseks." },
+      "frozen":         { "name": "Külmutatud toidud",    "description": "Mikrolainetoidud", "feedback": "Voolu pole = sügavkülmikut pole. Need riknevad mõne tunniga." },
+      "milk":           { "name": "Värske piim",          "description": "1-liitrine pakk", "feedback": "Rikneb kiiresti ilma külmikuta. Osta hoopis UHT piim." },
+      "fresh":          { "name": "Värsked köögiviljad",  "description": "Salat, tomatid", "feedback": "Närbuvad ja mädanevad ilma jahutuseta." },
+      "yogurt":         { "name": "Jogurt",               "description": "Piimatopsid", "feedback": "Peab püsima külmana. Ei kesta." },
+      "sushi":          { "name": "Värske sushi",         "description": "Valmisrullid", "feedback": "Toores kala rikneb ohtlikult kiiresti ilma jahutuseta." },
+      "deli":           { "name": "Viilutatud liha",      "description": "Sink ja kalkuniliha", "feedback": "Rikneb mõne tunniga ilma jahutuseta." },
+      "birthday_cake":  { "name": "Sünnipäevatort",       "description": "Koorekattega tort", "feedback": "Riknev, raske ja mitte just ellujäämistoit." },
+      "playing_cards":  { "name": "Mängukaardid",         "description": "Voolu pole vaja!" },
+      "board_game":     { "name": "Lauamäng",             "description": "Ajaviide", "feedback": "Piisav. Vähemalt ei vaja elektrit." },
+      "book":           { "name": "Taskuraamat",          "description": "Midagi lugeda", "feedback": "Pole halb valik: raamatuid saab pimedas küünla valgel lugeda." },
+      "cigarettes":     { "name": "Sigaretid",            "description": "20 tk pakk", "feedback": "Tuleoht ja tervisrisk: viimane asi, mida praegu vajad." },
+      "alcohol":        { "name": "Õlu ja vein",          "description": "Erinevad valikud", "feedback": "Alkohol kahjustab otsustusvõimet just siis, kui seda kõige rohkem vajad. Ja see dehüdreerib sind." },
+      "energy_drink":   { "name": "Energiajoogid",        "description": "Kast purke", "feedback": "Täis suhkrut ja kofeiini, annab energiapuhke ja seejärel languse." },
+      "video_games":    { "name": "Videomängud",          "description": "Konsool + mängud", "feedback": "Voolu pole, mängimist pole. See jääb riiulile." },
+      "tv":             { "name": "Uus teler",            "description": "55-tolline nutiteler", "feedback": "Sa ei saa seda kanda ja voolu pole nagunii." },
+      "fashion":        { "name": "Moeriided",            "description": "Hooajakollektsioon", "feedback": "Stiil ei hoia sind soojana, kui küte lakkab." },
+      "perfume":        { "name": "Luksusparfüüm",        "description": "Disainerparfüüm", "feedback": "Hea lõhn ei aita sul tormi üle elada." },
+      "espresso":       { "name": "Espressomasin",        "description": "Kvaliteetkohvimasin", "feedback": "Vajab elektrit ja vett. Jäta maha." },
+      "flowers":        { "name": "Värsked lilled",       "description": "Roosikimp", "feedback": "Need närbuvad enne, kui torm jõuabki kohale." },
+      "sunglasses":     { "name": "Disainerpäikeseprillid", "description": "Piiratud väljalase", "feedback": "Raske näha mõtet, kui torm on tulemas." },
+      "gym_weights":    { "name": "Hantlid",              "description": "Raske rauast komplekt", "feedback": "Suurepärane tavalisel ajal, praegu täiesti kasutu." }
+    }
+  },
+
+  "waterCalc": {
+    "screen1Title": "Vee ettevalmistus",
+    "screen1Subtitle": "Enne kui hakkad anumaid täitma…",
+    "screen1Text": "Sinu leibkonnas {{isAre}} <strong>{{people}} {{personPeople}}</strong>. Tormi kestuseks prognoositakse kuni <strong>{{days}} päeva</strong>.",
+    "screen1Text2": "Iga inimene vajab <strong>{{lPerDay}} liitrit</strong> vett päevas. Arvuta välja kogus oma leibkonna jaoks.",
+    "screen1Note": "🗒️ <strong>Kirjuta need numbrid kohe üles</strong>. Tagasi tulles pole need enam ekraanil.",
+    "screen1Btn": "Mine vaata, mis sul on →",
+    "screen1Back": "← Tagasi ettevalmistuse juurde",
+    "screen2Title": "Kui palju vett vajad?",
+    "screen2Subtitle": "Vali kogus, mis katab su leibkonna vajaduse",
+    "screen2Note": "🗒️ <strong>Kontrolli oma märkmeid</strong>: kas kirjutasid numbrid enne minekut üles?",
+    "screen2BtnCorrect": "Valmis. Tagasi ettevalmistuse juurde",
+    "screen2BtnWrong": "Jätka niikuinii →",
+    "feedbackOneDay": "See on ainult 1 päeva vesi. Sul on vaja {{days}} päeva jaoks.",
+    "feedbackCorrect": "Täpselt õige. {{lPerDay}}L × {{people}} {{peopleWord}} × {{days}} päeva = {{total}} liitrit.",
+    "personOne": "inimene",
+    "personMany": "inimest",
+    "feedbackTwoL": "See kasutab ainult 2L inimese kohta päevas. Soovitus on {{lPerDay}}L.",
+    "feedbackRidiculous": "See on rohkem, kui enamik leibkondi kasutab tavalisel nädalal.",
+    "screen3Title": "Kontrolli oma veevarusid",
+    "screen3TitleEstimate": "Sinu veevaru",
+    "screen3Subtitle": "Mida sa leidsid?",
+    "screen3SubtitleEstimate": "Sinu parim pakkumine",
+    "screen3Text": "Loe kokku kõik, mille leidsid: pudelid, kannud, katlad või muud anumad.",
+    "screen3TextEstimate": "Sa ei saanud praegu kontrollida. Mõtle pudelitele, kannudele ja veekeetjatele, mis sul tavaliselt on.",
+    "screen3Text2": "Mitu liitrit on sul kodus?",
+    "screen3Text2Estimate": "Umbes mitu liitrit sul sinu arvates on?",
+    "screen3Unit": "liitrit",
+    "screen3Hint": "Sisesta 0, kui sul pole midagi salvestatud. See on okei, töötame sellega, mis meil on.",
+    "screen3Btn": "Nüüd arvuta, kui palju vaja on →",
+    "is": "on",
+    "are": "on",
+    "person": "inimene",
+    "people": "inimest",
+    "daysLabel": "päeva",
+    "rateLabel": "liitrit inimesele päevas"
+  },
+
+  "goCheck": {
+    "title": "Mine vaata, päriselt",
+    "tasks": {
+      "kitchen": {
+        "subtitle": "Mine kööki ja vaata, mis seal tegelikult on",
+        "body": "🗒️ Tormikell tiksub edasi, kuni sa ära oled. Tule tagasi kohe, kui oled vaadanud."
+      },
+      "flashlight": {
+        "subtitle": "Mine otsi taskulamp üles ja lülita see sisse",
+        "body": "🗒️ Kas see töötab? Kui tugev on valgusvihk? Tormikell tiksub edasi, kuni sa ära oled."
+      },
+      "radio": {
+        "subtitle": "Mine otsi patareiraadio üles ja lülita sisse",
+        "body": "🗒️ Kas see püüab veel jaama? Tormikell tiksub edasi, kuni sa ära oled."
+      },
+      "light_batteries": {
+        "subtitle": "Mine otsi sobivaid varupatareisid",
+        "body": "🗒️ Sahtlid, karbid, kräbusahtel. Vaata suurust ja et need oleks kasutamata. Tormikell tiksub edasi, kuni sa ära oled."
+      },
+      "radio_batteries": {
+        "subtitle": "Mine otsi sobivaid varupatareisid",
+        "body": "🗒️ Sahtlid, karbid, kräbusahtel. Vaata suurust ja et need oleks kasutamata. Tormikell tiksub edasi, kuni sa ära oled."
+      },
+      "water": {
+        "subtitle": "Mine loe kokku vesi, mis sul juba varutud on",
+        "body": "🗒️ Pudelid, kannud, katlad, veekeetjad: kõik, milles on joogikõlblikku vett. Tormikell tiksub edasi, kuni sa ära oled."
+      },
+      "medicines": {
+        "subtitle": "Nüüd vaata oma ravimeid, kus sa neid ka ei hoiaks",
+        "body": "🗒️ Kapp, köögisahtel, öökapp, käekott. Otsi sama kolme asja: aegunud, otsakorral, peab külmas seisma. Tormikell tiksub edasi, kuni sa ära oled."
+      },
+      "home": {
+        "subtitle": "Käi oma kodu läbi: aknad, küte, torud",
+        "body": "🗒️ Otsi tõmbetuulega kohti ja külmi nurki. Tormikell tiksub edasi, kuni sa ära oled."
+      }
+    },
+    "away": "Eemal oldud aeg",
+    "cost": "−{{minutes}} min sinu ajaaknast",
+    "cappedTag": "(ülempiir)",
+    "backBtn": "Olen tagasi",
+    "backBtnLocked": "Olen tagasi · {{seconds}} s",
+    "skipBtn": "Ma ei saa praegu vaadata"
+  },
+
+  "pantry": {
+    "title": "Kontrolli oma kööki",
+    "subtitle": "Märgi kõik, mis sul praegu päriselt kodus on",
+    "subtitleEstimate": "Märgi, mis sul sinu arvates kodus on",
+    "realCheckNote": "🗒️ <strong>Mine vaata päris kööki</strong>. Ole aus, ära pakkuda.",
+    "realCheckNoteEstimate": "🗒️ <strong>Seekord mälu järgi</strong>. Kontrolli päris kööki, kui saad.",
+    "items": {
+      "bread": "Leib / sai",
+      "canned": "Konservid",
+      "nuts_pb": "Pähklid / pähklivõi",
+      "produce": "Värsked puu- ja köögiviljad",
+      "dairy": "Piim / piimatooted",
+      "frozen": "Külmutatud toit",
+      "kid_snacks": "Kreekerid / laste snäkid",
+      "soft_food": "Mesi, moos, helbed"
+    },
+    "spoilReason": {
+      "bread": "kõveneb umbes ühe päevaga",
+      "produce": "rikneb ilma külmkapita",
+      "dairy": "rikneb ilma külmkapita",
+      "frozen": "sulab, kui vool kaob"
+    },
+    "continueBtn": "Vaata, mis mul on →",
+    "backBtn": "← Tagasi",
+    "summaryTitle": "Sinu köögiraport",
+    "summarySubtitle": "Kaks nimekirja, mida meeles pidada",
+    "useFirstTitle": "Söö esimesena: ei pea 3 päeva vastu",
+    "useFirstEmpty": "Pole midagi, mida peaks kiiresti ära sööma.",
+    "gapsTitle": "Osta poest juurde",
+    "gapsEmpty": "Sinu köök katab põhivajadused. Hästi tehtud.",
+    "gapLabels": {
+      "shelf_stable_protein": "Säilitatav valk (konservid, pähklid, pähklivõi)",
+      "no_cook_food": "Toit, mida saab kohe süüa, kuumutamata",
+      "kid_snack": "Lapsesõbralik snäkk",
+      "soft_food": "Pehme, kergesti söödav toit",
+      "soft_food_named": "Pehme toit, mida {{name}} saab kergesti süüa"
+    },
+    "medReminder": "Ära unusta {{name}} ravimeid. Kontrolli annust järgmiseks 3 päevaks.",
+    "elderlyFallback": "tema",
+    "doneBtn": "Valmis. Tagasi ettevalmistuse juurde",
+    "editBtn": "← Muuda valikuid"
+  },
+
+  "shopReceipt": {
+    "inBag": "Sinu kotis",
+    "missing": "Veel puudu",
+    "notes": {
+      "water": "See täiendab sinu varusid.",
+      "waterCapped": "Rohkem ei jaksa kanda. Veel on vaja {n}L.",
+      "batteries": "Taskulambi ja raadio jaoks.",
+      "flashlight": "Üks valgus, mida tasub omada üle kõige.",
+      "powerbank": "Hoiab telefoni katkestuse ajal elus.",
+      "lighting": "Et valgustus oleks terviklik.",
+      "matches": "Et su küünlad poleks kasutud.",
+      "warm": "Et külmadel öödel rohkem sooja kinni püüda.",
+      "meds": "Aegunud asendatud, vähesed juurde ostetud.",
+      "goodFood": "Head valikud: ei vaja külmkappi ega küpsetamist.",
+      "cookFood": "Vajab valmistamist. Ilma elektrita ei pruugi saada süüa teha."
+    },
+    "noFood": "Sa ei hakanud eriti kasulikku toitu kaasa. Loodetavasti piisab sellest, mis köögis on.",
+    "foodTitle": "Pea meeles päris hädaolukordadeks:",
+    "foodList": [
+      "Konservid (liha, kala, köögivili, puuvili)",
+      "Kreekerid, küpsised, pikasäilivusega leib",
+      "Pähklid, kuivatatud puuviljad, energiabatoonid",
+      "Šokolaad, mesi, moos",
+      "Väldi kõike, mis vajab külmkappi või küpsetamist!"
+    ]
+  },
+
+  "storeNote": {
+    "title": "Sinu ostunimekiri",
+    "subtitle": "Köögikontrollist",
+    "covered": "kaetud",
+    "labels": {
+      "shelf_stable_protein": "Säilitatav valk",
+      "no_cook_food": "Kohe söödav toit",
+      "kid_snack": "Lastele snäkk",
+      "soft_food": "Pehme toit"
+    }
+  },
+
+  "homeSetup": {
+    "title": "Kõnni oma kodu läbi",
+    "subtitle": "Räägi, kus sa elad: see kujundab, kuidas külm tabab",
+    "realCheckNote": "🗒️ <strong>Vaata oma päriskodus ringi</strong>: hoone, küte, aknad, torud. Ära pakkuda.",
+    "realCheckNoteEstimate": "🗒️ <strong>Seekord mälu järgi</strong>: hoone, küte, aknad, torud. Kontrolli päriselt, kui saad.",
+    "buildingTitle": "Mis tüüpi hoone?",
+    "buildingTypes": {
+      "apartment": "Korter",
+      "detached": "Eramaja",
+      "terraced": "Ridaelamu",
+      "rural": "Vana või maamaja"
+    },
+    "heatingTitle": "Kuidas seda köetakse?",
+    "heatingTypes": {
+      "district": "Kaug- või keskküte",
+      "electric": "Elektriküte või põrandaküte",
+      "wood_gas": "Puuahi või gaas"
+    },
+    "itemsTitle": "Mis veel selle kohta käib?",
+    "items": {
+      "old_windows": "Vanad või ühekordsed aknad",
+      "balcony_door": "Rõduuks või suur klaaspind",
+      "exposed_layout": "Ülemine korrus / nurgakorter / eraldiseisev maja",
+      "exposed_pipes": "Avatud torud (kelder, garaaž, välisseinad)"
+    },
+    "continueBtn": "Vaata, millele keskenduda →",
+    "continueHint": "Vali hoone ja kütte tüüp",
+    "backBtn": "← Tagasi",
+    "summaryTitle": "Sinu kodu raport",
+    "summarySubtitle": "Mis on soojas püsimiseks kõige tähtsam",
+    "weakSpotsTitle": "Nõrgad kohad, mida enne tormi tihendada",
+    "weakSpotsEmpty": "Selgeid nõrku kohti pole, aga tihenda ikkagi enne tormi.",
+    "weakSpotLabels": {
+      "old_windows": "Vanad aknad (suurim soojakadu)",
+      "balcony_door": "Rõduuks / suur klaaspind",
+      "exposed_pipes": "Avatud torud (lõhkemise oht)"
+    },
+    "fixedTitle": "Püsivad asjaolud, millega arvestada",
+    "fixedLabels": {
+      "detached": "Eramaja kaotab soojust igast küljest. Tihenda hoolega ja vali üks ruum, mida soojas hoida.",
+      "rural": "Vanem või maamaja kipub soojust lekkima: tihendamine ja varuküttekoht on siin tähtsamad.",
+      "exposed_layout": "Ülemine korrus, nurgakorter või eraldiseisev maja on külmale rohkem avatud. Seda muuta ei saa, seega planeeri kompenseerimine: tihenda põhjalikult ja koonda soojus ühte ruumi."
+    },
+    "tipsTitle": "Hea teada",
+    "tipLabels": {
+      "no_stove_aspirational": "Puuahju ega gaasi pole? Tihendamine ja sooja ruumi seadmine annavad ~80% kasust. Ahi on kuldne, kui see kunagi tuleb.",
+      "apartment_neighbors": "Korteris aitavad naabrite seinad. Sulge vähem kasutatavate tubade uksed, et see soojus tööle panna."
+    },
+    "doneBtn": "Valmis. Hakka ette valmistama",
+    "editBtn": "← Muuda valikuid"
+  },
+
+  "heatNote": {
+    "title": "Sinu kodu prioriteedid",
+    "covered": "tehtud",
+    "chips": {
+      "seal_house": "Tihenda maja",
+      "seal_weak_spots": "Tihenda nõrgad kohad",
+      "insulate_pipes": "Isoleeri avatud torud",
+      "concentrate_heat": "Sea üles soe tuba"
+    },
+    "writeDown": "Kirjuta need prioriteedid oma märkmikku. Vajad neid, kui torm saabub.",
+    "tips": {
+      "no_stove": "Ilma puuahju või gaasita ei saa katkestuse ajal uut sooja toota, seega hoia olemasolevat sooja: tihenda maja ja sea üles üks soe tuba (allolevad tegevused)."
+    }
+  },
+
+  "lightAudit": {
+    "title": "Milline valgus sul on?",
+    "subtitle": "Märgi valgusallikad, mis sul tegelikult olemas on",
+    "realCheckNote": "🗒️ <strong>Kontrolli oma päris kodu</strong>: sahtlid, kapid, auto. Ära loe seda, mida alles plaanid osta.",
+    "items": {
+      "flashlight": "Taskulamp",
+      "headlamp": "Pealamp (käed-vabad)",
+      "lantern": "Latern (valgustab tuba)",
+      "candles": "Küünlad",
+      "matches": "Tikud või välgumihkel",
+      "power_bank": "Akupank"
+    },
+    "continueBtn": "Vaata, millele keskenduda →",
+    "backBtn": "← Tagasi",
+    "summaryTitle": "Sinu valguse ülevaade",
+    "summarySubtitle": "Mis on puudu öise elektrikatkestuse jaoks",
+    "gapsTitle": "Täitmist vajavad lüngad",
+    "gapsEmpty": "Oled hästi varustatud. Siiski testi kõik enne tormi läbi.",
+    "gapLabels": {
+      "no_flashlight": "Pole eraldi taskulampi (kõige olulisem omada)",
+      "no_handsfree": "Pole käed-vabad valgust: pealamp vabastab käed",
+      "no_area": "Pole ruumivalgust: latern valgustab kogu toa",
+      "candles_no_matches": "Küünlad on, aga tikke ega välgumihklit pole. Hoia süütevahend nende juures",
+      "no_powerbank": "Pole akupanka telefoni elus hoidmiseks"
+    },
+    "tipsTitle": "Hea teada",
+    "tipLabels": {
+      "candle_safety": "Küünlad on ainult varuks: lahtine leek on üks sagedasi katkestuse-tulekahjude põhjusi. Ära jäta kunagi järelevalveta.",
+      "battery_rotation": "Hoia varupatareisid suurustes, mida su seadmed kasutavad, ja vaheta vana varu välja, et see poleks tühi."
+    },
+    "doneBtn": "Valmis. Alusta ettevalmistust",
+    "editBtn": "← Kontrolli uuesti"
+  },
+
+  "lightNote": {
+    "title": "Sinu valguse prioriteedid",
+    "covered": "tehtud",
+    "chips": {
+      "fresh_batteries": "Hangi taskulambile uued patareid",
+      "get_flashlight": "Korralda eraldi taskulamp",
+      "get_handsfree": "Sea üles käed-vabad valgus (pealamp)",
+      "get_area": "Sea üles ruumivalgus (latern)",
+      "charge_powerbank": "Lae telefoni jaoks akupank",
+      "make_it_last": "Planeeri, kuidas valgus 3 ööd vastu peaks"
+    },
+    "onList": "ostunimekirjas",
+    "writeDown": "Kirjuta oma valgusplaan märkmikku: millist valgust esimesena haarata ja kuidas see kõik kolm ööd vastu peaks.",
+    "tips": {
+      "candle_safety": "Kasutad küünlaid? Hoia need süttivatest asjadest eemal ja ära jäta kunagi järelevalveta."
+    }
+  },
+
+  "notebook": {
+    "title": "Minu märkmik",
+    "subtitle": "Sinu enda märkmed. Ava igal ajal, ka tormi ajal. Teemad ilmuvad jooksvalt. Salvestatakse automaatselt.",
+    "topicsHint": "See on sinu vaba ruum. Jooksvalt avanevad siin uued teemad asjade jaoks, mida tasub meeles pidada.",
+    "open": "Ava märkmik",
+    "close": "Sulge",
+    "autosaved": "Salvestatud automaatselt",
+    "nudge": "Tasub kirja panna:",
+    "sections": {
+      "numbers": {
+        "label": "Hädaabinumbrid",
+        "placeholder": "Pane kirja numbrid, mida tahad meeles pidada, ja millal igaüht kasutada."
+      },
+      "home": {
+        "label": "Koduplaan",
+        "placeholder": "Kuidas hoiad sooja ja valgust, kui elekter kaob…"
+      },
+      "meds": {
+        "label": "Ravimid",
+        "placeholder": "Mida ravimikapis korda ajada…"
+      },
+      "other": {
+        "label": "Märkmed",
+        "placeholder": "Pane kirja, mida tahad meeles pidada…"
+      }
+    }
+  },
+
+  "shoppingList": {
+    "title": "Ostunimekiri",
+    "hint": "Lisatakse ettevalmistuse käigus. Käi enne tormi poes ja osta kõik ära.",
+    "hintInStore": "Võrdle seda oma ostukorviga enne kassasse minekut.",
+    "items": {
+      "water": "Pudelivesi",
+      "water_amount": "Pudelivesi ({n}L)",
+      "food": "Hädaabitoit",
+      "flashlight": "Taskulamp",
+      "batteries": "Patareid",
+      "powerbank": "Akupank",
+      "headlamp": "Pealamp",
+      "lantern": "Latern",
+      "matches": "Tikud / välgumihkel",
+      "warm": "Tekid ja soojad tarbed",
+      "meds": "Ravimid",
+      "radio": "Raadio (patarei- või käsivändaga)"
+    }
+  },
+
+  "flashlightSearch": {
+    "title": "3:47. Pilkane pimedus",
+    "inTheDark": "pimedas",
+    "remind": {
+      "bedside": "Hoiad lampi öökapil. Liiguta kuma sinna ja koputa.",
+      "hallway": "Hoiad lampi esiku riiulil. Liiguta kuma sinna ja koputa.",
+      "none": "Sa pole kindel, kuhu selle jätsid. Liiguta kuma ringi ja koputa kohti, et otsida."
+    },
+    "spots": {
+      "bedside": "Öökapp",
+      "hallway": "Esiku riiul",
+      "coat": "Mantli tasku",
+      "junk_drawer": "Kräbusahtel",
+      "coffee_table": "Diivanilaud"
+    },
+    "reveals": {
+      "bedside": "Klaas vett ja laadimisjuhe.",
+      "hallway": "Võtmed ja virn avamata posti.",
+      "coat": "Peenraha ja vana tšekk.",
+      "junk_drawer": "Teip, tühjad pastakad, sassis juhtmed…",
+      "coffee_table": "Küünal, aga tikke siin pole."
+    },
+    "foundKnown": "Täpselt seal, kuhu jätsid.",
+    "foundFumble": "Leidsid. Lõpuks ometi.",
+    "giveUp": "Anna alla, kasuta telefoni",
+    "giveUpNoLight": "Kasuta telefoni valgusena",
+    "noLightRealize": "Kusagil pole taskulampi: sa ei pannud ühtegi kõrvale. Telefon on ainus järelejäänud valgus.",
+    "continue": "Jätka"
+  },
+
+  "rumorSort": {
+    "title": "Signaal vs müra",
+    "summaryTitle": "Signaal vs müra",
+    "subtitle": "Tormi lähenedes voolab teateid sisse. Mida teed igaühega?",
+    "officialBadge": "Ametlik",
+    "verdicts": {
+      "trust": "Usalda",
+      "verify": "Kontrolli",
+      "ignore": "Eira"
+    },
+    "correct": "Hea valik.",
+    "incorrect": "Ettevaatust.",
+    "shouldBe": "Parem oleks",
+    "scoreLabel": "õigesti sorteeritud",
+    "next": "Edasi",
+    "seeResult": "Vaata tulemust",
+    "done": "Jätka",
+    "takeaway": "<strong>Usalda</strong> ametlikke allikaid: EE-ALARM teade telefonis, hädaolukorra teade Vikerraadios või kriis.ee. <strong>Kontrolli</strong> kõike usutavat, kuid kinnitamata, enne kui tegutsed. <strong>Eira</strong> (ja ära kunagi edasta) teateid, mis põhinevad kiirustamisel, salatsemisel või 'jaga kohe'. Kriisis võib kuulujutt, mille levitad, päriselt kahju teha.",
+    "messages": {
+      "gov_alert": {
+        "channel": "EE-ALARM",
+        "text": "Riiklik hädaolukorra teade: öösel tugev torm. Püsi siseruumides. Võimalik 24–48h elektrikatkestus. Jälgi ametlikke kanaleid.",
+        "why": "See on ametlik rahva hoiatussüsteem. Usalda ja tegutse selle järgi."
+      },
+      "water_poison": {
+        "channel": "Sotsiaalmeedia",
+        "text": "🚨 Kraanivesi on linnas SAASTUNUD!! Võimud varjavad seda. JAGA, enne kui see kustutatakse!!",
+        "why": "Kiirustamine, salatsemine, 'jaga enne kustutamist' ja ükski ametlik allikas ei kinnita: õpikunäide kuulujutust. Ära tegutse selle järgi ega levita seda."
+      },
+      "free_fuel": {
+        "channel": "Grupivestlus",
+        "text": "Naaber ütleb, et nurga peal tanklas jagatakse tasuta kütust. Juba pikk järjekord.",
+        "why": "Usutav, aga kuulujutt, mis võib saata ohtliku rahvamassi tormama. Ära edasta; kontrolli ametlikust allikast enne tegutsemist."
+      },
+      "radio_advice": {
+        "channel": "Vikerraadio",
+        "text": "Hädaolukorra teade: Päästeamet soovitab seadmed kohe laadida ja kontrollida eakaid naabreid. Elekter tagasi ~36 tunni jooksul.",
+        "why": "Ametlik hädaolukorra raadio, mis edastab võimude nõuandeid. Usaldusväärne. Tegutse selle järgi."
+      },
+      "chain_forward": {
+        "channel": "Edastatud sõnum",
+        "text": "⚠ Edasta see 10 inimesele tunni jooksul, muidu hädaabi teavitussüsteem lülitub su piirkonnas välja!",
+        "why": "Ahelkirja hirmutamine. Päris hoiatussüsteemid niimoodi ei tööta. Eira ja ära kunagi edasta."
+      },
+      "bridge_photo": {
+        "channel": "Sotsiaalmeedia",
+        "text": "Levib foto kokkuvarisenud sillast peateel. Kas see on ehtne?",
+        "why": "Foto võib olla vana või hoopis mujalt. Kontrolli ametlikust infost enne uskumist või jagamist."
+      }
+    }
+  },
+
+  "cabinetCheck": {
+    "title": "Sorteeri see ravimiriiul",
+    "summaryTitle": "Riiul sorteeritud",
+    "subtitle": "Harjuta kõigepealt siin: loe iga silti ja hinda seda järgmise 6 kuu, mitte ainult selle tormi järgi.",
+    "hint": "Koputa esemel, et selle silti lugeda.",
+    "fridgeTag": "Hoia külmas",
+    "expLabel": "KÕLBLIK KUNI",
+    "todayLabel": "Täna: {{date}}",
+    "verdicts": {
+      "keep": "Jäta",
+      "restock": "Osta juurde",
+      "toss": "Viska ära ja asenda"
+    },
+    "verdictHints": {
+      "keep": "Korras ja piisavalt: pole vaja osta",
+      "restock": "Korras, aga otsakorral: osta juurde, see jäta alles",
+      "toss": "Aegunud või ohtlik: viska ära JA osta uus"
+    },
+    "correct": "Hea valik.",
+    "incorrect": "Ettevaatust. Parim vastus: „{{verdict}}“",
+    "scoreLabel": "õigesti sorteeritud",
+    "restockTitle": "Lisa ostunimekirja",
+    "seeList": "Vaata nimekirja",
+    "done": "Jätka",
+    "takeaway": "<strong>Kontrolli aegumiskuupäevi</strong> kaks korda aastas. Hoia igast retseptiravimist <strong>7 päeva varu</strong>. <strong>Vii aegunud ravimid apteeki</strong>, mitte kunagi prügikasti. Ja tea, millised ravimid peavad <strong>külmas püsima</strong>, kui vool kaob.",
+    "items": {
+      "painkillers": {
+        "name": "Valuvaigistid",
+        "qty": "Avamata pakk",
+        "why": "See kuupäev oli 8 kuud tagasi. Aegunud valuvaigistid kaotavad toime. Viska ära ja lisa värske pakk nimekirja."
+      },
+      "plasters": {
+        "name": "Plaastrid",
+        "qty": "Karbis 20 tükki",
+        "why": "Kuupäevani on aastaid ja karp on täis. Jäta alles: see on su esmaabikomplekti tugisammas."
+      },
+      "antiseptic": {
+        "name": "Antiseptik",
+        "qty": "Paar tilka järel",
+        "why": "Kuupäevaga on kõik korras, pudeliga mitte. Peaaegu otsas, seega osta juurde. Seda läheb haavade puhastamiseks vaja, kui kliinikusse niisama põigata ei saa."
+      },
+      "allergy": {
+        "name": "Allergiatabletid",
+        "qty": "Pool pakki",
+        "why": "See kuupäev möödus eelmisel kuul. Viska ära. Ja kui keegi reageerib õietolmule, tolmule või putukahammustusele, vaheta välja, et see vajadusel toimiks."
+      },
+      "vitamins": {
+        "name": "Igapäevased vitamiinid",
+        "qty": "Purk enam-vähem täis",
+        "why": "Üheksa kuud jäänud ja purk täis, võib alles jätta. Ära lase sel lihtsalt tõrjuda välja ravimeid, mis kriisis tegelikult loevad."
+      },
+      "bp_pills": {
+        "name": "Vererõhuravimid",
+        "qty": "5 tabletti järel",
+        "why": "Kuupäevani on ligi aasta, aga probleem pole selles: see on igapäevane retseptiravim, mida on järel 5 tabletti. Osta kohe juurde ja hoia 7 päeva varu, et suletud apteek sind kunagi üllatama ei jääks."
+      },
+      "insulin": {
+        "name": "Insuliin",
+        "qty": "Pool penni järel",
+        "why": "Nii kuupäev kui kogus on korras, jäta alles. Konks on külmas: voolukatkestuse ajal hoiab külmkapp umbes 4 tundi suletuna, siis tõsta külmakotti jääkottidega. Küsi apteekrilt, kui kaua sinu oma väljas olla tohib."
+      },
+      "fever_syrup": {
+        "name": "Lapse palavikusiirup",
+        "qty": "Pool pudelit",
+        "why": "See kuupäev on juba järgmisel kuul. Talve see välja ei vea. Vaheta kohe välja, et see oleks valmis, kui keset tormi palavik tuleb."
+      },
+      "epipen": {
+        "name": "Adrenaliinipenn (EpiPen)",
+        "qty": "1 penn",
+        "why": "See kuupäev möödus 2 kuud tagasi ja aegunud adrenaliinipenn ei pruugi raske allergilise reaktsiooni korral toimida. Vaheta kohe välja ja hoia kohas, kust kõik selle leiavad. See on 112 olukord."
+      }
+    }
+  },
+
+
+  "consequenceCard": {
+    "youPrepared": "Sa valmistasid:",
+    "levelLabels": { "0": "Ettevalmistamata", "1": "Osaliselt valmis", "2": "Hästi valmis" },
+    "categories": {
+      "light": {
+        "label": "Valgus",
+        "results": {
+          "0": { "prepared": "Mitte midagi", "consequence": "Telefon kasutatud taskulambina. Aku langes hommikuks {{battery}}%-ni.", "tip": "Hoia taskulampi kohas, mida kõik teavad. Säästke telefoni kõnede jaoks." },
+          "1": { "prepared": "Taskulamp (nõrgad patareid)", "consequence": "Nõrk kiir, hääbumas kiiresti. Kasutasid säästlikult ja lootsid, et peab vastu.", "tip": "Hoia alati varupatareisid taskulambi kõrval." },
+          "2": { "prepared": "Taskulamp + värksed patareid", "consequence": "Ere ja stabiilne kogu öö. Telefoni aku täielikult säästetud.", "tip": null },
+          "drained": { "prepared": "Taskulamp, aga pimedas ei leidnud", "consequence": "Telefon kasutatud taskulambina. Aku langes hommikuks {{battery}}%-ni.", "tip": "Hoia taskulampi ühes kohas, kuhu voodist ulatud." }
+        }
+      },
+      "heat": {
+        "label": "Soojus",
+        "results": {
+          "0": { "prepared": "Mitte midagi", "consequence": "Hingeaur nähtav toas tunni jooksul. Sõrmed tuimad koiduks.", "tip": "Tihendate aknad, valmistage ahi ette ja riietuge kihtidesse enne tormi." },
+          "1": { "prepared": "Tekid + tihendatud praod", "consequence": "Külm, aga ellujäädav. Koidu ajaks nägid oma hingeauru.", "tip": "Puuküttega ahi on parim varuvahend, kui keskküte lakkab." },
+          "2": { "prepared": "Puuahi + tihendatud aknad", "consequence": "Tuba püsis kogu öö soojana. Kõik puhkasid.", "tip": null },
+          "2_nostove": {"prepared": "Tihendatud soe tuba + soojad riided", "consequence": "Tuba püsis kogu öö soe. Kõik said puhata.", "tip": null}
+        }
+      },
+      "water": {
+        "label": "Vesi",
+        "results": {
+          "0": { "prepared": "Mitte midagi", "consequence": "Üks pooltühi pudel. Päevaks ei piisa.", "tip": "3L inimese kohta päevas. Täida iga anum enne, kui vool läheb." },
+          "1": { "prepared": "Veidi vett salvestatud", "consequence": "Jaotamine hoolikalt: väikesed lonksud, raiskamist pole.", "tip": "Täida kõik anumad: pudelid, potid, isegi vann. Vannivesi pole joomiseks." },
+          "1_late": { "prepared": "Veidi vett salvestatud", "consequence": "Jaotamine hoolikalt: väikesed lonksud, raiskamist pole.", "tip": "Täida kõik anumad: pudelid, potid, isegi vann. Nõuanne: alusta vanni täitmist varakult, see võtab aega." },
+          "2": { "prepared": "Piisavalt salvestatud", "consequence": "Täis klaas kõigile. Varud kestavad päevi.", "tip": null },
+          "2_notub": { "prepared": "Piisavalt salvestatud", "consequence": "Täis klaas kõigile. Varud kestavad päevi.", "tip": "Täida vann või ämber veega, mis pole joomiseks." },
+          "2_late": { "prepared": "Piisavalt salvestatud", "consequence": "Täis klaas kõigile. Varud kestavad päevi.", "tip": "Nõuanne: alusta vanni täitmist varakult, see võtab aega." }
+        }
+      },
+      "food": {
+        "label": "Toit",
+        "results": {
+          "0": { "prepared": "Kauasäilivat pole", "consequence": "Kreekerid ja purk sardiine. Voolu pole tähendab keetmist pole.", "tip": "Varu konserve, pähkleid ja energiabatoone: külmikut ega pliiti pole vaja." },
+          "1": { "prepared": "Leib + sahvripõhitoit", "consequence": "Tänaseks piisab. Leib ei kesta ja midagi ei saa soojendada.", "tip": "Varu toitu, mis ei vaja külmikut ega pliiti: mõtle kauasäilivale." },
+          "2": { "prepared": "Konservid, kreekerid, energiabatoonid", "consequence": "Keetmist pole vaja. Piisab päevadeks ilma muretsemata.", "tip": null }
+        }
+      },
+      "info": {
+        "label": "Info",
+        "results": {
+          "0": { "prepared": "Mitte midagi", "consequence": "Raadiot pole. Telefon peaaegu surnud. Aimugi pole, mis väljal toimub.", "tip": "Patareiraadio on su päästeliin, kui internet ja vool on maas." },
+          "1": { "prepared": "Raadio (nõrgad patareid)", "consequence": "Signaal kõigub. Püüdsid katkendeid, piisavalt teadmaks, et abi on teel.", "tip": "Värksed patareid = selge signaal." },
+          "2": { "prepared": "Patareiraadio + värksed patareid", "consequence": "Selge saade: vool taastub 36 tunniga. Teadsid, mida oodata.", "tip": null },
+          "1_noradio": {"prepared": "Raadiot pole, telefoni säästlikult", "consequence": "Ametlikud teated telefonis, vaatasid säästlikult, et akut hoida.", "tip": "Patareiraadio on sinu päästerõngas, kui internet ja vool on kadunud."}
+        }
+      },
+      "medication": {
+        "label": "Ravimid",
+        "results": {
+          "0": { "prepared": "Sorteerimata", "consequence": "Songimine pimedas: silte ei näe, annus ebakindel.", "tip": "Hoia 7-päevane varu retseptiravimeid sorteerituna ja käeulatuses." },
+          "1": { "prepared": "Tabletid leitud, sorteerimata", "consequence": "Silte raske taskulambi valgel lugeda. Tegid oma parima.", "tip": "Sorteeri päevade kaupa, et igaüks saaks neid anda, isegi pimedas." },
+          "2": { "prepared": "Tabletid sorteeritud voodi kõrval", "consequence": "Hommikune annus võetud ilma abita. Sonkimist ega arvamist pole.", "tip": null },
+          "2_card": {"prepared": "Ravimikaart", "consequence": "Kaardil oli kirjas iga annus. Ei mingit arvamist.", "tip": "Päevade kaupa sorteeritud tabletid teevad selle pimedas veel lihtsamaks."}
+        }
+      }
+    }
+  },
+
+  "printChecklist": {
+    "button": "Salvesta oma kontrollnimekiri",
+    "brand": "TORMIHOIATUS",
+    "title": "Minu Tormihoiatuse kontrollnimekiri",
+    "fromGame": "Tormihoiatusest {{date}}. Märgi asjad ära, kui need on olemas.",
+    "water": "Sinu leibkonnal on kolme päeva vastu pidamiseks vaja {{litres}} liitrit vett.",
+    "covered": "Juba olemas",
+    "coveredNote": "Tormihoiatuses said sellega hakkama. Kontrolli, kas see on ka kodus olemas.",
+    "footer": "Interaktiivsest kogemusest Tormihoiatus. See ei ole Päästeameti ametlik dokument.",
+    "fileName": "tormihoiatus-kontrollnimekiri.pdf"
+  },
+
+  "endingScreen": {
+    "continue": "Jätka",
+    "sectionPrep": "Ettevalmistuse aruanne",
+    "sectionNumbers": "Hädaabinumbrid",
+    "sectionFixFirst": "Paranda kõigepealt",
+    "sectionAlsoWorkOn": "Tegele ka nendega",
+    "youCalledThis": "✓ Sa helistasid siia",
+    "youCalledThisWrong": "✗ Sa helistasid siia",
+    "bestChoice": "Parim valik",
+    "numbersHint": "Kas kirjutasid need saate ajal üles?",
+    "preparation": "ettevalmistus",
+    "emergencyCall": "hädakõne",
+    "playAgain": "Mängi uuesti",
+    "wellPrepared": "HÄSTI VALMISTUNUD",
+    "partiallyPrepared": "OSALISELT VALMISTUNUD",
+    "underprepared": "ALAVALMISTUNUD",
+    "unprepared": "ETTEVALMISTAMATA",
+    "wellPreparedTakeaway": "Sa olid hästi valmistunud. Jaga neid teadmisi pere ja naabritega.",
+    "visitOlevalmis": "Külasta olevalmis.ee, et tutvuda Eesti ametliku valmisoleku juhendiga.",
+    "callFeedback": {
+      "good": "Sa helistasid numbrile {{number}}, õige number selle olukorra jaoks. Abi saabus kiiresti.",
+      "partial": "Sa helistasid seotud numbrile. Nad aitasid, kuid oli kiirem variant.",
+      "delayed": "Sa helistasid 112-le mitte-eluohtliku olukorra puhul. See sidus kriitilisi ressursse ja viivitas abi.",
+      "bad_elderly": "Ilma õige numbrita saabus abi liiga hilja. Naaber viis lõpuks {{elderlyName}} autoga haiglasse.",
+      "bad": "Ilma õige numbrita saabus abi liiga hilja."
+    },
+    "emergencyNumbers": {
+      "112": "Eluohtlikud hädaolukorrad",
+      "1220": "Perearst / tervisenõuanne",
+      "1247": "Päästetööde koordineerimine",
+      "1343": "Elektrikatkestuse teade"
+    },
+    "categoryLabels": {
+      "prep_water": "Vesi",
+      "prep_food": "Toit",
+      "prep_heat": "Soojus",
+      "prep_light": "Valgus",
+      "prep_info": "Info",
+      "prep_medication": "Ravimid"
+    },
+    "categoryResults": {
+      "prep_water": {
+        "0": { "consequence": "Kraanid olid surnud, vett peaaegu polnud", "feedback": "Salvesta 3L inimese kohta päevas enne, kui vool läheb" },
+        "1": { "consequence": "Piiratud vesi: tuli hoolikalt jaotada", "feedback": "Täida kõik saadaolevad anumad: pudelid, potid, vann" },
+        "1_late": { "consequence": "Piiratud vesi: tuli hoolikalt jaotada", "feedback": "Täida kõik saadaolevad anumad: pudelid, potid, vann. Nõuanne: alusta vanni täitmist varakult, see võtab aega" },
+        "2": { "consequence": "Piisavalt vett salvestatud ja valmis", "feedback": null },
+        "2_notub": { "consequence": "Piisavalt vett salvestatud ja valmis", "feedback": "Täida vann või ämber veega, mis pole joomiseks" },
+        "2_late": { "consequence": "Piisavalt vett salvestatud ja valmis", "feedback": "Nõuanne: alusta vanni täitmist varakult, see võtab aega" }
+      },
+      "prep_food": {
+        "0": { "consequence": "Külmik soojeneb, peaaegu midagi pole süüa", "feedback": "Varu konserve, pähkleid ja energiabatoone: külmikut ega pliiti pole vaja" },
+        "1": { "consequence": "Veidi sahvritoitu, aga mitte palju valikut", "feedback": "Lisa kauasäilivaid tooteid: konserve, kreekerid, kuivatatud puuvilju, energiabatoone" },
+        "2": { "consequence": "Hädatoiduvarud kohe söödavad", "feedback": null }
+      },
+      "prep_heat": {
+        "0": { "consequence": "Maja temperatuur langes ohtlikult", "feedback": "Tihendate aknad, valmistage puuahi ette, riietuge kihtidesse enne tormi" },
+        "1": { "consequence": "Tekid aitasid, aga koiduks ikka külm", "feedback": "Puuküttega ahi on parim varuvahend, kui keskküte lakkab" },
+        "2": { "consequence": "Puuahi hoidis maja kogu öö soojana", "feedback": null },
+        "2_nostove": {"consequence": "Tihendatud soe tuba hoidis kõiki kogu öö soojas", "feedback": null}
+      },
+      "prep_light": {
+        "0": { "consequence": "Telefon tühjenes kiiresti kui ainus valgusallikas", "feedback": "Hoia taskulampi teadaolevas kohas, säästke telefoni kõnede jaoks" },
+        "1": { "consequence": "Taskulamp töötas, aga patareid olid nõrgad", "feedback": "Hoia alati värskeid patareisid taskulambi kõrval" },
+        "2": { "consequence": "Ere taskulamp valmis, küünlad varuks", "feedback": null },
+        "drained": {"consequence": "Taskulampi pimedas ei leidnud: telefon oli valgusallikas", "feedback": "Hoia taskulampi ühes kohas, kuhu voodist ulatud"}
+      },
+      "prep_info": {
+        "0": { "consequence": "Raadiot polnud, telefon suri ilma uuendusteta", "feedback": "Patareiraadio on su päästeliin, kui internet ja vool on maas" },
+        "1": { "consequence": "Raadiosignaal nõrk, ainult katkendid", "feedback": "Värksed patareid teevad vahe staatilise müra ja selge signaali vahel" },
+        "2": { "consequence": "Selge raadiosignaal: teadsid, et abi on teel", "feedback": null },
+        "1_noradio": {"consequence": "Raadiot pole: vaatasid telefoni teateid säästlikult", "feedback": "Patareiraadio on sinu päästerõngas, kui internet ja vool on kadunud"}
+      },
+      "prep_medication": {
+        "0": { "consequence": "Sonkisid tablette otsides, annus ebakindel", "feedback": "Hoia 7-päevane varu retseptiravimeid sorteerituna" },
+        "1": { "consequence": "Tabletid leitud, aga pimedas raske silte lugeda", "feedback": "Sorteeri tabletid päevade kaupa, et igaüks saaks neid anda, isegi pimedas" },
+        "2": { "consequence_elderly": "Tabletid sorteeritud päevade kaupa, {{elderlyName}} võttis ise", "consequence": "Ravimid sorteeritud ja ööks valmis", "feedback": null },
+        "2_card": {"consequence": "Ravimikaart tegi iga annuse selgeks", "feedback": null}
+      }
+    }
+  },
+
+  "outcomeScreen": {
+    "seeResults": "Vaata oma tulemusi →",
+    "prepLine": {
+      "good": {
+        "high": "Sa olid valmistunud. Sa panid tähele. Ja kui see loeb, teadsid sa täpselt, mida teha.",
+        "mid": "Kui see loeb, teadsid sa õiget numbrit. Osa ettevalmistustest aitas; puudujäägid tegid öö raskemaks.",
+        "low": "Õige number tõi abi. Aga nii vähese ettevalmistusega oli öö palju raskem, kui oleks pidanud."
+      },
+      "other": {
+        "high": "Sinu ettevalmistused hoidsid sind ootamise ajal soojas, söönuna ja kursis.",
+        "mid": "Osa ettevalmistustest aitas ootamise ajal. Teised puudusid.",
+        "low": "Nii vähese ettevalmistusega oli ootamine külm, näljane ja hirmutav."
+      }
+    },
+    "medKnown": "\"Ravimite nimekiri säästis meie aega.\"",
+    "medUnknown": "\"Läks aega, enne kui saime aru, milliseid tablette nad olid võtnud.\"",
+    "childOne": "last",
+    "childMany": "lapsi",
+    "good": {
+      "headline": "Abi on teel.",
+      "elderlyAndChildren": [
+        "Tunni jooksul saabub päästemeeskond.",
+        "Nad stabiliseerivad {{elderlyName}} kohapeal ja kontrollivad {{childrenWord}}.",
+        "\"Tegite õigesti: helistades 1247-le tuli meeskond otse teie juurde.\""
+      ],
+      "elderly": [
+        "Tunni jooksul saabub meditsiinimeeskond.",
+        "Nad kontrollivad {{elderlyName}} põhjalikult. \"Dehüdreeritud, aga stabiilne.\"",
+        "\"Tegite täpselt õigesti, helistades tervisenõuande liinile.\""
+      ],
+      "children": [
+        "Kiirabi saabub minutitega.",
+        "Parameedikud manustava kohe epinefriini.",
+        "\"Helistasite õigele numbrile. Veel paar minutit ja see oleks võinud palju hullemini lõppeda.\"",
+        "Su laps stabiliseerub. Sa hingad taas."
+      ],
+      "solo": [
+        "Elektriettevõte registreerib su teate prioriteetse piirkonnana.",
+        "Pärastlõunal saabub heaolukontrolli meeskond.",
+        "\"Hea valik kasutada 1343. Täpselt selle jaoks see ongi.\"",
+        "Vool taastub õhtuks."
+      ]
+    },
+    "partial": {
+      "headline": "Abi saabus.",
+      "elderly": [
+        "Abi saabub, kuigi kulus veidi kauem kui vajalik.",
+        "\"Temaga saab kõik korda,\" ütlevad nad. \"Kuigi oleksite võinud helistada konkreetsemale numbrile, see oleks olnud kiirem.\"",
+        "{{elderlyName}} on stabiliseeritud. Tegid mõistliku valiku, isegi kui mitte ideaalse."
+      ],
+      "default": [
+        "Abi saabub, kuigi kulus veidi kauem kui vajalik.",
+        "Sa tegid mõistliku valiku: abi jõudis kohale, lihtsalt mitte nii kiiresti kui oleks võinud."
+      ]
+    },
+    "delayed": {
+      "headline": "Sa koormasid liine.",
+      "elderly": [
+        "Abi saabub, aga kulus kauem kui oleks pidanud.",
+        "\"Peame {{elderlyName}} haiglasse viima,\" ütlevad nad.",
+        "\"Helistades 112-le mitte-eluohtliku olukorra puhul sidus kriitilisi ressursse ja viivitas teie kõnet.\""
+      ],
+      "default": [
+        "Abi saabub, aga kulus kauem kui oleks pidanud.",
+        "Helistades 112-le mitte-eluohtliku olukorra puhul sidus kriitilisi ressursse ja viivitas su olukorra käsitlemist."
+      ]
+    },
+    "bad": {
+      "headline": "Keegi ei jõudnud õigel ajal.",
+      "elderly": [
+        "Sa ootad. Tunnid mööduvad.",
+        "Lõpuks kontrollib naaber töötava autoga sind ja viib {{elderlyName}} haiglasse.",
+        "Nad paranevad, aga see oli napilt.",
+        "Kui sa oleksid vaid teadnud õiget numbrit..."
+      ],
+      "children": [
+        "Sa ootad. Tunnid mööduvad.",
+        "Lõpuks sõidutab naaber sind ja su last lähimasse kliinikusse.",
+        "See oli napilt.",
+        "Kui sa oleksid vaid teadnud õiget numbrit..."
+      ],
+      "solo": [
+        "Sa ootad. Tunnid mööduvad.",
+        "Lõpuks leiab sind ringkäiku tegev sotsiaaltöötaja.",
+        "Sa paranened, aga see võttis liiga kaua.",
+        "Kui sa oleksid vaid teadnud õiget numbrit..."
+      ]
+    }
+  },
+
+  "inkStory": {
+    "emergency": { "title": "Hädaolukord" },
+    "prepCategories": {
+      "water":      { "label": "Vesi",    "description": "Kraanid töötavad veel, aga kui vool läheb, seiskub elektripump. Täida anumad nüüd, enne kui kaotad juurdepääsu.", "timeRange": "3–26 min" },
+      "food":       { "label": "Toit",    "description": "Külmik lakkab töötamast, kui vool katkeb. Varu konserve ja kuivtoitu, mis ei vaja keetmist ega jahutamist.", "timeRange": "~10 min" },
+      "heat":       { "label": "Soojus",  "description": "Keskküte töötab elektriga. Kui võrk kukub, langevad temperatuurid kiiresti, eriti öösel. Omage varusallikat.", "timeRange": "3–27 min" },
+      "light":      { "label": "Valgus",  "description": "Kui tuled kustuvad, on su telefon ainus taskulamp. Ja see tühjendab aku kiiresti. Taskulamp varupatareidega hoiab sind turvalisena.", "timeRange": "3–19 min" },
+      "info":       { "label": "Info",    "description": "Internet ja mobiilside võivad katkeda. Patareiraadio on ainus usaldusväärne viis hädaolukorra teadete ja ametlike uuenduste saamiseks.", "timeRange": "2–10 min" },
+      "medication": { "label": "Ravimid", "description": "Apteegid võivad sulgeda ja teed võivad olla läbimatuid. Kui keegi su leibkonnas sõltub regulaarsest ravist, veendu, et teil on piisavalt tormi üle elamiseks.", "timeRange": "2–11 min" },
+      "shop":       { "label": "Pood",    "description": "Osta vett, toitu ja patareisid toidupoest." },
+      "done":       { "label": "Valmis",  "description": "Lõpeta ettevalmistus ja seisa silmitsi läheneva tormiga." }
+    },
+    "prepStatus": { "0": "Ettevalmistamata", "1": "Põhiline", "2": "Põhjalik" },
+    "tub": { "alert": "Vann on täis. Keera kraan kinni, enne kui vesi üle ääre läheb.", "alertBtn": "Keera kraan kinni", "turnOff": "Keera vanni kraan kinni", "done": "Vann on täis. Keerad kraani kinni." },
+    "hub": { "prepare": "Valmista ette", "prepareMore": "Valmista veel ette", "alreadyPrepared": "Juba ette valmistatud", "goToShop": "Mine poodi", "doneTimeUp": "Ettevalmistus lõpetatud", "minLeft": "{{minutes}} min jäänud", "homeReady": "Sinu kodu: {{count}}/6 valmis", "noTime": "Pole aega", "household": "Valmistud {{count}} inimesele", "goBack": "Tagasi", "loading": "Laen sinu lugu...", "stormArrived": "Torm on kohal.", "moreBelow": "rohkem allpool", "stormArrivedNote": "Ettevalmistuseks või õue minekuks on liiga hilja. Otsi varju ja oota torm ära." },
+    "settings": {
+      "sound": "Heli",
+      "soundOn": "🔊 Sees",
+      "soundOff": "🔇 Väljas",
+      "textAnimation": "Teksti animatsioon",
+      "textOn": "▸ Sees",
+      "textOff": "▸▸ Väljas",
+      "account": "Konto"
+    }
+  },
+
+  "languageSelect": {
+    "title": "Choose your language",
+    "subtitle": "Valige keel"
+  },
+  "dialogs": {"water": "Kui palju vett sul vaja on?", "callResult": "Kõne tulemus", "outcome": "Mis juhtus", "results": "Sinu tulemused", "sms": "Tekstisõnum", "radio": "Raadiosaade", "store": "Pood", "settings": "Seaded", "notebook": "Märkmik"},
+  "settings": {"close": "Sulge", "on": "Sees", "off": "Väljas", "calm": "Rahulik režiim (liikumiseta)", "contrast": "Suur kontrastsus", "textSize": "Teksti suurus", "sizes": ["Tavaline", "Suur", "Suurim"], "calmNote": "Rahulik režiim lülitub ise sisse, kui sinu seade palub vähem liikumist."},
+  "keypad": {"close": "Lõpeta ja sulge telefon", "star": "tärn", "hash": "trellid", "delete": "Kustuta viimane number", "deleteHint": "Klõpsa kustutamiseks, topeltklõps tühjendab kõik"}
+}

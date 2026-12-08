@@ -1,0 +1,95 @@
+/* Menu.css: the base pop-up frame (.modal, .modal-content, .close-modal).
+   The menu screen itself uses the shared sa- parts (entry.css, components.css).
+   Used by the Account, Your data and My checklist pop-ups; Account.css adds their details.
+   Every value comes from tokens.css, so the frame follows day and night. */
+
+/* the backdrop: the page ground, nearly solid, so the scene behind fades out */
+.modal {
+    display: flex;
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: var(--s-4);
+    box-sizing: border-box;
+    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+    animation: modal-fade var(--dur) var(--ease-out);
+}
+
+@keyframes modal-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* the sheet: paper with a black strip on top, square corners */
+.modal-content {
+    position: relative;
+    box-sizing: border-box;
+    width: min(100%, 32rem);
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: var(--s-6);
+    background: var(--bg);
+    color: var(--fg);
+    border: var(--line-hair) solid var(--edge);
+    border-top: 6px solid var(--fg);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    font-family: var(--font-body);
+    text-align: left;
+    animation: modal-rise var(--dur) var(--ease-out);
+}
+
+@keyframes modal-rise {
+    from { transform: translateY(16px); opacity: 0; }
+    to { transform: none; opacity: 1; }
+}
+
+.modal-content h2 {
+    color: var(--fg);
+    font: var(--fw-display) var(--fs-xl)/var(--lh-head) var(--font-display);
+    margin: 0 0 var(--s-4);
+    padding-bottom: var(--s-2);
+    border-bottom: var(--line-rule) solid var(--fg);
+}
+
+.modal-content p {
+    color: var(--fg);
+    font-size: var(--fs-md);
+    line-height: var(--lh-body);
+    margin: 0 0 var(--s-3);
+}
+
+/* close (x) in the top corner */
+.close-modal {
+    /* a real button (keyboard reachable); no button look */
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    line-height: 1;
+    cursor: pointer;
+    position: absolute;
+    top: var(--s-2);
+    right: var(--s-2);
+    min-width: var(--target);
+    min-height: var(--target);
+    display: grid;
+    place-items: center;
+    color: var(--fg-soft);
+    font-size: var(--fs-2xl);
+    line-height: 1;
+    cursor: pointer;
+    transition: color var(--dur-fast) linear;
+}
+
+.close-modal:hover {
+    color: var(--fg);
+}
+
+@media (max-width: 480px) {
+    .modal-content {
+        padding: var(--s-5) var(--s-4);
+    }
+}

@@ -1,0 +1,49 @@
+/* Settings sheet under the top bar, in the new design language */
+.settings-sheet {
+  box-sizing: border-box;
+  position: fixed;
+  top: 56px;   /* just under the top bar */
+  right: 8px;
+  width: min(340px, calc(100vw - 16px));
+  max-height: calc(100dvh - 80px);
+  overflow: auto;
+  background: var(--bg);
+  color: var(--fg);
+  border-radius: var(--radius);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.4);
+  border-top: var(--line-rule) solid var(--c-signal);
+  padding: var(--s-2) var(--s-5) var(--s-4);
+  text-align: left;
+  z-index: 3000;
+}
+.settings-size { border: 0; padding: var(--s-3) 0 0; margin: 0; }
+.settings-size legend { font: var(--fw-strong) var(--fs-md) var(--font-body); margin-bottom: var(--s-2); padding: 0; }
+.settings-size .sa-choice span { padding: 0 var(--s-3); }
+.settings-note { font-size: var(--fs-sm); color: var(--fg-soft); margin: var(--s-3) 0 0; }
+
+/* Title and a Close button you can see */
+.settings-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3);
+  padding: var(--s-2) 0 var(--s-2);
+  border-bottom: var(--line-hair) solid var(--line);
+}
+.settings-head h2 { margin: 0; font: var(--fw-head) var(--fs-md)/1.2 var(--font-display); }
+.settings-close {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  margin-right: calc(var(--s-3) * -1);
+  padding: 0 var(--s-3);
+  border: 0;
+  background: transparent;
+  color: var(--fg);
+  font: var(--fw-strong) var(--fs-sm) var(--font-body);
+  cursor: pointer;
+}
+.settings-close svg { width: 1.1rem; height: 1.1rem; }
+@media (hover: hover) { .settings-close:hover { background: var(--bg-sunk); } }
+.settings-close:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }

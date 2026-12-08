@@ -1,0 +1,208 @@
+/* "Who's in your household?" in the Dusk look: the dark ground of the area
+   screens, tall capitals, square corners. Same parts and order as before:
+   heading, member list, add buttons, name form, done.
+   Layouts per text size: see the end of this file. */
+
+.hh-overlay {
+  --area: var(--c-signal);
+
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  top: var(--top-bar-height);
+  z-index: 1500;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: var(--s-8) clamp(var(--s-5), 6vw, 6rem);
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: radial-gradient(60% 70% at 50% 40%, var(--bg-sunk), var(--bg) 70%);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: var(--lh-body);
+  scrollbar-color: var(--edge) transparent;
+  animation: hh-fade var(--dur) ease;
+}
+
+@keyframes hh-fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes hh-up { from { transform: translateY(16px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+.hh-panel {
+  width: 100%;
+  max-width: 38rem;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  animation: hh-up var(--dur-slow) var(--ease-out);
+}
+
+/* ── Heading: tall capitals, a line in the accent colour under the subtitle ── */
+
+.hh-header h2 {
+  margin: 0;
+  font: 600 3rem/1.02 var(--font-tall);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.hh-subtitle {
+  margin: var(--s-3) 0 0;
+  padding-bottom: var(--s-4);
+  border-bottom: 2px solid var(--area);
+  color: var(--fg-soft);
+  font-size: var(--fs-md);
+}
+
+/* ── Member list: flat dark rows ── */
+
+.hh-member-list { display: flex; flex-direction: column; gap: 2px; }
+
+.hh-member-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--s-1) var(--s-3);
+  min-height: var(--btn-h);
+  padding: var(--s-2) var(--s-4) var(--s-2) var(--s-5);
+  box-sizing: border-box;
+  background: var(--bg-sunk);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent);
+  animation: hh-fade var(--dur) ease;
+}
+.hh-member-you { box-shadow: inset 3px 0 0 var(--area), inset 0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent); }
+
+.hh-member-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font: 600 var(--fs-lg)/1.15 var(--font-tall);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+}
+
+.hh-member-tag {
+  flex: none;
+  color: var(--fg-soft);
+  font: var(--fw-strong) var(--fs-xs)/1.3 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.hh-tag-you { color: var(--signal-text); }
+
+.hh-remove-btn {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: var(--target);
+  height: var(--target);
+  margin-right: calc(var(--s-2) * -1);
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg-soft);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) linear, color var(--dur-fast) linear;
+}
+.hh-remove-btn svg { width: 1rem; height: 1rem; }
+@media (hover: hover) { .hh-remove-btn:hover { background: var(--bg); color: var(--fg); } }
+
+/* ── Add buttons: square outlines, spaced capitals ── */
+
+.hh-add-buttons { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+
+.hh-add-btn,
+.hh-elderly-add-btn {
+  flex: 1;
+  min-width: min(10rem, 100%);
+  min-height: var(--btn-h);
+  padding: var(--s-2) var(--s-4);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 30%, transparent);
+  font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+  cursor: pointer;
+  transition: box-shadow var(--dur-fast) linear, transform var(--dur-press) var(--ease-press);
+}
+@media (hover: hover) {
+  .hh-add-btn:hover,
+  .hh-elderly-add-btn:hover:not(:disabled) { box-shadow: inset 0 0 0 2px var(--area); }
+}
+.hh-add-btn:active,
+.hh-elderly-add-btn:active:not(:disabled) { transform: translateY(2px); }
+
+/* ── Name form: a dark note with the accent on its edge ── */
+
+.hh-elderly-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  background: var(--bg-sunk);
+  box-shadow: inset 3px 0 0 var(--area);
+  animation: hh-fade var(--dur) ease;
+}
+
+.hh-elderly-label { font: var(--fw-strong) var(--fs-md)/1.3 var(--font-body); }
+
+.hh-elderly-input {
+  width: 100%;
+  min-height: var(--btn-h);
+  box-sizing: border-box;
+  padding: 0 var(--s-1);
+  border: 0;
+  border-bottom: 2px solid var(--area);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font: var(--fs-lg) var(--font-body);
+}
+.hh-elderly-input::placeholder { color: var(--fg-soft); opacity: 0.7; }
+
+/* name box and its Add button share one line, and stack when they don't fit */
+.hh-elderly-row { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--s-3); }
+.hh-elderly-row .hh-elderly-input { flex: 1 1 14rem; width: auto; }
+.hh-elderly-add-btn { flex: 0 1 auto; }
+.hh-elderly-add-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+/* ── Done: the area screens' main button (act-go, from activity.css) ── */
+
+.hh-done-btn.act-go { width: 100%; margin-top: var(--s-2); }
+.hh-done-btn svg { width: 1.25rem; height: 1.25rem; }
+
+.hh-overlay :focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+/* ── Phones ── */
+
+@media (max-width: 639px) {
+  .hh-overlay { padding: var(--s-5) var(--s-5) var(--s-8); }
+  .hh-panel { margin: 0; }
+  .hh-header h2 { font-size: 2.25rem; }
+}
+
+/* ── Text sizes (html[data-text-size]) ──
+   large / largest: the heading grows less than the text (--head-damp, set in
+   styles/text-size.css), the panel widens with the text, and on phones and
+   tablets the add buttons stack one per row so their words never squeeze. */
+:root[data-text-size]:not([data-text-size="normal"]) .hh-header h2 { font-size: calc(3rem * var(--head-damp)); }
+:root[data-text-size="large"] .hh-panel { max-width: 44rem; }
+:root[data-text-size="largest"] .hh-panel { max-width: 50rem; }
+@media (max-width: 639px) {
+  :root[data-text-size]:not([data-text-size="normal"]) .hh-header h2 { font-size: calc(2.25rem * var(--head-damp)); }
+}
+@media (max-width: 1023px) {
+  :root[data-text-size]:not([data-text-size="normal"]) .hh-add-buttons { flex-direction: column; }
+  :root[data-text-size]:not([data-text-size="normal"]) .hh-elderly-add-btn { flex: 1 1 100%; }
+}
+
+[data-calm="on"] .hh-overlay, [data-calm="on"] .hh-panel, [data-calm="on"] .hh-elderly-form, [data-calm="on"] .hh-member-row { animation: none; }
+@media (prefers-reduced-motion: reduce) { .hh-overlay, .hh-panel, .hh-elderly-form, .hh-member-row { animation: none; } }

@@ -1,0 +1,290 @@
+/* InkStory.css: base rules for the story screen and its own pop-ups
+   (the alert text message, the radio broadcast, the sleep fade).
+   The story frame, top bar, panel and hub are styled in styles/story.css,
+   which builds on these rules. Colours come from tokens.css only, so the
+   day and night looks both work. */
+
+/* ── frame ── */
+.ink-story-container {
+  width: 100%;
+  position: relative;
+  box-sizing: border-box;
+}
+
+.story-wrapper {
+  position: relative;
+  z-index: 1;
+}
+
+/* Room for the "more below" hint so it never sits on the last button.
+   Only added once real overflow is found: added always, the padding itself
+   would create overflow on screens that would otherwise fit exactly. */
+.story-wrapper.has-scroll-hint { padding-bottom: var(--s-10); }
+
+/* ── story text: each paragraph fades in, one after another ── */
+.story-text p { animation: line-fade-in var(--dur-slow) var(--ease-out) backwards; }
+.story-text p:nth-child(1) { animation-delay: 0.05s; }
+.story-text p:nth-child(2) { animation-delay: 0.15s; }
+.story-text p:nth-child(3) { animation-delay: 0.25s; }
+.story-text p:nth-child(4) { animation-delay: 0.35s; }
+.story-text p:nth-child(5) { animation-delay: 0.45s; }
+.story-text p:nth-child(6) { animation-delay: 0.55s; }
+.text-instant .story-text p { animation: none; }
+
+@keyframes line-fade-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* styled bits written into the story text */
+.note-hint { display: block; }
+.clock-display { display: block; margin: 0; }
+.clock-subtitle { display: block; margin: 0 0 var(--s-3); }
+
+/* ── "more below" hint: pinned to the foot of the story panel ── */
+.scroll-hint {
+  position: absolute;
+  bottom: var(--s-3);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 5;
+  pointer-events: none;
+}
+.scroll-hint-chevron {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-1);
+  padding: 6px var(--s-4);
+  border-radius: var(--radius-key);
+  background: var(--c-strip);
+  color: var(--c-on-strip);
+  font: var(--fw-strong) var(--fs-sm)/1 var(--font-body);
+  animation: scroll-hint-bounce 1.4s ease-in-out infinite;
+}
+@keyframes scroll-hint-bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(4px); }
+}
+
+/* ── choices ── */
+.choices { display: flex; flex-direction: column; gap: var(--s-3); }
+.choice-btn { display: flex; align-items: center; gap: var(--s-3); position: relative; cursor: pointer; }
+.choice-label { flex: 1; }
+
+/* ── pop-up backdrop shared by the text message and the radio ── */
+.sms-overlay,
+.radio-broadcast-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: calc(var(--top-bar-height) + var(--s-4)) var(--s-4) var(--s-6);
+  box-sizing: border-box;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  background: color-mix(in srgb, var(--bg) 88%, transparent);
+  color: var(--fg);
+  font-family: var(--font-body);
+  animation: pop-fade-in var(--dur) var(--ease-out);
+}
+.sms-overlay { z-index: 1000; }
+.radio-broadcast-overlay { z-index: 2000; }
+
+@keyframes pop-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* ── alert text message: a phone screen ── */
+.sms-phone {
+  width: min(24rem, 100%);
+  flex-shrink: 0;
+  margin: auto 0;
+  overflow: hidden;
+  background: var(--bg);
+  border: var(--line-rule) solid var(--fg);
+  border-radius: var(--radius);
+  animation: pop-slide-up var(--dur-slow) var(--ease-out);
+}
+@keyframes pop-slide-up {
+  from { transform: translateY(24px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.sms-header {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  background: var(--c-strip);
+  color: var(--c-on-strip);
+}
+.sms-avatar {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius);
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  font-size: var(--fs-md);
+}
+.sms-contact-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.sms-contact { font: var(--fw-head) var(--fs-md)/1.2 var(--font-display); }
+.sms-contact-sub { font-size: var(--fs-xs); color: var(--c-on-strip-soft); }
+.sms-time { flex-shrink: 0; font: var(--fw-strong) var(--fs-sm)/1 var(--font-display); color: var(--c-on-strip-soft); font-variant-numeric: tabular-nums; }
+
+.sms-body { padding: var(--s-5); }
+.sms-bubble {
+  padding: var(--s-4);
+  background: var(--bg-sunk);
+  border-left: var(--line-rule) solid var(--fg);
+  border-radius: var(--radius);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+  color: var(--fg);
+  animation: pop-fade-in var(--dur-slow) var(--ease-out) 0.2s backwards;
+}
+.sms-alert-tag {
+  display: block;
+  width: fit-content;
+  margin-bottom: var(--s-3);
+  padding: 2px var(--s-2);
+  border-radius: var(--radius);
+  background: var(--c-alert-soft);
+  color: var(--c-alert);
+  font: var(--fw-head) var(--fs-xs)/1.4 var(--font-display);
+  letter-spacing: 0.04em;
+}
+.sms-ref { display: block; font-size: var(--fs-xs); color: var(--fg-soft); }
+.sms-close-btn { display: flex; width: calc(100% - 2 * var(--s-5)); margin: 0 var(--s-5) var(--s-5); }
+
+/* ── radio broadcast ── */
+.radio-broadcast {
+  width: 100%;
+  max-width: 35rem;
+  margin: auto 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-5);
+  padding: var(--s-6);
+  background: var(--bg);
+  color: var(--fg);
+  border: var(--line-rule) solid var(--fg);
+  border-radius: var(--radius);
+}
+
+/* wide screens: broadcast on the left, numbers on the right */
+@media (min-width: 640px) {
+  .radio-broadcast {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+    align-items: start;
+    max-width: 60rem;
+    gap: var(--s-6) var(--s-8);
+    padding: var(--s-8);
+  }
+  .broadcast-close-btn { grid-column: 1 / -1; }
+}
+
+.radio-broadcast-left { display: flex; flex-direction: column; gap: var(--s-3); min-width: 0; }
+.radio-icon { font-size: 2.5rem; line-height: 1; }
+.radio-broadcast h3 {
+  margin: 0;
+  font: var(--fw-display) var(--fs-xl)/var(--lh-head) var(--font-display);
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* transcript: a sunk box that scrolls on its own when long */
+.broadcast-content {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  max-height: 45vh;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: var(--s-4);
+  background: var(--bg-sunk);
+  border: var(--line-hair) solid var(--line);
+  border-radius: var(--radius);
+  font-size: var(--fs-md);
+  line-height: var(--lh-body);
+}
+.broadcast-content p { margin: 0; }
+.broadcast-static { color: var(--fg-soft); font-style: italic; text-align: center; }
+
+/* numbers to write down */
+.radio-broadcast-right { display: flex; flex-direction: column; min-width: 0; }
+.broadcast-numbers-title {
+  margin: 0 0 var(--s-2);
+  font: var(--fw-head) var(--fs-lg)/1.2 var(--font-display);
+}
+.broadcast-number-item {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  align-items: baseline;
+  gap: var(--s-3);
+  padding: var(--s-3) 0;
+  border-bottom: var(--line-hair) solid var(--line);
+}
+.broadcast-number-item:first-of-type { border-top: var(--line-rule) solid var(--fg); }
+.broadcast-number {
+  font: var(--fw-display) var(--fs-xl)/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+}
+.broadcast-number-desc { font-size: var(--fs-sm); line-height: 1.35; color: var(--fg-soft); }
+
+/* "write these down": a ruled note like the ones in the story */
+.broadcast-hint {
+  margin: var(--s-4) 0 0;
+  padding: var(--s-3) 0;
+  border-top: var(--line-rule) solid var(--signal-text);
+  border-bottom: var(--line-hair) solid var(--line);
+  font: var(--fw-strong) var(--fs-md)/1.4 var(--font-body);
+  color: var(--fg);
+}
+
+.broadcast-close-btn { flex-shrink: 0; }
+
+/* ── sleep fade: the screen goes black, then lifts ── */
+.sleep-fade-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 990;
+  background: var(--c-strip);
+  pointer-events: none;
+  animation: sleep-fade-in 2.5s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
+.sleep-fade-overlay.sleep-fade-out { animation: sleep-fade-out 1.8s ease forwards; }
+@keyframes sleep-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes sleep-fade-out {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+/* ── top bar tools (notebook, shopping list, settings): sit in the bar ── */
+.bar-tools { position: relative; display: flex; align-items: center; gap: var(--s-1); }
+.bar-tool {
+  width: var(--target); height: var(--target); padding: 0;
+  display: grid; place-items: center;
+  background: transparent; border: 0; border-radius: var(--radius-key);
+  color: var(--c-on-strip); cursor: pointer;
+}
+.bar-tool svg { width: 24px; height: 24px; }
+.bar-tool.nbtn-fab-nudged { color: var(--c-signal); }
+.nbtn-inline { position: relative; display: flex; }
+
+/* calm mode and "reduce motion": no moving extras */
+[data-calm="on"] .scroll-hint-chevron { animation: none; }
+@media (prefers-reduced-motion: reduce) {
+  .scroll-hint-chevron, .story-text p, .sms-phone, .sms-bubble,
+  .sms-overlay, .radio-broadcast-overlay { animation: none; }
+}

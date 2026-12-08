@@ -1,0 +1,144 @@
+/* "Write this down" cue: an amber card that rises in, a round amber badge whose
+   pen writes, rings pulse out, a light sweep crosses the card and the sentence
+   gets underlined. Every animation runs FROM a start state, so calm mode
+   (animation: none) shows the finished look: amber card, badge, underline. */
+.write-cue {
+  --cue: var(--c-signal);
+  --cue-ink: var(--c-on-signal, #12151b);
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin: var(--s-4) 0 0;
+  padding: var(--s-3) var(--s-4) var(--s-3) var(--s-3);
+  border: 0;
+  border-left: 4px solid var(--cue);
+  border-radius: 0 var(--radius-key, 10px) var(--radius-key, 10px) 0;
+  background: color-mix(in srgb, var(--cue) 14%, transparent);
+  animation: wc-rise 600ms var(--cue-delay) cubic-bezier(.34, 1.56, .64, 1) backwards;
+}
+@keyframes wc-rise {
+  from { opacity: 0; transform: translateY(14px) scale(.96); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* one light sweep across the card (own clipping layer, so the rings are not cut) */
+.write-cue-sweep {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  border-radius: inherit;
+}
+.write-cue-sweep::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--cue) 45%, transparent) 50%, transparent 70%);
+  transform: translateX(-110%);
+  pointer-events: none;
+  animation: wc-sweep 1100ms calc(var(--cue-delay) + 1500ms) cubic-bezier(.4, 0, .2, 1) both;
+}
+@keyframes wc-sweep { from { transform: translateX(-110%); } to { transform: translateX(110%); } }
+
+/* round amber badge with the notebook icon */
+.write-cue-icon {
+  position: relative;
+  flex: none;
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  display: grid; place-items: center;
+  background: var(--cue);
+  color: var(--cue-ink);
+  animation: wc-bump 700ms calc(var(--cue-delay) + 350ms) cubic-bezier(.34, 1.56, .64, 1) both;
+}
+.write-cue-icon svg { width: 26px; height: 26px; overflow: visible; }
+@keyframes wc-bump {
+  0%   { transform: scale(1); }
+  35%  { transform: scale(1.35) rotate(-10deg); }
+  60%  { transform: scale(.95) rotate(4deg); }
+  100% { transform: scale(1); }
+}
+.wc-page { fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; }
+.wc-line {
+  stroke: currentColor; stroke-width: 2; stroke-linecap: round;
+  stroke-dasharray: 12;
+  animation: wc-write 450ms cubic-bezier(.16, 1, .3, 1) backwards;
+}
+.wc-l1 { animation-delay: calc(var(--cue-delay) + 600ms); }
+.wc-l2 { animation-delay: calc(var(--cue-delay) + 1000ms); }
+.wc-l3 { animation-delay: calc(var(--cue-delay) + 1400ms); }
+@keyframes wc-write { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
+
+.wc-pen {
+  fill: var(--c-cream, #efe6d6); stroke: var(--cue-ink); stroke-width: 1.4; stroke-linejoin: round;
+  opacity: 0;
+  animation: wc-pen 1400ms calc(var(--cue-delay) + 550ms) cubic-bezier(.16, 1, .3, 1) both;
+}
+@keyframes wc-pen {
+  0%   { opacity: 0; transform: translate(-2px, -4px); }
+  10%  { opacity: 1; transform: translate(-2px, 0); }
+  30%  { transform: translate(5px, 0); }
+  38%  { transform: translate(-2px, 4px); }
+  60%  { transform: translate(5px, 4px); }
+  68%  { transform: translate(-2px, 8px); }
+  88%  { opacity: 1; transform: translate(2px, 8px); }
+  100% { opacity: 0; transform: translate(6px, 4px); }
+}
+.write-cue-ring {
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  border: 3px solid var(--cue);
+  opacity: 0;
+  pointer-events: none;
+  animation: wc-ring 1200ms calc(var(--cue-delay) + 350ms) cubic-bezier(.16, 1, .3, 1) 3;
+}
+@keyframes wc-ring {
+  0%   { opacity: .9; transform: scale(1); }
+  100% { opacity: 0;  transform: scale(2.1); }
+}
+
+/* the sentence: bold, with a drawn underline, line by line */
+.write-cue-text {
+  display: block; min-width: 0;
+  font: var(--fw-strong, 700) var(--fs-md, 1.0625rem)/1.45 var(--font-body);
+  color: var(--fg, var(--c-cream));
+}
+.write-cue-u {
+  background: linear-gradient(var(--cue), var(--cue)) no-repeat 0 100% / 100% 3px;
+  padding-bottom: 3px;
+  animation: wc-under 900ms calc(var(--cue-delay) + 1700ms) cubic-bezier(.16, 1, .3, 1) backwards;
+}
+@keyframes wc-under { from { background-size: 0% 3px; } to { background-size: 100% 3px; } }
+
+/* clickable card */
+button.write-cue {
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border-top: 0; border-right: 0; border-bottom: 0;
+  transition: background var(--dur-fast, 140ms) ease;
+}
+@media (hover: hover) {
+  button.write-cue:hover { background: color-mix(in srgb, var(--cue) 24%, transparent); }
+}
+button.write-cue:active { transform: translateY(2px); }
+.write-cue-action {
+  display: block;
+  margin-top: var(--s-1);
+  font: var(--fw-strong, 700) var(--fs-sm, .9375rem)/1.3 var(--font-display);
+  color: var(--cue);
+}
+
+/* inside an area screen: the area's own colour instead of amber */
+.write-cue--area { --cue: var(--area, var(--c-signal)); }
+.write-cue strong { color: inherit; }
+
+/* not on screen yet: hold every animation at its start */
+.write-cue--waiting, .write-cue--waiting *, .write-cue--waiting .write-cue-sweep::after { animation-play-state: paused; }
+
+/* already seen this session: finished look, no movement */
+.write-cue--still, .write-cue--still *, .write-cue--still .write-cue-sweep::after { animation: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .write-cue, .write-cue-sweep::after, .write-cue-icon, .wc-line, .wc-pen,
+  .write-cue-ring, .write-cue-u { animation: none; }
+}

@@ -1,0 +1,248 @@
+/* Account.css: optional account pop-up, opened from the menu.
+   Also gives the frame to "Your data" (YourData.jsx) and "My checklist" (MyChecklist.jsx).
+   The base frame (.modal, .modal-content) comes from Menu.css; the rules below
+   repaint it with the tokens so it follows day and night. */
+
+.account-modal {
+    z-index: 3500; /* above the results screen (3000) */
+    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+
+.account-note-modal {
+    z-index: 10000; /* above the language and loading screens (9999) */
+    background-color: color-mix(in srgb, var(--bg) 88%, transparent);
+}
+
+.account-content {
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+    width: min(100% - 32px, 32rem);
+    max-width: none;
+    padding: var(--s-6) var(--s-6) var(--s-8);
+    background: var(--bg);
+    color: var(--fg);
+    border: var(--line-hair) solid var(--edge);
+    border-top: 6px solid var(--fg);
+    border-radius: var(--radius);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    font-family: var(--font-body);
+}
+
+.account-content h2 {
+    color: var(--fg);
+    font: var(--fw-display) var(--fs-xl)/var(--lh-head) var(--font-display);
+    letter-spacing: -0.01em;
+    margin: 0 0 var(--s-4);
+    padding: 0 var(--s-10) var(--s-2) 0;
+    border-bottom: var(--line-rule) solid var(--fg);
+}
+
+.account-content p {
+    color: var(--fg);
+    font-size: var(--fs-md);
+    line-height: var(--lh-body);
+}
+
+.account-content .close-modal {
+    top: var(--s-2);
+    right: var(--s-2);
+    min-width: var(--target);
+    min-height: var(--target);
+    display: grid;
+    place-items: center;
+    color: var(--fg-soft);
+    font-size: var(--fs-2xl);
+}
+
+.account-content .close-modal:hover {
+    color: var(--fg);
+}
+
+.account-content .sa-btn {
+    margin-top: var(--s-4);
+}
+
+/* "Your data" and "My checklist" still use the old .menu-btn class:
+   give it the shared key look here so the pop-up stays one style */
+.modal-content.account-content .menu-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    min-height: var(--btn-h);
+    margin-top: var(--s-4);
+    padding: var(--s-3) var(--s-5) calc(var(--s-3) + var(--s-1));
+    border: 0;
+    border-radius: var(--radius-key);
+    font: var(--fw-head) var(--fs-lg)/1.1 var(--font-display);
+    text-transform: none;
+    letter-spacing: 0.005em;
+    backdrop-filter: none;
+    transform: none;
+}
+.modal-content.account-content .menu-btn::before { display: none; }
+.modal-content.account-content .menu-btn.secondary,
+.modal-content.account-content .menu-btn.secondary:hover {
+    background: var(--bg);
+    color: var(--fg);
+    box-shadow: inset 0 0 0 var(--line-edge) var(--btn-line), inset 0 calc(var(--key-edge) * -1) 0 var(--btn-line);
+}
+.modal-content.account-content .menu-btn.primary,
+.modal-content.account-content .menu-btn.primary:hover {
+    background: var(--c-signal);
+    color: var(--c-on-signal);
+    box-shadow: inset 0 calc(var(--key-edge) * -1) 0 var(--c-signal-press);
+}
+.modal-content.account-content .menu-btn:active { transform: translateY(3px); }
+
+.account-text,
+.account-question {
+    color: var(--fg);
+    line-height: var(--lh-body);
+    margin-bottom: var(--s-3);
+}
+
+.account-question {
+    font-family: var(--font-display);
+    font-weight: var(--fw-head);
+    margin-top: var(--s-2);
+}
+
+/* a note that needs attention (an email still waiting, data about to go) */
+.account-content .account-note {
+    color: var(--fg);
+    font-size: var(--fs-sm);
+    border-left: 4px solid var(--c-alert);
+    padding-left: var(--s-3);
+    margin-bottom: var(--s-3);
+}
+
+.account-content .account-note-plain {
+    color: var(--fg-soft);
+    font-size: var(--fs-sm);
+    margin-bottom: var(--s-1);
+}
+
+.account-actions {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10rem), 1fr));
+    gap: var(--s-3);
+}
+
+.account-actions .sa-btn,
+.account-actions .menu-btn {
+    font-size: var(--fs-md);
+}
+
+.account-label {
+    display: block;
+    color: var(--fg);
+    font: var(--fw-head) var(--fs-md)/1.2 var(--font-display);
+    margin: var(--s-2) 0 var(--s-2);
+}
+
+.account-input {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: var(--target);
+    padding: 0 var(--s-3);
+    font: var(--fs-md) var(--font-body); /* never below 16px: stops phones zooming in on focus */
+    color: var(--fg);
+    background: var(--bg);
+    border: var(--line-edge) solid var(--edge);
+    border-radius: var(--radius);
+}
+
+.account-input:focus-visible {
+    outline: 3px solid var(--c-focus);
+    outline-offset: 2px;
+}
+
+.account-content .account-error {
+    color: var(--c-alert);
+    font-weight: var(--fw-strong);
+    margin-top: var(--s-3);
+}
+
+.account-switch {
+    display: block;
+    width: 100%;
+    min-height: var(--target);
+    margin-top: var(--s-3);
+    padding: var(--s-2);
+    background: none;
+    border: none;
+    color: var(--fg-soft);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+    cursor: pointer;
+    font: var(--fw-strong) var(--fs-sm) var(--font-body);
+}
+
+.account-switch:hover {
+    color: var(--fg);
+    background: none;
+}
+
+@media (max-width: 480px) {
+    .account-content {
+        padding: var(--s-5) var(--s-4) var(--s-6);
+    }
+}
+
+/* "Your data" screen (YourData.jsx) shares this pop-up look */
+.your-data-text {
+    margin: var(--s-1) 0 var(--s-2);
+    color: var(--fg);
+}
+
+.your-data-text > summary {
+    cursor: pointer;
+    color: var(--fg);
+    font: var(--fw-head) var(--fs-sm)/1.2 var(--font-display);
+    min-height: var(--target);
+    display: flex;
+    align-items: center;
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 4px;
+}
+
+.your-data-consent {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+    margin-top: var(--s-2);
+    padding: var(--s-4);
+    background: var(--bg-sunk);
+    border-radius: var(--radius);
+}
+
+.your-data-consent .consent-columns {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-4);
+}
+
+.your-data-consent .consent-intro {
+    text-align: left;
+}
+
+.account-content .your-data-version {
+    margin-top: var(--s-4);
+    color: var(--fg-soft);
+    font-size: var(--fs-xs);
+    text-align: right;
+}
+
+/* Section headings inside the consent text keep the consent text's look,
+   not the pop-up title's */
+.your-data-consent h2.consent-label {
+    font: var(--fw-head) var(--fs-sm)/1.2 var(--font-display);
+    color: var(--fg);
+    border-bottom: none;
+    padding-bottom: 0;
+    margin: 0 0 var(--s-2);
+}

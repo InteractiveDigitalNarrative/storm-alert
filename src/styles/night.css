@@ -1,0 +1,204 @@
+/* Night screens in the Dusk look (step 8d): torch search (FlashlightSearch),
+   emergency call keypad and call result (PhoneKeypad, CallResult), the alert
+   text message and the radio broadcast (InkStory). Same parts and order as
+   before; only the look changes: dark ground, tall capitals, square corners,
+   amber main buttons like the area screens (act-go).
+
+   Loaded from main.jsx before text-size.css. Selectors start with :root so
+   they win over the component styles, which load later. Layouts per text
+   size are at the end. */
+
+/* ── shared: buttons ── */
+:root :is(.fs-overlay, .phone-keypad-overlay, .sms-overlay, .radio-broadcast-overlay) .sa-btn,
+:root .call-result .continue-btn {
+  border-radius: 0;
+  font: var(--fw-head) var(--fs-lg)/1.1 var(--font-display); letter-spacing: 0.005em; text-transform: none;
+}
+:root :is(.fs-overlay, .phone-keypad-overlay, .sms-overlay, .radio-broadcast-overlay) .sa-btn--go,
+:root .call-result .continue-btn:not(.secondary-btn) {
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  box-shadow: none;
+}
+:root :is(.fs-overlay, .phone-keypad-overlay, .sms-overlay, .radio-broadcast-overlay) .sa-btn--line,
+:root .call-result .continue-btn.secondary-btn {
+  background: transparent;
+  color: var(--fg);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 35%, transparent);
+}
+:root :is(.fs-overlay, .phone-keypad-overlay, .sms-overlay, .radio-broadcast-overlay) .sa-btn:active,
+:root .call-result .continue-btn:active { transform: translateY(2px); }
+
+/* ── shared: grounds ── */
+:root :is(.fs-overlay, .phone-keypad-overlay, .call-result-overlay, .sms-overlay, .radio-broadcast-overlay) {
+  background: radial-gradient(60% 70% at 50% 40%, color-mix(in srgb, var(--bg-sunk) 92%, transparent), color-mix(in srgb, var(--bg) 96%, transparent) 70%);
+  backdrop-filter: blur(6px);
+}
+
+/* ── Torch search ── */
+:root .fs-panel { max-width: min(68rem, 100%); gap: var(--s-4); }
+:root .fs-topbar { align-items: flex-end; padding-bottom: var(--s-3); border-bottom: 2px solid var(--c-signal); }
+:root .fs-title {
+  font: 600 2.5rem/1.02 var(--font-tall);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+:root .fs-timer {
+  font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+:root .fs-instruction { font-size: var(--fs-md); }
+/* the room fills most of the screen */
+:root .fs-scene {
+  aspect-ratio: 16 / 9;
+  max-height: calc(100dvh - var(--top-bar-height, 60px) - 16rem);
+  min-height: 14rem;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent);
+}
+:root .fs-spot-emoji { font-size: 1.75rem; }
+:root .fs-spot-label {
+  max-width: 9rem;
+  white-space: normal;
+  text-align: center;
+  font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-display);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+:root .fs-spot-found .fs-spot-label { border-radius: 0; }
+:root .fs-found-msg { font: 600 var(--fs-xl)/1.1 var(--font-tall); letter-spacing: 0.02em; text-transform: uppercase; }
+:root .fs-reveal { font-size: var(--fs-md); }
+/* phones: a taller room, so the spots are not crammed */
+@media (max-width: 639px) {
+  :root .fs-title { font-size: 2rem; }
+  /* taller room with a fixed share of the screen at every text size */
+  :root .fs-scene { aspect-ratio: 3 / 4; max-height: 60vh; }
+  /* spots pulled in from the edges so their names fit: 0–100% maps to 16–84% */
+  :root .fs-spot { left: calc(16% + var(--x) * 0.68%); }
+  /* and spread a little more from top to bottom, where the tall room has space */
+  :root .fs-spot { top: calc(var(--y) * 1.2% - 10%); }
+  :root .fs-spot-label { max-width: 7rem; letter-spacing: 0.04em; }
+}
+
+/* ── Emergency call keypad: the old phone shape (user review 2026-11-23),
+   rounded phone body, dark screen, round keys; amber instead of green ── */
+:root .phone-keypad {
+  --key: clamp(3.25rem, 9vh, 4.5rem);
+  width: min(20rem, 100%);
+  padding: var(--s-5) var(--s-5) var(--s-6);
+  border-radius: 28px;
+  background: linear-gradient(145deg, #1a1a1a, #2d2d2d);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08), 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+:root .phone-header { border-bottom: 0; }
+:root .phone-title { font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-display); letter-spacing: 0.22em; color: var(--signal-text); }
+:root .phone-cancel { border-radius: 50%; }
+:root .phone-display {
+  border-radius: 14px;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.6);
+  background: #0a0a0a;
+  border-bottom: 0;
+}
+:root .dialed-number { font: 300 1.75rem/1.4 var(--font-body); letter-spacing: 0.12em; font-variant-numeric: tabular-nums; }
+:root .keypad-grid { justify-items: center; gap: var(--s-3) var(--s-2); }
+:root .keypad-digit {
+  width: var(--key);
+  height: var(--key);
+  min-height: 0;
+  padding: 0;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 2px 4px rgba(0, 0, 0, 0.4);
+  font: 400 calc(var(--key) * 0.4)/1 var(--font-body);
+}
+:root .keypad-digit:active { transform: scale(0.95); background: linear-gradient(145deg, #1f1f1f, #2a2a2a); box-shadow: inset 0 0 0 2px var(--c-signal); }
+@media (hover: hover) { :root .keypad-digit:hover { background: linear-gradient(145deg, #3a3a3a, #2a2a2a); } }
+/* delete and call: rounded phone buttons; call turns amber once a number is typed */
+:root .phone-actions .action-btn { border-radius: 14px; }
+/* call: grey until a number is typed, then amber */
+:root .phone-actions .call-btn:disabled {
+  background: transparent;
+  color: var(--fg-soft);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 20%, transparent);
+  background-image: none;
+  opacity: 1;
+}
+
+/* ── Call result ── */
+:root .call-result {
+  border-radius: 0;
+  text-align: left;
+  box-shadow: inset 0 4px 0 var(--fg-soft), inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+:root .call-result.success  { box-shadow: inset 0 4px 0 var(--c-ok), inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), 0 24px 60px rgba(0, 0, 0, 0.5); }
+:root .call-result.partial  { box-shadow: inset 0 4px 0 var(--c-signal), inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), 0 24px 60px rgba(0, 0, 0, 0.5); }
+:root .call-result:is(.wrong, .critical) { box-shadow: inset 0 4px 0 var(--c-alert), inset 0 0 0 1px color-mix(in srgb, var(--fg) 10%, transparent), 0 24px 60px rgba(0, 0, 0, 0.5); }
+:root .call-result h3 { font: 600 2.25rem/1.05 var(--font-tall); letter-spacing: 0.01em; text-transform: uppercase; }
+
+/* ── Alert text message ── */
+/* Shown as a phone screen: rounded body, dark bezel, speaker slot on top */
+:root .sms-phone {
+  position: relative;
+  width: min(22rem, 100%);
+  padding-top: 1.5rem;
+  border: 0.6rem solid #05070b;
+  border-radius: 2.25rem;
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fg) 18%, transparent), 0 24px 60px rgba(0, 0, 0, 0.55);
+}
+:root .sms-phone::before {
+  content: '';
+  position: absolute;
+  top: 0.55rem;
+  left: 50%;
+  width: 4.5rem;
+  height: 0.35rem;
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--fg) 25%, transparent);
+  transform: translateX(-50%);
+}
+:root .sms-avatar { border-radius: 0.6rem; }
+:root .sms-close-btn { border-radius: 0.75rem; }
+:root .sms-contact { font: 600 var(--fs-lg)/1.1 var(--font-tall); letter-spacing: 0.04em; text-transform: uppercase; }
+:root .sms-bubble { border-left: 0; border-radius: 0.9rem; box-shadow: inset 3px 0 0 var(--c-alert); }
+:root .sms-alert-tag { border-radius: 0; background: none; padding: 0; letter-spacing: 0.16em; text-transform: uppercase; }
+
+/* ── Radio broadcast ── */
+:root .radio-broadcast { border: 0; border-radius: 0; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent), 0 24px 60px rgba(0, 0, 0, 0.5); }
+:root .radio-broadcast h3 {
+  padding-bottom: var(--s-3);
+  border-bottom: 2px solid var(--c-signal);
+  font: 600 2.5rem/1.02 var(--font-tall);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+:root .broadcast-content { border: 0; border-radius: 0; box-shadow: inset 3px 0 0 var(--c-signal); }
+:root .broadcast-numbers-title { font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--signal-text); }
+:root .broadcast-number-item:first-of-type { border-top: 2px solid var(--c-signal); }
+:root .broadcast-number { font: 600 2.25rem/1 var(--font-tall); color: var(--signal-text); }
+
+/* ── Text sizes (html[data-text-size]) ──
+   Headings and big numbers grow less than the text (--head-damp, set in
+   text-size.css). At Largest the torch room gets less height so its
+   messages and buttons stay on screen, and the radio stacks on tablets. */
+:root[data-text-size]:not([data-text-size="normal"]) .fs-title { font-size: calc(2.5rem * var(--head-damp)); }
+:root[data-text-size]:not([data-text-size="normal"]) :is(.radio-broadcast h3) { font-size: calc(2.5rem * var(--head-damp)); }
+:root[data-text-size]:not([data-text-size="normal"]) :is(.call-result h3, .broadcast-number) { font-size: calc(2.25rem * var(--head-damp)); }
+:root[data-text-size]:not([data-text-size="normal"]) .dialed-number { font-size: calc(1.75rem * var(--head-damp)); }
+:root[data-text-size="large"] .phone-keypad { --key: clamp(3.5rem, 9.5vh, 5rem); }
+:root[data-text-size="largest"] .phone-keypad { --key: clamp(3.75rem, 10vh, 5.5rem); }
+:root[data-text-size="large"] .phone-keypad { width: min(21rem, 100%); }
+:root[data-text-size="largest"] .phone-keypad { width: min(23rem, 100%); }
+/* the room keeps a fixed share of the screen height, whatever the text size */
+:root[data-text-size]:not([data-text-size="normal"]) .fs-scene { max-height: 52vh; }
+@media (max-width: 639px) {
+  :root[data-text-size] .fs-scene { max-height: 60vh; }
+  /* spot names grow less than the text, so they do not run into each other */
+  :root[data-text-size]:not([data-text-size="normal"]) .fs-spot-label { font-size: calc(0.9375rem * var(--head-damp)); max-width: 6rem; }
+}
+@media (max-width: 1023px) {
+  :root[data-text-size]:not([data-text-size="normal"]) .radio-broadcast { display: flex; }
+}
+@media (max-width: 639px) {
+  :root[data-text-size]:not([data-text-size="normal"]) .fs-title { font-size: calc(2rem * var(--head-damp)); }
+}

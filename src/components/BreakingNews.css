@@ -1,0 +1,191 @@
+/* Breaking news: the storm warning on TV. Always the night look (set on the overlay):
+   black bars, a yellow warning banner, off-white text. */
+
+.bn-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  background: var(--c-strip);
+  color: var(--fg);
+  font-family: var(--font-body);
+  animation: bn-fade-in var(--dur) ease;
+  overflow-y: auto;
+  padding: var(--s-4) var(--s-2);
+  box-sizing: border-box;
+}
+
+@keyframes bn-fade-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* TV screen */
+.bn-screen {
+  position: relative;
+  width: min(42.5rem, 100%);
+  margin: auto;
+  flex-shrink: 0;
+  background: var(--bg);
+  border: var(--line-rule) solid var(--edge);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+/* ── top bar ── */
+
+.bn-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-2) var(--s-4);
+  background: var(--c-strip);
+  color: var(--c-on-strip-soft);
+  border-bottom: var(--line-hair) solid var(--line);
+}
+
+.bn-channel {
+  font: var(--fw-strong) var(--fs-xs)/1.2 var(--font-display);
+  letter-spacing: 0.12em;
+}
+
+.bn-live {
+  font: var(--fw-head) var(--fs-xs)/1.2 var(--font-display);
+  letter-spacing: 0.12em;
+  color: var(--c-alert);
+  animation: live-blink 1.4s ease-in-out infinite;
+}
+
+@keyframes live-blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
+
+/* ── warning banner ── */
+
+.bn-banner {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  padding: var(--s-3) var(--s-5);
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  animation: bn-banner-slide 0.5s var(--ease-out) both;
+}
+
+@keyframes bn-banner-slide {
+  from { transform: translateX(-100%); opacity: 0; }
+  to   { transform: translateX(0);     opacity: 1; }
+}
+
+.bn-banner-icon {
+  font-size: 1.375rem;
+  line-height: 1;
+}
+
+.bn-banner-text {
+  font: var(--fw-display) var(--fs-lg)/1.1 var(--font-display);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+/* ── news lines ── */
+
+.bn-content {
+  padding: var(--s-8) var(--s-6) var(--s-6);
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+
+.bn-line {
+  font: var(--fw-strong) var(--fs-md)/1.4 var(--font-body);
+  color: var(--fg);
+  margin: 0;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+
+.bn-line-0 { font: var(--fw-display) var(--fs-xl)/var(--lh-head) var(--font-display); }
+/* the instruction line: yellow at night */
+.bn-line-3 { font-family: var(--font-display); color: var(--signal-text); }
+
+.bn-line.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ── continue button: look from .sa-btn ── */
+
+.bn-continue-wrap {
+  display: flex;
+  justify-content: flex-end;
+  padding: 0 var(--s-6) var(--s-6);
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.bn-continue-wrap.visible {
+  opacity: 1;
+}
+
+.bn-continue-btn {
+  width: auto;
+  min-width: min(14rem, 100%);
+}
+
+/* ── ticker ── */
+
+.bn-ticker {
+  display: flex;
+  align-items: stretch;
+  background: var(--c-strip);
+  border-top: var(--line-rule) solid var(--c-signal);
+  overflow: hidden;
+}
+
+.bn-ticker-label {
+  flex-shrink: 0;
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  font: var(--fw-display) var(--fs-xs)/1 var(--font-display);
+  letter-spacing: 0.12em;
+  padding: var(--s-2) var(--s-3);
+  display: flex;
+  align-items: center;
+}
+
+.bn-ticker-track {
+  flex: 1;
+  overflow: hidden;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  padding: var(--s-2) 0;
+}
+
+.bn-ticker-track span {
+  display: inline-block;
+  font-size: var(--fs-xs);
+  color: var(--c-on-strip);
+  letter-spacing: 0.04em;
+  animation: ticker-scroll 22s linear infinite;
+  padding-left: 100%;
+}
+
+@keyframes ticker-scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+
+/* ── phone ── */
+
+@media (max-width: 480px) {
+  .bn-content { padding: var(--s-5) var(--s-4) var(--s-4); gap: var(--s-3); }
+  .bn-banner { padding: var(--s-2) var(--s-4); gap: var(--s-2); }
+  .bn-continue-wrap { padding: 0 var(--s-4) var(--s-4); }
+}

@@ -1,0 +1,90 @@
+// PhoneKeypad.jsx - Phone dialing component for emergency calls
+
+import { useState } from 'react';
+import './PhoneKeypad.css';
+import { useAudioContext } from '../context/AudioContext';
+import { useTranslation } from '../hooks/useTranslation';
+import { useDialog } from '../hooks/useDialog';
+
+function PhoneKeypad({ onCall, onCancel, scenario }) {
+  const [dialedNumber, setDialedNumber] = useState('');
+  const { playSfx } = useAudioContext();
+  const { t } = useTranslation();
+  // A real pop-up: Tab stays on the phone, Escape hangs up
+  const dialogRef = useDialog({ onEscape: () => { playSfx('close'); onCancel(); } });
+
+  const handleDigitPress = (digit) => {
+    playSfx('dtmf', { digit });
+    if (dialedNumber.length < 6) {
+      setDialedNumber(prev => prev + digit);
+    }
+  };
+
+  const handleClear = () => {
+    playSfx('click');
+    setDialedNumber(prev => prev.slice(0, -1));
+  };
+
+  const handleClearAll = () => {
+    playSfx('close');
+    setDialedNumber('');
+  };
+
+  const handleCall = () => {
+    if (dialedNumber.length > 0) {
+      playSfx('open');
+      onCall(dialedNumber, scenario);
+    }
+  };
+
+  const digits = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '*', '0', '#'];
+
+  return (
+    <div className="phone-keypad-overlay" ref={dialogRef} role="dialog" aria-modal="true" aria-label={t('phoneKeypad.title')}>
+      <div className="phone-keypad">
+        <div className="phone-header">
+          <span className="phone-title">{t('phoneKeypad.title')}</span>
+          <button className="phone-cancel" onClick={() => { playSfx('close'); onCancel(); }} aria-label={t('keypad.close')}><span aria-hidden="true">✕</span></button>
+        </div>
+
+        <div className="phone-display">
+          <span className="dialed-number">{dialedNumber || t('phoneKeypad.placeholder')}</span>
+        </div>
+
+        <div className="keypad-grid">
+          {digits.map((digit) => (
+            <button
+              key={digit}
+              className="keypad-digit"
+              onClick={() => handleDigitPress(digit)}
+              aria-label={digit === '*' ? t('keypad.star') : digit === '#' ? t('keypad.hash') : undefined}
+            >
+              {digit}
+            </button>
+          ))}
+        </div>
+
+        <div className="phone-actions">
+          <button
+            className="sa-btn sa-btn--line action-btn clear-btn"
+            onClick={handleClear}
+            onDoubleClick={handleClearAll}
+            title={t('keypad.deleteHint')}
+            aria-label={t('keypad.delete')}
+          >
+            <span aria-hidden="true">⌫</span>
+          </button>
+          <button
+            className="sa-btn sa-btn--go action-btn call-btn"
+            onClick={handleCall}
+            disabled={dialedNumber.length === 0}
+          >
+            {t('phoneKeypad.call')}
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+export default PhoneKeypad;

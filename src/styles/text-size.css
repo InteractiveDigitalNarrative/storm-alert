@@ -1,0 +1,90 @@
+/* Layouts per text size: html[data-text-size="normal|large|largest"], set by lib/prefs.js.
+
+   Why this file: the game grows text by growing the root font size, but the
+   screen-width rules (@media) are measured in pixels and never notice. So a
+   phone at the largest text still gets the normal phone layout, crammed.
+   Each rule here changes a layout for one size. Normal needs no rules.
+
+   Rules of thumb used below:
+   - Body text grows in full (that is the point). Tall display headings and big
+     figures grow less, so a heading still fits on one or two lines.
+   - Phones: buttons that were pinned to the foot scroll with the page, so the
+     list itself keeps room.
+   - Tablets: at the bigger sizes they use the phone layouts.
+
+   Loaded last (main.jsx), selectors start with :root[data-text-size] so they
+   win over the base styles without !important. */
+
+/* ── Headings and big figures grow less ──
+   large: rem is 1.25x, so x0.88 makes them about 1.1x.
+   largest: rem is 1.5x, so x0.77 makes them about 1.15x. */
+:root[data-text-size="large"]   { --head-damp: 0.88; }
+:root[data-text-size="largest"] { --head-damp: 0.77; }
+
+:root[data-text-size]:not([data-text-size="normal"]) .sa-story.is-hub .story-text p:first-child { font-size: calc(2.25rem * var(--head-damp)); }
+:root[data-text-size]:not([data-text-size="normal"]) .sa-hubv-b .sa-area__name { font-size: calc(1.5rem * var(--head-damp)); }
+:root[data-text-size]:not([data-text-size="normal"]) .sa-story[data-area] .story-text p:first-child:has(> b:only-child) b { font-size: calc(2rem * var(--head-damp)); }
+:root[data-text-size]:not([data-text-size="normal"]) .act-header h2 { font-size: calc(3rem * var(--head-damp)); }
+:root[data-text-size]:not([data-text-size="normal"]) .act-num dd { font-size: calc(4.5rem * var(--head-damp)); }
+:root[data-text-size]:not([data-text-size="normal"]) .act-number-input { font-size: calc(4rem * var(--head-damp)); }
+:root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar .sa-clock { font-size: calc(1.75rem * var(--head-damp)); }
+
+@media (max-width: 52rem) {
+  :root[data-text-size]:not([data-text-size="normal"]) .act-header h2 { font-size: calc(2.25rem * var(--head-damp)); }
+  :root[data-text-size]:not([data-text-size="normal"]) .act-num dd { font-size: calc(3.5rem * var(--head-damp)); }
+}
+
+/* ── Top bar: two rows at most on phones and tablets ──
+   Row 1: time + tools. Row 2: your home's windows + weather. */
+@media (max-width: 1023px) {
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar { padding: var(--s-1) var(--s-1) var(--s-2) var(--s-4); gap: 0 var(--s-3); }
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar__time { order: 1; flex: 1 1 auto; min-width: 0; flex-wrap: wrap; column-gap: var(--s-3); }
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar__tools { order: 2; margin-left: auto; }
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar::after { content: ''; order: 3; flex-basis: 100%; height: 0; }
+  /* no clock (crisis night): windows + tools on row 1, weather on row 2, as at Normal */
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar:has(> .sa-gamebar__time:empty) .sa-gamebar__time { display: none; }
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar:has(> .sa-gamebar__time:empty) .sa-gamebar__home { order: 1; }
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar:has(> .sa-gamebar__time:empty) .sa-gamebar__tools { order: 2; }
+  /* windows and weather share row 2: no stretching, tighter gaps */
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar__home { order: 4; flex: 0 1 auto; margin-left: 0; min-height: var(--target); gap: 4px; }
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar__weather { order: 5; margin-left: auto; padding-right: var(--s-3); gap: var(--s-3); min-height: var(--target); align-items: center; }
+}
+/* phones at the bigger sizes: the weather icons go (the numbers stay), windows get smaller */
+@media (max-width: 639px) {
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar__weather svg { display: none; }
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar__home .sa-win { width: 14px; height: 18px; }
+  /* the tools keep row 1; "min left" drops under the clock instead */
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-gamebar__time { flex: 1 1 0; row-gap: 0; }
+}
+
+/* ── Preparation hub ── */
+/* phones: the two buttons scroll after the list instead of covering it */
+@media (max-width: 639px) {
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-hub__actions { position: static; }
+}
+/* tablets: one card per row (already so at large); at largest the buttons also scroll */
+@media (min-width: 640px) and (max-width: 1023px) {
+  :root[data-text-size="largest"] .sa-hub__actions { position: static; }
+}
+/* phones and tablets: the card tiles grow less than the text */
+@media (max-width: 860px) {
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-hubv-b .sa-area { grid-template-columns: calc(4.5rem * var(--head-damp)) 1fr; }
+  :root[data-text-size]:not([data-text-size="normal"]) .sa-hubv-b .sa-area__tile { width: calc(4.5rem * var(--head-damp)); min-height: calc(4.5rem * var(--head-damp)); }
+}
+/* computers at the largest size: two cards per row with their text */
+@media (min-width: 861px) {
+  :root[data-text-size="largest"] .sa-hubv-b .sa-hub__areas { grid-template-columns: repeat(auto-fill, minmax(max(45%, 19rem), 1fr)); }
+}
+
+/* ── Area screens (tile + words) ── */
+/* single column: the tile becomes a small square, so the task starts on the first screen */
+@media (max-width: 52rem) {
+  :root[data-text-size="large"] .act-tile { width: 7rem; }
+  :root[data-text-size="largest"] .act-tile { width: 5rem; }
+  :root[data-text-size]:not([data-text-size="normal"]) .act-overlay { gap: var(--s-4); }
+}
+/* side by side: a narrower tile column gives the words room */
+@media (min-width: 52.0625rem) {
+  :root[data-text-size="large"] .act-overlay { grid-template-columns: minmax(0, 22rem) minmax(0, 36rem); }
+  :root[data-text-size="largest"] .act-overlay { grid-template-columns: minmax(0, 16rem) minmax(0, 38rem); align-items: start; }
+}

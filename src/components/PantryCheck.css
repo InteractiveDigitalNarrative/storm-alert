@@ -1,0 +1,140 @@
+/* Pantry check: tick what is in the kitchen, then see what to eat first and what is missing.
+   Uses the shared activity look (activity.css) with data-area="food", so the
+   accent is the food colour. Only the item grid and the two summary lists
+   are styled here. */
+
+/* ── Items grid: reflows to fewer columns as text grows ── */
+
+.pc-items-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(7rem, 100%), 1fr));
+  gap: var(--s-2);
+}
+
+.pc-item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-2);
+  min-height: var(--target);
+  padding: var(--s-4) var(--s-2) var(--s-3);
+  background: var(--bg-sunk);
+  border: 0;
+  border-radius: 0;
+  box-shadow: inset 0 0 0 1px var(--line);
+  color: var(--fg);
+  font-family: var(--font-body);
+  cursor: pointer;
+  transition: background-color var(--dur-fast) linear;
+}
+
+@media (hover: hover) {
+  .pc-item:hover { box-shadow: inset 0 0 0 2px var(--c-signal); }
+}
+
+.pc-item:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* ticked: filled with the area colour, dark text */
+.pc-item-on,
+.pc-item-on:hover {
+  background: var(--c-signal);
+  box-shadow: none;
+  color: var(--c-on-signal);
+}
+
+.pc-item-emoji {
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+.pc-item-name {
+  font: 600 var(--fs-md)/1.15 var(--font-tall);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-align: center;
+}
+
+.pc-item-check {
+  position: absolute;
+  top: var(--s-1);
+  right: var(--s-2);
+  font: var(--fw-display) var(--fs-md)/1 var(--font-display);
+}
+
+/* ── Summary sections: ruled, never cards ── */
+
+.pc-summary-section {
+  padding: var(--s-3) 0;
+  border-top: 2px solid var(--c-signal);
+  border-bottom: 1px solid var(--line);
+}
+
+.pc-summary-gap { border-top-color: var(--c-alert); }
+
+.pc-summary-heading {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+  font: 600 var(--fs-lg)/1.15 var(--font-tall);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pc-summary-dot {
+  display: inline-block;
+  flex: none;
+  width: 0.75rem;
+  height: 0.75rem;
+}
+
+.pc-dot-use { background: var(--c-signal); }
+.pc-dot-gap { background: var(--c-alert); }
+
+.pc-summary-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+
+.pc-summary-list li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-1) var(--s-2);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+.pc-summary-item-emoji { font-size: 1.125rem; }
+
+.pc-summary-reason {
+  margin-left: auto;
+  color: var(--fg-soft);
+  font-size: var(--fs-sm);
+}
+
+.pc-summary-bullet {
+  color: var(--c-alert);
+  font-weight: var(--fw-display);
+}
+
+.pc-summary-empty {
+  margin: 0;
+  color: var(--fg-soft);
+  font-size: var(--fs-md);
+}
+
+/* the header already ends in a rule, so the first list does not add another */
+.act-header + .pc-summary-section { border-top: 0; padding-top: 0; }
+
+/* keep each bullet beside its words, even with large text */
+.pc-summary-gap .pc-summary-list li { flex-wrap: nowrap; align-items: baseline; }

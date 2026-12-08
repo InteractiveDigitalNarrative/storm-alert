@@ -1,0 +1,115 @@
+/* Light note: the light to-do list shown in the light hub, inside the story.
+   Same look as the light activity: tall capitals heading, ticks in the light
+   area colour (data-area="light" on the box), and a quiet reminder panel. */
+
+.light-note {
+  color: var(--fg);
+  border-top: 2px solid var(--c-signal);
+  padding: var(--s-4) 0 0;
+  margin: var(--s-4) 0;
+  font-family: var(--font-body);
+  animation: ln-up var(--dur) var(--ease-out);
+}
+
+@keyframes ln-up {
+  from { transform: translateY(-6px); opacity: 0; }
+  to   { transform: translateY(0);    opacity: 1; }
+}
+
+.light-note-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+  margin-bottom: var(--s-2);
+}
+
+.light-note-title {
+  margin: 0;
+  color: var(--fg);
+  font: 600 var(--fs-xl)/1.05 var(--font-tall);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.light-note-progress {
+  color: var(--c-signal);
+  font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-display);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-variant-numeric: tabular-nums;
+}
+
+.light-note-chips {
+  display: flex;
+  flex-direction: column;
+}
+
+.light-note-chip {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--s-3);
+  padding: var(--s-2) 0;
+  border-bottom: 1px solid var(--line);
+  color: var(--fg);
+  font-size: var(--fs-md);
+  line-height: 1.35;
+}
+.light-note-chip:last-child { border-bottom: 0; }
+
+/* tick box: square outline, filled with the area colour when done */
+.light-note-check {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  margin-top: 0.05em;
+  box-shadow: inset 0 0 0 1px var(--line);
+  background: var(--bg-sunk);
+  color: transparent;
+  font: 600 var(--fs-sm)/1 var(--font-tall);
+}
+
+.light-note-chip-covered .light-note-check {
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  box-shadow: none;
+}
+
+.light-note-chip-covered .light-note-chip-text {
+  color: var(--fg-soft);
+  text-decoration: line-through;
+}
+
+/* on the shopping list: handled, still to buy (a cart icon instead of a tick) */
+.light-note-chip-listed .light-note-check {
+  color: var(--c-signal);   /* the area's own colour, so it stands out like a tick */
+  box-shadow: inset 0 0 0 1px var(--c-signal);
+}
+.light-note-chip-listed .light-note-check svg { width: 0.9em; height: 0.9em; }
+.light-note-chip-tag {
+  color: var(--fg-soft);
+}
+
+.light-note-tip {
+  margin-top: var(--s-3);
+  color: var(--fg-soft);
+  font-size: var(--fs-sm);
+  line-height: var(--lh-body);
+}
+
+/* the "write it in your notebook" reminder, like the activity note panel */
+.light-note-write {
+  margin-top: var(--s-3);
+  padding: var(--s-4) var(--s-5);
+  background: var(--bg-sunk);
+  box-shadow: inset 3px 0 0 var(--c-signal);
+  color: var(--fg);
+  font-size: var(--fs-md);
+  line-height: 1.4;
+}
+
+@media (prefers-reduced-motion: reduce) { .light-note { animation: none; } }
+:root[data-calm="on"] .light-note { animation: none; }

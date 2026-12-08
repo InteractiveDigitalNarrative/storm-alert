@@ -1,0 +1,112 @@
+/* Consequence card: what one area's preparation meant that night.
+   Left rule and result text: red = not prepared, plain = partly, green = well prepared. */
+
+.cq-card {
+  --cq-color: var(--fg);
+  --cq-rule: var(--edge);
+  background: var(--bg);
+  color: var(--fg);
+  border: var(--line-hair) solid var(--line);
+  border-left: 4px solid var(--cq-rule);
+  border-radius: var(--radius);
+  padding: var(--s-4) var(--s-5);
+  margin: var(--s-4) auto 0;
+  max-width: 35rem;
+  width: 100%;
+  box-sizing: border-box;
+  animation: cq-fade-in var(--dur) var(--ease-out);
+}
+.cq-card.is-level-0 { --cq-color: var(--c-alert); --cq-rule: var(--c-alert); }
+.cq-card.is-level-2 { --cq-color: var(--c-ok); --cq-rule: var(--c-ok); }
+
+@keyframes cq-fade-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── header ── */
+.cq-header {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  margin-bottom: var(--s-3);
+}
+
+.cq-icon {
+  display: inline-block;
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: var(--c-signal);
+  -webkit-mask: var(--icon) center / contain no-repeat;
+  mask: var(--icon) center / contain no-repeat;
+}
+
+.cq-title-block {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cq-label {
+  font: var(--fw-head) var(--fs-lg)/1.15 var(--font-display);
+  color: var(--fg);
+}
+
+.cq-level-label {
+  font: var(--fw-strong) var(--fs-sm)/1.3 var(--font-display);
+  color: var(--cq-color);
+}
+
+.cq-dots {
+  display: flex;
+  gap: var(--s-1);
+  align-items: center;
+}
+
+.cq-dot {
+  width: 0.75rem;
+  height: 0.75rem;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 2px var(--edge);
+}
+
+.cq-dot.filled {
+  background: var(--cq-color);
+  box-shadow: none;
+}
+
+/* ── body ── */
+.cq-prepared {
+  font-size: var(--fs-sm);
+  color: var(--fg-soft);
+  margin-bottom: var(--s-2);
+}
+
+.cq-prepared strong {
+  color: var(--fg);
+}
+
+.cq-consequence {
+  font-size: var(--fs-md);
+  font-weight: var(--fw-strong);
+  line-height: var(--lh-body);
+  color: var(--cq-color);
+  margin-bottom: var(--s-3);
+}
+
+.cq-check {
+  width: 1em;
+  height: 1em;
+  margin-right: 0.25em;
+  vertical-align: -0.1em;
+}
+
+.cq-tip {
+  font-size: var(--fs-sm);
+  color: var(--fg-soft);
+  border-top: var(--line-hair) solid var(--line);
+  padding-top: var(--s-2);
+  line-height: var(--lh-body);
+}

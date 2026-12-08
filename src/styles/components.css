@@ -1,0 +1,184 @@
+/* Storm Alert shared parts ("sa-" prefix so they never clash with older screen styles).
+   Every value comes from tokens.css. */
+
+/* every new part sizes its padding inside its width */
+[class^="sa-"], [class*=" sa-"], [class^="sa-"]::before, [class*=" sa-"]::before, [class^="sa-"]::after, [class*=" sa-"]::after { box-sizing: border-box; }
+
+/* ── text ── */
+.sa-display { font: var(--fw-display) var(--fs-3xl)/var(--lh-tight) var(--font-display); letter-spacing: -0.02em; margin: 0; }
+.sa-h2 { font: var(--fw-display) var(--fs-xl)/var(--lh-head) var(--font-display); letter-spacing: -0.01em; margin: 0 0 var(--s-2); text-wrap: balance; }
+.sa-h3 { font: var(--fw-head) var(--fs-lg)/var(--lh-head) var(--font-display); margin: 0 0 var(--s-2); }
+.sa-body { font: var(--fw-body) var(--fs-md)/var(--lh-body) var(--font-body); max-width: var(--measure); margin: 0 0 var(--s-4); }
+.sa-meta { font: var(--fw-strong) var(--fs-sm)/1.3 var(--font-display); letter-spacing: 0.02em; color: var(--fg-soft); }
+.sa-fine { font-size: var(--fs-xs); color: var(--fg-soft); }
+
+/* ── solid strip: text never sits on a photo ── */
+.sa-strip { background: var(--c-strip); color: var(--c-on-strip); padding: var(--s-4) var(--gutter) var(--s-5); }
+.sa-strip .sa-meta { color: var(--c-on-strip-soft); }
+.sa-strip-row { display: flex; justify-content: space-between; gap: var(--s-4); margin-bottom: var(--s-2); }
+
+/* ── photo band, toned to the night blue ── */
+.sa-photo { position: relative; overflow: hidden; background: var(--c-night); }
+/* Day: the photo as it is. Night: darker and almost without colour.
+   (The current photo files were saved tinted blue, so they show in grey until the new photos arrive.) */
+.sa-photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+[data-theme="night"] .sa-photo img, .sa-photo[data-theme="night"] img { filter: brightness(0.75); }
+
+/* ── top bar: clock + time left + time used ── */
+.sa-topbar { background: var(--c-strip); color: var(--c-on-strip); padding: var(--s-4) var(--s-5) var(--s-3); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: var(--s-1) var(--s-4); }
+.sa-clock { font: var(--fw-display) var(--fs-2xl)/1 var(--font-display); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.sa-left { font: var(--fw-head) var(--fs-sm)/1 var(--font-display); color: var(--c-signal); }
+.sa-timebar { height: 6px; background: var(--c-strip-line); }
+.sa-timebar > span { display: block; height: 100%; background: var(--c-signal); transition: width var(--dur-slow) var(--ease-out); }
+
+/* ── buttons: square, flat; bold normal-case label; press moves them down a little (feel.css) ── */
+.sa-btn {
+  display: flex; align-items: center; justify-content: center; gap: var(--s-3);
+  width: 100%; min-height: var(--btn-h); padding: var(--s-3) var(--s-5) calc(var(--s-3) + var(--s-1));
+  border: 0; border-radius: var(--radius-key); cursor: pointer; text-align: center;
+  font: var(--fw-head) var(--fs-lg)/1.1 var(--font-display); letter-spacing: 0.005em;
+  transition: transform var(--dur-press) var(--ease-press), box-shadow var(--dur-press) var(--ease-press), background-color var(--dur-fast) linear;
+  -webkit-tap-highlight-color: transparent;
+}
+.sa-btn svg { width: 1.375rem; height: 1.375rem; flex: none; transition: transform var(--dur) var(--ease-out); }
+.sa-btn--go { background: var(--c-signal); color: var(--c-on-signal); box-shadow: inset 0 calc(var(--key-edge) * -1) 0 var(--c-signal-press); }
+.sa-btn--confirm { background: var(--btn-confirm-bg); color: var(--btn-confirm-fg); box-shadow: inset 0 calc(var(--key-edge) * -1) 0 rgba(0, 0, 0, 0.45); }
+.sa-btn--line { background: var(--bg); color: var(--fg); box-shadow: inset 0 0 0 var(--line-edge) var(--btn-line), inset 0 calc(var(--key-edge) * -1) 0 var(--btn-line); }
+.sa-btn--plain { background: transparent; color: var(--fg-soft); padding: 0 var(--s-3); min-height: var(--target); width: auto; margin: 0 auto; font: var(--fw-strong) var(--fs-md)/1.2 var(--font-body); box-shadow: none; }
+.sa-btn--plain:hover { color: var(--fg); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+@media (hover: hover) {
+  .sa-btn:hover svg { transform: translateX(3px); }
+  .sa-btn--line:hover { background: var(--bg-sunk); }
+}
+.sa-btn:active { transform: translateY(3px); }
+.sa-btn--go:active { box-shadow: inset 0 -2px 0 var(--c-signal-press); }
+.sa-btn--confirm:active { box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.45); }
+.sa-btn--line:active { box-shadow: inset 0 0 0 var(--line-edge) var(--btn-line), inset 0 -2px 0 var(--btn-line); }
+.sa-btn--plain:active { transform: none; }
+.sa-btn:disabled, .sa-btn[aria-disabled="true"] {
+  cursor: not-allowed; transform: none; background: transparent; color: var(--fg-soft);
+  box-shadow: inset 0 0 0 var(--line-edge) var(--line); background-image: repeating-linear-gradient(-45deg, transparent 0 6px, var(--line) 6px 7px);
+}
+/* pair of buttons: side by side while both labels fit, otherwise stacked */
+.sa-btn-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: var(--s-3); }
+.sa-btn-pair .sa-btn { font-size: var(--fs-md); padding: var(--s-3) var(--s-4) calc(var(--s-3) + var(--s-1)); }
+
+/* focus: a double ring that shows on any ground */
+.sa-btn:focus-visible, .sa-row:focus-visible, .sa-choice input:focus-visible + span,
+.sa-field select:focus-visible, .sa-field input:focus-visible, .sa-switch:focus-visible, .sa-link:focus-visible {
+  outline: 3px solid var(--c-focus); outline-offset: 2px; box-shadow: 0 0 0 2px var(--c-focus-gap);
+}
+.sa-strip .sa-btn:focus-visible, .sa-topbar .sa-btn:focus-visible { outline-color: var(--c-signal); }
+
+/* ── list rows (menu links, settings): ruled lines. The planning screen uses area cards (story.css) ── */
+.sa-list { list-style: none; margin: 0; padding: 0; border-top: var(--line-rule) solid var(--fg); }
+.sa-row {
+  display: grid; grid-template-columns: 1.625rem 1fr auto 1.125rem; align-items: center; gap: var(--s-3);
+  width: 100%; min-height: 54px; padding: var(--s-2) 0; background: transparent; color: var(--fg); border: 0;
+  border-bottom: var(--line-hair) solid var(--line); text-align: left; cursor: pointer; font: inherit;
+  transition: background-color var(--dur-fast) linear;
+}
+.sa-row--plain { grid-template-columns: 1fr 1.125rem; }
+.sa-row__icon { width: 1.5rem; height: 1.5rem; }
+.sa-row__name { font: var(--fw-head) var(--fs-lg)/1.15 var(--font-display); }
+.sa-row__meta { font-size: var(--fs-sm); color: var(--fg-soft); font-variant-numeric: tabular-nums; }
+.sa-row__chev { width: 1.125rem; height: 1.125rem; color: var(--fg-soft); transition: transform var(--dur) var(--ease-out); }
+@media (hover: hover) { .sa-row:hover { background: var(--bg-sunk); } .sa-row:hover .sa-row__chev { transform: translateX(3px); } }
+.sa-row:active { background: var(--bg-sunk); }
+/* states carried by shape, not only color */
+.sa-row.is-ready .sa-row__icon { color: var(--c-signal-press); }
+[data-theme="night"] .sa-row.is-ready .sa-row__icon { color: var(--c-signal); }
+.sa-row.is-ready .sa-row__meta { color: var(--fg); font-weight: var(--fw-strong); display: inline-flex; align-items: center; gap: 6px; }
+.sa-row.is-ready .sa-row__meta::before { content: ''; width: 14px; height: 14px; background: var(--c-signal); box-shadow: inset 0 0 0 2px var(--c-ink); }
+.sa-row.is-locked { cursor: not-allowed; color: var(--fg-soft); }
+.sa-row.is-locked .sa-row__name { text-decoration: line-through 2px; }
+
+/* ── top bar: one icon per area, lit in its own area colour when prepared (old name: windows) ── */
+.sa-windows { display: flex; align-items: center; gap: 6px; }
+.sa-win { width: 18px; height: 22px; box-shadow: inset 0 0 0 2px var(--fg); position: relative; transition: background-color var(--dur-slow) var(--ease-out); }
+.sa-win::before { content: ''; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--fg); }
+.sa-win.is-on { background: var(--c-signal); }
+[data-theme="night"] .sa-win.is-on { box-shadow: inset 0 0 0 2px var(--c-signal), 0 0 0 0 transparent; }
+/* Top bar area icons: the planning screen's icons, drawn in the bar's colour */
+.sa-areaicon { display: inline-block; width: 26px; height: 26px; background: var(--c-on-strip-soft, var(--fg-soft)); opacity: 0.55; -webkit-mask: var(--icon) center / contain no-repeat; mask: var(--icon) center / contain no-repeat; transition: background-color var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease-out); }
+.sa-areaicon.is-on { background: var(--c-signal); opacity: 0.7; }
+.sa-areaicon.is-full { opacity: 1; animation: sa-win-on var(--dur-slow) var(--ease-out); }
+.sa-windows__label { margin-left: var(--s-2); font-size: var(--fs-sm); color: var(--fg-soft); }
+
+/* ── form parts (survey, household) ── */
+.sa-field { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); }
+.sa-field > label, .sa-legend { font: var(--fw-head) var(--fs-md)/1.2 var(--font-display); }
+.sa-field select, .sa-field input[type="text"], .sa-field input[type="number"] {
+  min-height: var(--target); padding: 0 var(--s-3); border-radius: var(--radius);
+  border: var(--line-edge) solid var(--edge); background: var(--bg); color: var(--fg); font: var(--fs-md) var(--font-body);
+}
+.sa-choices { display: flex; flex-wrap: wrap; gap: var(--s-2); border: 0; margin: 0; padding: 0; }
+.sa-choice { position: relative; }
+.sa-choice input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.sa-choice span {
+  display: inline-flex; align-items: center; gap: var(--s-2); min-height: var(--target); padding: 0 var(--s-4);
+  border-radius: var(--radius); box-shadow: inset 0 0 0 var(--line-edge) var(--edge); font: var(--fw-strong) var(--fs-md) var(--font-body);
+  transition: background-color var(--dur-fast) linear;
+}
+.sa-choice span::before { content: ''; width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 2px currentColor; flex: none; }
+.sa-choice input:checked + span { background: var(--fg); color: var(--bg); box-shadow: none; }
+/* pick one: a round marker, filled with an amber dot when picked */
+.sa-choice input:checked + span::before { background: radial-gradient(circle, var(--c-signal) 0 4px, transparent 4.5px); box-shadow: inset 0 0 0 2px var(--c-signal); }
+
+/* ── settings switch ── */
+.sa-switch {
+  display: flex; justify-content: space-between; align-items: center; width: 100%; min-height: var(--target);
+  background: none; border: 0; border-bottom: var(--line-hair) solid var(--line); color: var(--fg); cursor: pointer;
+  font: var(--fw-strong) var(--fs-md) var(--font-body); padding: 0; border-radius: 0;
+}
+.sa-switch__track { width: 52px; height: 30px; box-shadow: inset 0 0 0 2px var(--fg); position: relative; flex: none; }
+.sa-switch__track::after { content: ''; position: absolute; top: 5px; left: 5px; width: 20px; height: 20px; background: var(--fg); transition: transform var(--dur) var(--ease-out); }
+.sa-switch[aria-checked="true"] .sa-switch__track { background: var(--c-signal); box-shadow: inset 0 0 0 2px var(--c-ink); }
+.sa-switch[aria-checked="true"] .sa-switch__track::after { transform: translateX(22px); background: var(--c-ink); }
+.sa-switch__state { font-size: var(--fs-sm); color: var(--fg-soft); margin-right: var(--s-3); margin-left: auto; }
+
+/* ── dialog (pop-up) frame ── */
+.sa-dialog { background: var(--bg); color: var(--fg); width: min(100% - 32px, 30rem); max-height: calc(100dvh - 32px); overflow: auto; border-radius: var(--radius); box-shadow: 0 24px 60px rgba(0,0,0,.35); }
+.sa-dialog__head { background: var(--c-strip); color: var(--c-on-strip); display: flex; justify-content: space-between; align-items: center; gap: var(--s-3); padding: var(--s-3) var(--s-3) var(--s-3) var(--s-5); }
+.sa-dialog__head h2 { font: var(--fw-display) var(--fs-lg)/1.1 var(--font-display); margin: 0; }
+.sa-dialog__close { min-width: var(--target); min-height: var(--target); background: transparent; color: var(--c-on-strip); border: 0; cursor: pointer; display: grid; place-items: center; }
+.sa-dialog__close svg { width: 1.375rem; height: 1.375rem; }
+.sa-dialog__body { padding: var(--s-5); }
+
+/* ── note: a quiet boxed aside, ruled top and bottom ── */
+.sa-note { border-top: var(--line-rule) solid var(--fg); border-bottom: var(--line-hair) solid var(--line); padding: var(--s-3) 0; margin: var(--s-4) 0; }
+.sa-note strong { font-family: var(--font-display); }
+.sa-note--alert { border-top-color: var(--c-alert); }
+.sa-note--alert strong { color: var(--c-alert); }
+
+/* ── link ── */
+.sa-link { color: var(--fg); font-weight: var(--fw-strong); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+/* browser surfaces belong to the design too */
+::selection { background: var(--c-signal); color: var(--c-ink); }
+
+/* ── computer layout: a two-page leaflet spread ── */
+.sa-spread { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(min(26rem, 100%), 1fr); min-height: 100%; }
+.sa-spread__left { position: relative; display: flex; flex-direction: column; justify-content: flex-end; background: var(--c-night); }
+.sa-spread__left .sa-photo { position: absolute; inset: 0; }
+.sa-spread__left .sa-strip { position: relative; }
+.sa-spread__right { padding: var(--s-14) var(--s-14) var(--s-10); display: flex; flex-direction: column; justify-content: center; max-width: 39rem; }
+@media (max-width: 860px) { .sa-spread { grid-template-columns: 1fr; } .sa-spread__left { min-height: 40vh; } .sa-spread__right { padding: var(--s-5) var(--gutter); } }
+
+/* window lighting: a short glow-up when a window turns on (instant in calm mode) */
+.sa-win.is-on { animation: sa-win-on var(--dur-slow) var(--ease-out); }
+@keyframes sa-win-on { from { background: var(--bg); transform: scale(0.86); } 60% { transform: scale(1.08); } to { transform: scale(1); } }
+
+/* text for screen readers only */
+.sa-visually-hidden { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Dusk look: main and confirm buttons in tall spaced capitals, square */
+/* one button style everywhere: bold, normal case (user pick 2026-11-23; was tall capitals) */
+.sa-btn--go, .sa-btn--confirm { font: var(--fw-head) var(--fs-lg)/1.1 var(--font-display); letter-spacing: 0.005em; text-transform: none; }
+.sa-btn--line { font-family: var(--font-display); }
+
+/* line icons that replaced text ticks (✓ ✗ ⟳) and call-result symbols: sized like the text they sit in */
+.cc-item-badge svg, .pc-item-check svg, .hs-item-check svg, .heat-note-check svg { width: 1em; height: 1em; display: block; }
+.cc-verdict-icon { width: 1em; height: 1em; vertical-align: -0.12em; margin-right: 0.3em; }
+.call-result-icon svg { width: 2.75rem; height: 2.75rem; }
+.act-go svg { width: 1.25rem; height: 1.25rem; flex: none; }

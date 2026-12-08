@@ -1,0 +1,194 @@
+/* Storm Alert design tokens: "Dusk" (dark ground, cream text, one muted colour per
+   preparation area). From the references the user picked on 2026-11-20:
+   Spent (dark ground, colour tiles), 72 Hours Finland (muted teal and cream).
+   Accent amber and light = moonlight blue: user pick 2026-11-22.
+   Themes:   default = evening (preparing), [data-theme="night"] = night (from the 3:47 AM power cut)
+   Area:     [data-area="water|food|heat|light|info|meds"] sets the accent to that area's colour
+   Settings: [data-contrast="high"], [data-calm="on"], --text-scale (text size) */
+
+:root {
+  /* ── the six areas ── */
+  --c-area-water: #3f9a96;
+  --c-area-food: #8f9a4e;
+  --c-area-heat: #d9774f;
+  --c-area-light: #a9c4e6;   /* moonlight: the one pale tile, dark icon (looks lit) */
+  --c-area-info: #8a6a9c;
+  --c-area-meds: #b9575f;
+
+  /* ── ground and text ── */
+  --c-dusk: #12151b;
+  --c-dusk-raise: #1b1f27;
+  --c-cream: #efe6d6;
+  --c-cream-soft: #aaa293;     /* 7:1 on the ground */
+  --c-paper: var(--c-dusk);    /* main ground */
+  --c-paper-sunk: var(--c-dusk-raise); /* raised panels, inputs, cards */
+  --c-ink: var(--c-cream);     /* text */
+  --c-ink-soft: var(--c-cream-soft);
+  --c-rule: #2a2f39;           /* hairlines (decor only) */
+  --c-edge: #6f6b63;           /* control borders that must be seen */
+
+  /* ── accent: amber (warning) outside an area, the area colour inside one.
+     Amber matches no area, so nothing outside an area reads as one of them. ── */
+  --c-amber: #f2a900;
+  --c-signal: var(--c-amber);
+  --c-signal-press: color-mix(in srgb, var(--c-signal) 70%, #000);
+  --c-on-signal: #12151b;
+  --c-on-signal-soft: #2a2f39;
+  --c-sheet: #efe6d6;
+  --c-red-field: #b9575f;
+
+  --font-tall: 'Oswald', 'Schibsted Grotesk', system-ui, sans-serif;
+  --c-alert: #e8746f;          /* warnings only: danger, time running low, mistakes (5.6:1 on the ground) */
+  --c-alert-soft: #3a1c1f;
+  --c-ok: #7fc8a0;             /* correct answers */
+  --c-ok-soft: #15291f;
+  --c-night: #12151b;          /* ground behind photos */
+  --c-focus: #efe6d6;
+  --c-focus-gap: #12151b;
+
+  /* strip: the top bar */
+  --c-strip: #0b0d11;
+  --c-on-strip: #efe6d6;
+  --c-on-strip-soft: #aaa293;
+  --c-on-strip-alert: #e8746f;
+  --c-strip-raise: #1b1f27;
+  --c-strip-line: #2a2f39;
+
+  /* semantic aliases used by components */
+  --bg: var(--c-paper);
+  --bg-sunk: var(--c-paper-sunk);
+  --fg: var(--c-ink);
+  --fg-soft: var(--c-ink-soft);
+  --line: var(--c-rule);
+  --edge: var(--c-edge);
+  --btn-confirm-bg: var(--c-ink);
+  --btn-confirm-fg: var(--c-paper);
+  --btn-line: var(--c-ink);
+  /* the accent used as text or thin lines (readable on the dark ground) */
+  --signal-text: var(--c-signal);
+
+  /* ── type ── */
+  --font-display: 'Schibsted Grotesk', 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --font-body: 'Atkinson Hyperlegible Next', system-ui, sans-serif;
+  --text-scale: 1;             /* design preview only; the game scales the root font (1, 1.25, 1.5) */
+  --fs-xs: calc(0.8125rem * var(--text-scale));  /* 13: credits, fine print */
+  --fs-sm: calc(0.9375rem * var(--text-scale));  /* 15: meta, times */
+  --fs-md: calc(1.125rem * var(--text-scale));   /* 18: body */
+  --fs-lg: calc(1.25rem * var(--text-scale));    /* 20: row names, buttons */
+  --fs-xl: calc(1.625rem * var(--text-scale));   /* 26: screen headings */
+  --fs-2xl: calc(2.125rem * var(--text-scale));  /* 34: clock */
+  --fs-3xl: calc(3.25rem * var(--text-scale));   /* 52: title */
+  --lh-tight: 0.95;
+  --lh-head: 1.08;
+  --lh-body: 1.45;
+  --fw-body: 400;
+  --fw-strong: 700;
+  --fw-head: 800;
+  --fw-display: 900;
+  --measure: 34ch;
+
+  /* ── space (4px steps) ── */
+  --s-1: 4px;  --s-2: 8px;  --s-3: 12px; --s-4: 16px; --s-5: 20px;
+  --s-6: 24px; --s-8: 32px; --s-10: 40px; --s-14: 56px;
+  --gutter: var(--s-6);
+
+  /* ── shape and line ── */
+  --radius: 2px;               /* inputs, panels: square */
+  --radius-key: 0px;           /* buttons: square */
+  --key-edge: 0px;             /* no keycap edge */
+  --line-hair: 1px;
+  --line-rule: 2px;
+  --line-edge: 2px;
+  --target: 48px;              /* minimum tap size */
+  --btn-h: 58px;
+
+  /* ── motion ── */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-press: cubic-bezier(0.3, 0, 0.2, 1);
+  --dur-press: 90ms;
+  --dur-fast: 140ms;
+  --dur: 240ms;
+  --dur-slow: 480ms;
+}
+
+/* ── night theme: the power cut onwards ── */
+[data-theme="night"] {
+  --c-paper: #0a0c10;
+  --c-paper-sunk: #13161c;
+  --c-ink: #e6e1d8;
+  --c-ink-soft: #a39c8f;
+  --c-rule: #23272f;
+  --c-edge: #6a675f;
+  --c-night: #0a0c10;
+  --c-focus-gap: #0a0c10;
+  --c-strip: #050608;
+  /* the short names are worked out where they are declared, so a screen that
+     switches to night must declare them again */
+  --bg: var(--c-paper);
+  --bg-sunk: var(--c-paper-sunk);
+  --fg: var(--c-ink);
+  --fg-soft: var(--c-ink-soft);
+  --line: var(--c-rule);
+  --edge: var(--c-edge);
+  --btn-confirm-bg: var(--c-ink);
+  --btn-confirm-fg: var(--c-paper);
+  --btn-line: var(--c-ink);
+  --signal-text: var(--c-signal);
+}
+
+/* ── the area you are in sets the accent ── */
+[data-area="water"] { --c-signal: var(--c-area-water); }
+[data-area="food"]  { --c-signal: var(--c-area-food); }
+[data-area="heat"]  { --c-signal: var(--c-area-heat); }
+[data-area="light"] { --c-signal: var(--c-area-light); }
+[data-area="info"]  { --c-signal: var(--c-area-info); }
+[data-area="meds"]  { --c-signal: var(--c-area-meds); }
+[data-area] {
+  --c-signal-press: color-mix(in srgb, var(--c-signal) 70%, #000);
+  --signal-text: var(--c-signal);
+}
+
+/* ── player setting: high contrast ── */
+[data-contrast="high"] {
+  --c-paper: #ffffff;
+  --c-paper-sunk: #ffffff;
+  --c-ink: #000000;
+  --c-ink-soft: #000000;
+  --c-rule: #000000;
+  --c-edge: #000000;
+  --c-strip: #000000;
+  --c-on-strip-soft: #ffffff;
+  --c-focus: #000000;
+  --signal-text: #000000;      /* amber text is unreadable on white */
+  --line-hair: 2px;
+  --line-edge: 3px;
+}
+[data-contrast="high"][data-theme="night"],
+[data-contrast="high"] [data-theme="night"] {
+  --c-paper: #000000;
+  --c-paper-sunk: #000000;
+  --c-ink: #ffffff;
+  --c-ink-soft: #ffffff;
+  --c-rule: #ffffff;
+  --c-edge: #ffffff;
+  --c-focus: #ffc61a;
+  --btn-confirm-fg: #000000;
+
+  /* see above: the short names are declared again */
+  --bg: var(--c-paper);
+  --bg-sunk: var(--c-paper-sunk);
+  --fg: var(--c-ink);
+  --fg-soft: var(--c-ink-soft);
+  --line: var(--c-rule);
+  --edge: var(--c-edge);
+  --btn-line: var(--c-ink);
+  --signal-text: var(--c-signal);
+}
+
+/* ── player setting: calm mode (also follows the device setting) ── */
+[data-calm="on"] {
+  --dur-press: 0ms; --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --dur-press: 0ms; --dur-fast: 0ms; --dur: 0ms; --dur-slow: 0ms; }
+}

@@ -1,0 +1,140 @@
+/* ── Storm Arrival Overlay ─────────────────────────────────────────────────── */
+
+.storm-arrival {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow: hidden;
+  background: var(--c-night);
+  animation: storm-fade-out 0.8s ease-in 3.4s forwards;
+}
+
+@keyframes storm-fade-out {
+  to { opacity: 0; pointer-events: none; }
+}
+
+/* Background photo: almost no colour, a whiteout base */
+.storm-bg {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  filter: brightness(0.6) blur(3px);
+}
+
+/* Drifting whiteout haze: neutral grey, no tint */
+.storm-fog {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: rgba(245, 243, 238, 0.18);
+  animation: fog-drift 6s ease-in-out infinite alternate;
+  mix-blend-mode: screen;
+}
+
+@keyframes fog-drift {
+  from { opacity: 0.7; }
+  to   { opacity: 1; }
+}
+
+/* ── Blizzard snow ───────────────────────────────────────────────────────── */
+
+.storm-snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.snow-flake {
+  position: absolute;
+  top: -5%;
+  background: var(--c-on-strip);
+  border-radius: 50%;
+  animation: snow-fall linear infinite;
+  will-change: transform;
+}
+
+@keyframes snow-fall {
+  from { transform: translate(0, -10vh); }
+  to   { transform: translate(var(--drift, -20vw), 120vh); }
+}
+
+/* ── Lightning flashes ───────────────────────────────────────────────────────── */
+
+.storm-lightning {
+  position: absolute;
+  inset: 0;
+  /* Off-white, not pure white, so the change in brightness stays small */
+  background: var(--c-on-strip);
+  opacity: 0;
+  pointer-events: none;
+  animation: lightning 4.2s ease-in-out forwards;
+}
+
+/* Photosensitive safety (WCAG 2.3.1): two soft glows more than a second apart,
+   each well under the brightness change that counts as a flash. Never three
+   sharp strikes in one second. */
+@keyframes lightning {
+  0%    { opacity: 0; }
+  6%    { opacity: 0.22; }   /* first glow, ramps over ~0.25 s */
+  20%   { opacity: 0; }      /* fades over ~0.6 s */
+  46%   { opacity: 0.12; }   /* second, fainter glow, ~1.9 s in */
+  62%   { opacity: 0; }
+  100%  { opacity: 0; }
+}
+
+/* ── Screen shake ─────────────────────────────────────────────────────────── */
+
+.storm-shake {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: screen-shake 0.55s ease-out 0.05s;
+}
+
+@keyframes screen-shake {
+  0%   { transform: translate(0, 0) rotate(0deg); }
+  10%  { transform: translate(-6px, -4px) rotate(-0.5deg); }
+  20%  { transform: translate(6px, 4px) rotate(0.5deg); }
+  30%  { transform: translate(-5px, 2px) rotate(-0.3deg); }
+  40%  { transform: translate(5px, -3px) rotate(0.3deg); }
+  50%  { transform: translate(-3px, 4px) rotate(-0.2deg); }
+  60%  { transform: translate(3px, -2px) rotate(0.2deg); }
+  80%  { transform: translate(-2px, 1px) rotate(0deg); }
+  100% { transform: translate(0, 0) rotate(0deg); }
+}
+
+/* ── Content: on a solid black strip, never straight on the photo ── */
+
+.storm-content {
+  text-align: center;
+  background: var(--c-strip);
+  color: var(--c-on-strip);
+  padding: var(--s-6) var(--s-8) var(--s-8);
+  border-top: 6px solid var(--c-signal);
+  border-radius: var(--radius);
+  max-width: calc(100% - 2 * var(--s-4));
+  box-sizing: border-box;
+  animation: content-fade-in 1.2s ease-out 0.3s both;
+}
+
+@keyframes content-fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.storm-time {
+  font: var(--fw-display) var(--fs-3xl)/1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.01em;
+  color: var(--c-on-strip);
+  margin: 0 0 var(--s-3);
+}
+
+.storm-label {
+  font: var(--fw-head) var(--fs-lg)/1.2 var(--font-display);
+  color: var(--c-signal);
+  margin: 0;
+}

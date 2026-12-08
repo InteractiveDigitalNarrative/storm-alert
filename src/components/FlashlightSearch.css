@@ -1,0 +1,207 @@
+/* Flashlight search: find a light in the dark room at 3:47 AM.
+   Happens at night, so it sits on the night ground; the beam is a plain warm-white light. */
+
+.fs-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--top-bar-height, 60px) var(--s-4) var(--bottom-bar-height, 20px);
+  box-sizing: border-box;
+  overflow-y: auto;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  animation: fs-fade var(--dur-slow) ease;
+}
+
+@keyframes fs-fade { from { opacity: 0; } to { opacity: 1; } }
+
+.fs-panel {
+  width: 100%;
+  max-width: 35rem;
+  margin: auto 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+
+.fs-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: var(--s-1) var(--s-3);
+}
+
+.fs-title { font: var(--fw-display) var(--fs-xl)/var(--lh-head) var(--font-display); }
+
+.fs-timer {
+  color: var(--fg-soft);
+  font: var(--fw-strong) var(--fs-sm)/1.2 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  transition: color var(--dur) ease;
+}
+
+/* time running long: red */
+.fs-timer-hot { color: var(--c-alert); }
+
+.fs-instruction {
+  margin: 0;
+  min-height: 1rem;
+  color: var(--fg-soft);
+  font-size: var(--fs-sm);
+  line-height: 1.4;
+}
+
+/* when you remember exactly where you put it */
+.fs-remind-known { color: var(--signal-text); font-style: italic; }
+
+/* ── The dark room ── */
+
+.fs-scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: 56vh;
+  overflow: hidden;
+  background: var(--bg-sunk);
+  border-radius: var(--radius);
+  box-shadow: inset 0 0 0 var(--line-hair) var(--line);
+  cursor: crosshair;
+  touch-action: none;
+  transition: background-color var(--dur-slow) ease;
+}
+
+/* found: the room lights up a little */
+.fs-scene-found {
+  background: color-mix(in srgb, var(--fg) 16%, var(--bg));
+  cursor: default;
+}
+
+/* Darkness layer: a see-through "torch" hole around the beam.
+   Sits above the spots (z-index 2 > 1) so it hides them in the dark,
+   but pointer-events:none lets taps fall through to the spots.
+   The darkness is the absence of light, so it stays black in every theme. */
+.fs-darkness {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: radial-gradient(
+    circle 8rem at var(--gx) var(--gy),
+    rgba(0, 0, 0, 0) 0%,
+    rgba(0, 0, 0, 0) 4rem,
+    rgba(0, 0, 0, 0.86) 8rem,
+    rgba(0, 0, 0, 0.97) 100%
+  );
+}
+
+/* a faint warm-white tint inside the beam */
+.fs-scene::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    circle 7rem at var(--gx) var(--gy),
+    color-mix(in srgb, var(--c-on-strip) 12%, transparent) 0%,
+    transparent 70%
+  );
+}
+
+.fs-scene-found::after { opacity: 0; }
+
+/* ── Hiding spots ── */
+
+.fs-spot {
+  position: absolute;
+  /* spot position in % comes from the component as --x / --y */
+  left: calc(var(--x) * 1%);
+  top: calc(var(--y) * 1%);
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s-1);
+  min-width: var(--target);
+  min-height: var(--target);
+  padding: var(--s-1);
+  background: none;
+  border: none;
+  color: var(--fg);
+  font-family: var(--font-body);
+  cursor: pointer;
+}
+
+.fs-spot:focus-visible { outline: 3px solid var(--c-focus); outline-offset: 2px; }
+
+.fs-spot-emoji { font-size: 1.375rem; line-height: 1; }
+
+.fs-spot-label {
+  color: var(--fg);
+  font: var(--fw-strong) var(--fs-xs)/1.2 var(--font-body);
+  white-space: nowrap;
+}
+
+.fs-spot:hover .fs-spot-label { text-decoration: underline; text-underline-offset: 3px; }
+
+.fs-spot-searched { opacity: 0.45; }
+.fs-spot-searched .fs-spot-emoji { color: var(--fg-soft); }
+
+.fs-spot-found { z-index: 4; animation: fs-pop var(--dur-slow) var(--ease-out); }
+.fs-spot-found .fs-spot-emoji { font-size: 2.125rem; }
+
+/* the found light gets a yellow tag so it reads at a glance */
+.fs-spot-found .fs-spot-label {
+  padding: 2px var(--s-2);
+  border-radius: var(--radius);
+  background: var(--c-signal);
+  color: var(--c-on-signal);
+  font-weight: var(--fw-head);
+}
+
+@keyframes fs-pop {
+  0%   { transform: translate(-50%, -50%) scale(0.6); }
+  60%  { transform: translate(-50%, -50%) scale(1.25); }
+  100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* ── Reveal log and messages ── */
+
+.fs-reveal {
+  margin: 0;
+  min-height: 1.125rem;
+  color: var(--fg-soft);
+  font-size: var(--fs-sm);
+  font-style: italic;
+  line-height: 1.4;
+  animation: fs-fade var(--dur) ease;
+}
+
+/* no light was ever prepared: say it plainly, as a warning */
+.fs-reveal-nolight {
+  padding-left: var(--s-3);
+  box-shadow: inset 3px 0 0 var(--c-alert);
+  color: var(--fg);
+  font-style: normal;
+  font-weight: var(--fw-strong);
+}
+
+.fs-found-msg {
+  margin: 0;
+  color: var(--signal-text);
+  font: var(--fw-head) var(--fs-lg)/1.25 var(--font-display);
+  animation: fs-fade var(--dur-slow) ease;
+}
+
+/* buttons use the shared .sa-btn keycaps */
+.fs-continue, .fs-giveup { animation: fs-fade var(--dur) ease; }
+
+[data-calm="on"] .fs-overlay, [data-calm="on"] .fs-spot-found, [data-calm="on"] .fs-reveal,
+[data-calm="on"] .fs-found-msg, [data-calm="on"] .fs-continue, [data-calm="on"] .fs-giveup { animation: none; }
