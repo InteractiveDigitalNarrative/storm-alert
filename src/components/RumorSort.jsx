@@ -5,15 +5,38 @@ import { useTranslation } from '../hooks/useTranslation';
 import { useDialog } from '../hooks/useDialog';
 import AreaTile from './AreaTile';
 
-// The feed. `correct` is the intended verdict; `channel` tags the source style.
-const MESSAGES = [
-  { id: 'gov_alert',     correct: 'trust',  official: true },
-  { id: 'water_poison',  correct: 'ignore', official: false },
-  { id: 'free_fuel',     correct: 'verify', official: false },
-  { id: 'radio_advice',  correct: 'trust',  official: true },
-  { id: 'chain_forward', correct: 'ignore', official: false },
-  { id: 'bridge_photo',  correct: 'verify', official: false },
+// The pool. `correct` is the intended verdict. Each round draws 2 of each
+// verdict (6 in all), so the score stays out of 6 and the mix stays fair.
+const POOL = [
+  { id: 'gov_alert',      correct: 'trust' },
+  { id: 'radio_advice',   correct: 'trust' },
+  { id: 'rescue_update',  correct: 'trust' },
+  { id: 'power_text',     correct: 'trust' },
+  { id: 'free_fuel',      correct: 'verify' },
+  { id: 'bridge_photo',   correct: 'verify' },
+  { id: 'shops_closing',  correct: 'verify' },
+  { id: 'water_cut',      correct: 'verify' },
+  { id: 'water_poison',   correct: 'ignore' },
+  { id: 'chain_forward',  correct: 'ignore' },
+  { id: 'salt_water',     correct: 'ignore' },
+  { id: 'payment_scam',   correct: 'ignore' },
 ];
+const PER_VERDICT = 2;
+
+function shuffle(list) {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function drawRound() {
+  const picks = ['trust', 'verify', 'ignore'].flatMap(v =>
+    shuffle(POOL.filter(m => m.correct === v)).slice(0, PER_VERDICT));
+  return shuffle(picks);
+}
 
 const VERDICTS = ['trust', 'verify', 'ignore'];
 
@@ -22,6 +45,7 @@ function RumorSort({ onClose, onCancel }) {
   const { playSfx } = useAudioContext();
   const dialogRef = useDialog();
 
+  const [MESSAGES] = useState(drawRound);
   const [index, setIndex] = useState(0);
   const [picked, setPicked] = useState(null);
   const [correctCount, setCorrectCount] = useState(0);
@@ -107,10 +131,9 @@ function RumorSort({ onClose, onCancel }) {
             ))}
           </div>
 
-          <div key={msg.id} className={`rs-message ${msg.official ? 'rs-message-official' : ''}`}>
+          <div key={msg.id} className="rs-message">
             <div className="rs-message-meta">
               <span className="rs-channel">{t(`rumorSort.messages.${msg.id}.channel`)}</span>
-              {msg.official && <span className="rs-badge">{t('rumorSort.officialBadge')}</span>}
             </div>
             <p className="rs-message-text">{t(`rumorSort.messages.${msg.id}.text`)}</p>
           </div>

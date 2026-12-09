@@ -218,6 +218,12 @@ const DEV_SCENES = {
     household: { size: 1, elderlyRelation: null, hasElderly: false, hasChildren: false },
     vars: { family_size: 1, in_preparation: true, light_audit_done: true, owns_flashlight: true },
   },
+  // Straight to the news sorting task (6 random messages from 12)
+  'rumor-sort': {
+    path: 'info_drill', weather: 1,
+    household: { size: 1, elderlyRelation: null, hasElderly: false, hasChildren: false },
+    vars: { family_size: 1, in_preparation: true },
+  },
   // Info hub with the radio fetch available (rumor drill already done)
   'radio-fetch': {
     path: 'info_hub', weather: 1,

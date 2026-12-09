@@ -881,7 +881,6 @@
     "title": "Signaal vs müra",
     "summaryTitle": "Signaal vs müra",
     "subtitle": "Tormi lähenedes voolab teateid sisse. Mida teed igaühega?",
-    "officialBadge": "Ametlik",
     "verdicts": {
       "trust": "Usalda",
       "verify": "Kontrolli",
@@ -925,6 +924,36 @@
         "channel": "Sotsiaalmeedia",
         "text": "Levib foto kokkuvarisenud sillast peateel. Kas see on ehtne?",
         "why": "Foto võib olla vana või hoopis mujalt. Kontrolli ametlikust infost enne uskumist või jagamist."
+      },
+      "rescue_update": {
+        "channel": "Päästeamet, ametlik leht",
+        "text": "Tormi uudis: ära mine täna õhtul teele, kui see pole hädavajalik. Mahakukkunud puud on mitu tänavat kinni pannud.",
+        "why": "See on ameti ametlik konto. Tegutse selle järgi."
+      },
+      "power_text": {
+        "channel": "Elektrifirma, tekstisõnum",
+        "text": "Sinu piirkonnas on elektrikatkestus. Brigaadid tegelevad sellega. Saadame sõnumi, kui elekter on tagasi.",
+        "why": "Sõnum tuleb firmalt, kes haldab elektriliine, ja see vastab sellele, mida näed."
+      },
+      "shops_closing": {
+        "channel": "Grupivestlus",
+        "text": "Kuulsin, et kõik toidupoed suletakse täna tormi tõttu kell 18:00. Mine kohe!",
+        "why": "See võib olla tõsi, aga võib ka tekitada tormamise. Kontrolli poe enda lehelt."
+      },
+      "water_cut": {
+        "channel": "Maja vestlus",
+        "text": "Keegi ütleb, et täna öösel pannakse vesi kinni.",
+        "why": "Kõlab võimalik, aga keegi ei tea, kes seda ütles. Kontrolli raadiost või veefirmalt."
+      },
+      "salt_water": {
+        "channel": "Sotsiaalmeedia",
+        "text": "Kuum soolane vesi hoiab sind soojas, kui küte läheb ära. Arstid ei taha, et sa seda teaksid!",
+        "why": "„Nad ei taha, et sa teaksid“ ja ükski allikas: see on vale terviseinfo."
+      },
+      "payment_scam": {
+        "channel": "Tekstisõnum",
+        "text": "Tormitoetus 200 € sinu leibkonnale. Taotle kohe oma pangaandmetega: [link]",
+        "why": "Ametid ei küsi kunagi pangaandmeid lingi kaudu. See on pettus, ära vajuta."
       }
     }
   },

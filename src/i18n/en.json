@@ -881,7 +881,6 @@
     "title": "Signal vs Noise",
     "summaryTitle": "Signal vs Noise",
     "subtitle": "Messages are flooding in as the storm builds. What do you do with each?",
-    "officialBadge": "Official",
     "verdicts": {
       "trust": "Trust",
       "verify": "Verify",
@@ -925,6 +924,36 @@
         "channel": "Social media",
         "text": "A photo is going around of a collapsed bridge on the main road. Is it real?",
         "why": "A photo can be old or from somewhere else entirely. Verify against official info before believing or sharing it."
+      },
+      "rescue_update": {
+        "channel": "Rescue Board, official page",
+        "text": "Storm update: stay off the roads tonight unless it's urgent. Fallen trees are blocking several streets.",
+        "why": "This is the official account of the authority. Act on it."
+      },
+      "power_text": {
+        "channel": "Power company, text message",
+        "text": "Power cut in your area. Crews are working on it. We will text you when power is back.",
+        "why": "It comes from the company that runs the lines, and it matches what you see."
+      },
+      "shops_closing": {
+        "channel": "Group chat",
+        "text": "Heard all supermarkets close at 18:00 today because of the storm. Go now!",
+        "why": "It could be true, but it could also start a rush. Check the shop's own page."
+      },
+      "water_cut": {
+        "channel": "Building chat",
+        "text": "Someone says the water will be cut off tonight.",
+        "why": "It sounds possible, but nobody knows who said it. Check the radio or the water company."
+      },
+      "salt_water": {
+        "channel": "Social media",
+        "text": "Drinking hot salt water keeps you warm if the heating goes off. Doctors don't want you to know!",
+        "why": "“They don't want you to know” and no source: this is false health advice."
+      },
+      "payment_scam": {
+        "channel": "Text message",
+        "text": "Storm help payment of €200 for your household. Claim now with your bank details: [link]",
+        "why": "The authorities never ask for bank details by link. It's a scam, so don't tap it."
       }
     }
   },
